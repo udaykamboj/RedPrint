@@ -22424,7 +22424,7 @@ function Gx({ user: e, onVerified: t, inMenu: n = !1 }) {
         f === "resend"
           ? await zu.resend(
               e.uid,
-              `${window.location.origin}${appPath()}`,
+              `${window.location.origin}${siteUrl(appPath())}`,
             )
           : await zu.check(e.uid);
       if (y !== d.current) return;

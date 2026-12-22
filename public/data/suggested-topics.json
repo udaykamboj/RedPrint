@@ -1,0 +1,100 @@
+{
+  "topics": [
+    {
+      "id": "developing-taste",
+      "slug": "developing-taste",
+      "title": "Developing Taste",
+      "isSeed": false,
+      "upvoteCount": 10,
+      "suggestedByDisplayName": "Ujval Joshi"
+    },
+    {
+      "id": "motion-landing-pages",
+      "slug": "motion-landing-pages",
+      "title": "Motion landing pages",
+      "isSeed": true,
+      "upvoteCount": 7,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "figma-agents",
+      "slug": "figma-agents",
+      "title": "Figma agents",
+      "isSeed": true,
+      "upvoteCount": 6,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "three-js-workshops",
+      "slug": "three-js-workshops",
+      "title": "Three.js workshops",
+      "isSeed": true,
+      "upvoteCount": 6,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "in-person-workshops-in-tokyo",
+      "slug": "in-person-workshops-in-tokyo",
+      "title": "In-person workshops in Tokyo",
+      "isSeed": true,
+      "upvoteCount": 3,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "creating-demo-videos",
+      "slug": "creating-demo-videos",
+      "title": "Creating demo videos",
+      "isSeed": false,
+      "upvoteCount": 2,
+      "suggestedByDisplayName": "Peter Fasula"
+    },
+    {
+      "id": "framer-agents",
+      "slug": "framer-agents",
+      "title": "Framer agents",
+      "isSeed": true,
+      "upvoteCount": 2,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "motion-for-react",
+      "slug": "motion-for-react",
+      "title": "Motion for React",
+      "isSeed": false,
+      "upvoteCount": 2,
+      "suggestedByDisplayName": "Ujval Joshi"
+    },
+    {
+      "id": "in-person-workshops-in-san-francisco",
+      "slug": "in-person-workshops-in-san-francisco",
+      "title": "In-person workshops in San Francisco",
+      "isSeed": true,
+      "upvoteCount": 1,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "claude-code",
+      "slug": "claude-code",
+      "title": "Claude Code",
+      "isSeed": true,
+      "upvoteCount": 0,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "codex",
+      "slug": "codex",
+      "title": "Codex",
+      "isSeed": true,
+      "upvoteCount": 0,
+      "suggestedByDisplayName": ""
+    },
+    {
+      "id": "figma",
+      "slug": "figma",
+      "title": "Figma",
+      "isSeed": true,
+      "upvoteCount": 0,
+      "suggestedByDisplayName": ""
+    }
+  ]
+}

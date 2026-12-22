@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DesignCode FAQ — Learn before you commit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────────────────────────────────────────
+   1rem === 1 design px of the 1440 × 900 source comp
+   ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:1px;-webkit-text-size-adjust:100%}
+:root{--gut:80px;--ink:#4a2318;--amber:#F2913A;--amber2:#E8641F}
+body{
+  margin:0;background:#111111;color:#F2F2EE;
+  font-family:'Inter',-apple-system,system-ui,sans-serif;
+  font-weight:400;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,li,figure{margin:0;padding:0}
+ul{list-style:none}
+::selection{background:#FFC24A;color:#3a1c0c}
+.font-display{font-family:'Playfair Display',Georgia,serif}
+
+.wrap{max-width:1440rem;margin:0 auto;padding:0 var(--gut)}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+.nav{position:fixed;inset:0 0 auto 0;height:78rem;z-index:120;
+  transition:background-color .35s ease,backdrop-filter .35s ease}
+.nav.solid{background:rgba(30,18,12,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 10rem 30rem -14rem rgba(0,0,0,.55)}
+.nav-in{max-width:1440rem;margin:0 auto;height:100%;padding:0 var(--gut);display:flex;align-items:center}
+.logo{flex:none;display:flex;align-items:center;gap:8rem;color:#fff}
+.logo .mark{width:27rem;height:27rem;flex:none;color:#fff;display:block}
+.logo .word{font-family:'Inter',sans-serif;font-size:20rem;line-height:1;
+  font-weight:600;letter-spacing:-0.028em;display:block;padding-top:1rem}
+
+.nav-pill{position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:4rem;padding:8rem;border-radius:9999px;
+  border:1rem solid transparent;
+  background:
+    linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.05)) padding-box,
+    linear-gradient(128deg,rgba(255,255,255,.46),rgba(255,255,255,.05) 46%,rgba(255,214,170,.26)) border-box;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 8rem 20rem -14rem rgba(96,32,10,.32),inset 0 1rem 0 rgba(255,255,255,.10)}
+.nav-pill a{font:500 14rem/20rem 'Inter',sans-serif;color:rgba(255,255,255,.8);
+  padding:6rem 16rem;border-radius:9999px;transition:background-color .15s,color .15s}
+.nav-pill a.is-active{color:#fff}
+.nav-pill a:hover{background:rgba(255,255,255,.14);color:#fff}
+.join{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 20rem;height:40rem;border-radius:9999px;font:500 14rem/20rem 'Inter',sans-serif;color:#fff;
+  border:1rem solid transparent;
+  background:
+    linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.05)) padding-box,
+    linear-gradient(128deg,rgba(255,255,255,.50),rgba(255,255,255,.06) 48%,rgba(255,206,150,.30)) border-box;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 8rem 18rem -14rem rgba(96,32,10,.32),inset 0 1rem 0 rgba(255,255,255,.12);
+  transition:filter .2s,transform .3s cubic-bezier(.22,.9,.3,1)}
+.join:hover{filter:brightness(1.22);transform:translateY(-1rem)}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero{position:relative;height:100dvh;min-height:720rem;overflow:hidden;background:#c4544a}
+.sky{position:absolute;inset:0;z-index:0;overflow:hidden}
+.sky::before{content:'';position:absolute;top:50%;left:50%;
+  width:max(100vw,179.272vh);height:max(100vh,55.781vw);transform:translate(-50%,-50%);
+  background:radial-gradient(100% 125% at 130% 240%,
+    rgb(255,241,214) 115.9%, rgb(255,236,201) 122.0%, rgb(255,228,183) 128.2%,
+    rgb(255,217,161) 134.3%, rgb(255,204,140) 140.4%, rgb(255,189,120) 146.5%,
+    rgb(255,172,102) 152.6%, rgb(253,154,88)  158.7%, rgb(248,135,78)  164.8%,
+    rgb(240,116,72)  170.9%, rgb(229,98,70)   177.0%, rgb(214,82,71)   183.1%,
+    rgb(196,68,74)   189.2%, rgb(174,56,78)   195.3%, rgb(150,46,82)   201.4%,
+    rgb(125,38,84)   207.5%, rgb(104,33,83)   213.6%, rgb(86,29,80)    219.7%,
+    rgb(73,26,76)    225.8%, rgb(64,24,72)    231.9%)}
+
+#branchCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+#orbShadow{position:absolute;left:50%;top:50%;width:620rem;height:190rem;z-index:0;
+  transform:translate(-50%,190rem);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(92,38,14,.34),rgba(92,38,14,.16) 52%,rgba(92,38,14,0) 100%)}
+#holoHost{position:absolute;left:-10rem;top:-25rem;width:1500rem;height:1050rem;z-index:3;pointer-events:none}
+.grain{position:absolute;inset:-60px;z-index:12;pointer-events:none;opacity:.13;
+  mix-blend-mode:overlay;background-repeat:repeat;animation:grainShift 1.1s steps(1) infinite}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}      20%{transform:translate(-14px,9px)}
+  40%{transform:translate(11px,-13px)} 60%{transform:translate(-9px,-6px)}
+  80%{transform:translate(13px,12px)}  100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+.holo{position:absolute;left:0;top:0;transform-origin:50% 50%;border-radius:16rem;
+  border:1rem solid transparent;
+  background:
+    linear-gradient(rgba(255,246,236,.30),rgba(255,240,226,.18)) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.10) 42%,rgba(255,255,255,.40)) border-box;
+  -webkit-backdrop-filter:blur(10px) saturate(1.12);backdrop-filter:blur(10px) saturate(1.12);
+  box-shadow:0 16rem 34rem -16rem rgba(110,42,14,.50);
+  overflow:hidden;will-change:transform,opacity;contain:paint}
+.holo::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.34) 46%,
+    rgba(255,255,255,.06) 56%,transparent 70%);
+  transform:translateX(-140%);animation:holoSheen 7s cubic-bezier(.5,0,.5,1) infinite}
+.holo:nth-child(2)::after{animation-delay:1.6s}
+.holo:nth-child(3)::after{animation-delay:3.1s}
+.holo:nth-child(4)::after{animation-delay:4.6s}
+@keyframes holoSheen{0%{transform:translateX(-140%)}55%,100%{transform:translateX(140%)}}
+.stage{position:fixed;left:50%;top:60%;width:1440rem;height:900rem;
+  transform:translate(-50%,calc(-50% + var(--sy0,0px) + var(--sy,0px))) scale(var(--ss,1));
+  pointer-events:none;z-index:11}
+#orbCanvas{position:absolute;left:-10rem;top:-25rem;width:1500rem;height:1050rem;
+  z-index:1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
+
+.hero-head{position:absolute;top:calc(14.5% + 50rem);left:0;right:0;z-index:50;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:0 var(--gut);pointer-events:none}
+h1{margin:0;font-weight:400;text-align:center;color:#fff}
+h1 .line{display:block;font-size:88rem;line-height:1.02;font-weight:400}
+h1 .l1{font-style:italic;letter-spacing:-0.05em}
+h1 .l2{letter-spacing:-0.08em;margin-top:-4rem}
+
+.hero-note{position:absolute;bottom:84rem;right:var(--gut);z-index:50;
+  display:flex;flex-direction:column;align-items:flex-start;gap:18rem;max-width:344rem}
+.hero-note p{margin:0;font-size:16rem;line-height:24rem;color:#5a2412;
+  text-shadow:0 0 16rem rgba(255,241,226,.95),0 0 6rem rgba(255,238,222,.9)}
+.cta{display:inline-flex;align-items:center;justify-content:center;
+  padding:0 24rem;height:46rem;border-radius:9999px;font:500 15rem/20rem 'Inter',sans-serif;color:#fff;
+  background:linear-gradient(102deg,#FFB03A 0%,#F5852B 52%,#E8641F 100%);
+  border:1rem solid rgba(255,255,255,.5);color:#4a1f08;font-weight:600;
+  box-shadow:0 14rem 28rem -10rem rgba(150,60,10,.55),inset 0 1rem 0 rgba(255,255,255,.55);
+  transition:background-color .2s,transform .3s cubic-bezier(.22,.9,.3,1)}
+.cta:hover{filter:brightness(1.07);transform:translateY(-2rem)}
+
+.hero-scroll{position:absolute;bottom:24rem;left:var(--gut);z-index:50;
+  display:flex;align-items:center;gap:12rem}
+.hero-scroll .dot{width:28rem;height:28rem;border-radius:9999px;background:#E8641F;flex:none;
+  display:flex;align-items:center;justify-content:center}
+.hero-scroll .dot svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translateY(0)}82%{transform:translateY(2px)}}
+.hero-scroll span,.hero-stat span{font-size:12rem;line-height:16rem;color:rgba(90,36,18,.78);
+  text-shadow:0 0 12rem rgba(255,241,226,.9)}
+.hero-stat{position:absolute;bottom:24rem;right:var(--gut);z-index:50;
+  display:flex;align-items:center;gap:12rem}
+.hero-stat .stat-av{display:flex;flex:none;align-items:center}
+.hero-stat .stat-av img{width:26rem;height:26rem;border-radius:50%;object-fit:cover;display:block;
+  border:1.5rem solid rgba(255,255,255,.9);background:#2b6ea8;
+  box-shadow:0 2rem 6rem rgba(120,50,20,.30)}
+.hero-stat .stat-av img+img{margin-left:-8rem}
+.hero-stat b{font-weight:500;font-size:16rem;line-height:24rem;color:#5a2412;letter-spacing:-0.02em;
+  text-shadow:0 0 12rem rgba(255,241,226,.9)}
+
+.anim{opacity:0;animation-duration:.9s;animation-timing-function:cubic-bezier(.16,.84,.44,1);
+  animation-fill-mode:both}
+.reveal{animation-name:heroReveal}
+.fade{animation-name:heroFade}
+@keyframes heroReveal{from{opacity:0;transform:translateY(28rem)}to{opacity:1;transform:none}}
+@keyframes heroFade{from{opacity:0;transform:translateY(14rem)}to{opacity:1;transform:none}}
+
+/* ── SECTION 2 ───────────────────────────────────────────── */
+.panel{background:#F6EFE4;color:#2a1a12;position:relative;z-index:10}
+.s2{padding:114rem 0 128rem}
+.s2-head{display:flex;justify-content:space-between;align-items:flex-start}
+.s2-head h2{font-size:52rem;line-height:1.02;font-weight:400;letter-spacing:-0.055em;color:#2a1a12;flex:none}
+.s2-head p{flex:0 1 618rem;min-width:0;font-size:16.3rem;line-height:23.5rem;color:#6b5344;padding-top:6rem}
+
+.s2-cards{display:flex;gap:40rem;margin-top:74rem}
+.c{position:relative;flex:1 1 0;min-width:0;aspect-ratio:400 / 338}
+.c .card-body{position:absolute;inset:0;border-radius:39rem;background:#1b1310;overflow:hidden;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.c .card-body::before{content:'';position:absolute;inset:0;transition:opacity .5s}
+.c1 .card-body::before{background:radial-gradient(78% 74% at 18% 96%, rgba(232,140,50,.62) 0%, rgba(232,140,50,0) 72%)}
+.c2 .card-body::before{background:radial-gradient(80% 76% at 16% 6%, rgba(226,178,96,.58) 0%, rgba(226,178,96,0) 74%)}
+.c3 .card-body::before{background:radial-gradient(80% 78% at 20% 98%, rgba(214,86,40,.58) 0%, rgba(214,86,40,0) 74%)}
+.c .inner{position:absolute;inset:0;padding:38rem 36rem;display:flex;flex-direction:column;z-index:2}
+.c2 .inner{justify-content:flex-end}
+.c h3{font-size:24rem;line-height:1.16;font-weight:500;color:#F2F2EE;letter-spacing:-0.035em;max-width:300rem}
+.c .desc{margin-top:12rem;font-size:13rem;line-height:18rem;color:rgba(242,242,238,.45);max-width:265rem}
+.c .ico{margin-top:auto;width:76rem;height:76rem;color:rgba(242,242,238,.9)}
+.c2 .ico{margin-top:0;margin-bottom:auto}
+.c .arrow{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#241813;
+  display:flex;align-items:center;justify-content:center;z-index:3;
+  transition:background .4s cubic-bezier(.3,.8,.3,1)}
+.c1 .arrow,.c3 .arrow{right:0;bottom:0}
+.c2 .arrow{right:0;top:0}
+.c .arrow svg{width:44%;height:44%;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.c .arrow g{color:#F2F2EE;transition:color .4s}
+.c.hot .arrow{background:#F6F6F3}
+.c.hot .arrow g{color:#111}
+.c.hot .arrow svg{transform:rotate(45deg)}
+.c .obj{position:absolute;width:296rem;height:296rem;z-index:4;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 20rem 30rem rgba(0,0,0,.42))}
+.c1 .obj{left:-72rem;top:114rem}
+.c2 .obj{left:-72rem;top:-72rem}
+.c3 .obj{left:-72rem;top:114rem}
+.c.hot{z-index:6}
+.c .objc{width:100%;height:100%;display:block}
+.c.hot .obj{opacity:1}
+.c.hot .ico{opacity:0}
+.c .obj{transform:scale(.86);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1)}
+.c.hot .obj{transform:scale(1)}
+
+.c .ico{transition:opacity .35s}
+.c .card-body{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+
+/* ── SECTION 3 ───────────────────────────────────────────── */
+.s3{padding:0 0 140rem}
+.s3 h2{font-size:52rem;line-height:1.02;font-weight:400;letter-spacing:-0.055em}
+.rows{margin-top:36rem}
+.row{position:relative;display:flex;align-items:center;height:130rem;gap:0}
+.row+.row::before{content:'';position:absolute;left:0;right:0;top:0;height:1rem;background:#e0d2c2}
+.row .ri{width:26rem;height:26rem;flex:none;color:#141414;margin-right:29rem;align-self:flex-start;margin-top:34rem}
+.row .rt{flex:1 1 420rem;min-width:0;align-self:flex-start;margin-top:28rem}
+.row .rt h3{font-size:24rem;line-height:1.16;font-weight:500;letter-spacing:-0.035em}
+.row .rt p{margin-top:9rem;font-size:12.3rem;line-height:17rem;color:#9a8272;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:10rem;flex:0 1 auto;margin-left:auto;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;height:30rem;padding:0 15rem;border-radius:15rem;
+  border:1rem solid #d8c6b2;font-size:13rem;color:#4a3527;white-space:nowrap}
+.row .date{flex:none;width:118rem;margin-left:clamp(24rem,6vw,100rem);font-size:13rem;color:#8a7263;white-space:nowrap}
+.rbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:106rem;height:38rem;border-radius:19rem;background:#2a1a12;color:#F6EFE4;font-size:13rem;font-weight:500;
+  transition:background .3s,transform .3s}
+.rbtn:hover{background:#4a2b1c;transform:translateY(-1rem)}
+
+.showall{margin-top:19rem;position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;height:130rem;border-radius:65rem;border:1.5rem solid #2a1a12;overflow:hidden;
+  font-size:44rem;font-weight:400;letter-spacing:-0.055em;color:#2a1a12;gap:18rem}
+.showall .fill{position:absolute;inset:-1rem;border-radius:65rem;
+  background:linear-gradient(96deg,#FFC24A 0%,#F79038 46%,#E8641F 100%);
+  transform:translateX(-101%);transition:transform .7s cubic-bezier(.65,0,.2,1)}
+.showall:hover .fill{transform:translateX(0)}
+.showall span,.showall svg{position:relative;z-index:2}
+.showall svg{width:40rem;height:40rem;color:currentColor}
+
+/* ── cursor ──────────────────────────────────────────────── */
+.cur{position:fixed;left:0;top:0;width:22rem;height:22rem;border-radius:50%;pointer-events:none;z-index:999;
+  border:3rem solid #FFA83C;background:rgba(255,255,255,.92);
+  box-shadow:0 0 18rem 4rem rgba(255,150,50,.45);
+  transform:translate(-50%,-50%) scale(0);transition:transform .25s ease,opacity .25s;opacity:0;
+  mix-blend-mode:normal}
+.cur.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (hover:none){.cur{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26rem);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ── fixed-scale responsive: the type reflows, only the 3-D layer scales ── */
+@media (max-width:1400px){:root{--gut:56px}}
+@media (max-width:1320px){
+  h1 .line{font-size:80rem}
+  .hero-note{max-width:280rem}
+}
+@media (max-width:1140px){
+  :root{--gut:40px}
+  h1 .line{font-size:68rem}
+  .nav-pill a{padding:6rem 12rem;font-size:13rem}
+  .stage{--ss:0.86}
+  .s2-head{flex-direction:column;gap:34rem}
+  .s2-head p{flex:none;width:100%;max-width:660rem}
+  .s2-cards{gap:24rem}
+  .c h3{font-size:21rem}
+  .row .date{display:none}
+}
+@media (max-width:980px){
+  h1 .line{font-size:56rem}
+  .nav-pill{display:none}
+  .tags{display:none}
+  .stage{--ss:0.72;--sy0:-18px}
+  .hero-note{bottom:120rem;max-width:260rem}
+}
+@media (max-width:760px){
+  :root{--gut:24px}
+  h1 .line{font-size:42rem}
+  .hero-head{top:9%}
+  .stage{--ss:0.56;--sy0:54px;opacity:.9}
+  .hero-note{left:var(--gut);right:var(--gut);bottom:110rem;max-width:none}
+  .hero-note p{max-width:420rem}
+  .hero-stat b{font-size:14rem}
+  .hero-stat span{display:none}
+  .s2{padding:80rem 0 130rem}
+  .s2-cards{flex-direction:column}
+  .c{aspect-ratio:auto;height:300rem}
+  .c .obj{display:none}
+  .s2-head h2,.s3 h2{font-size:36rem}
+  .rows{margin-top:24rem}
+  .row{height:auto;padding:26rem 0;flex-wrap:wrap;gap:14rem}
+  .row .ri{margin-top:2rem}
+  .row .rt{flex:1 1 100%;margin-top:0}
+  .row .rt p{white-space:normal}
+  .rbtn{margin-left:auto}
+  .showall{height:96rem;font-size:28rem}
+  .showall svg{width:28rem;height:28rem}
+  .cur{display:none}
+}
+@media (max-width:520px){
+  h1 .line{font-size:33rem}
+  .stage{--ss:0.44;--sy0:72px;opacity:.85}
+  .hero-stat .stat-av{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.badge .ring{animation:none}}
+</style>
+<style id="designcode-faq-adaptation">
+html,body{width:100%;height:100%;background:#050505}
+body{overflow:hidden}
+.nav,.panel,.cur,body>svg{display:none!important}
+main{height:100dvh;overflow:hidden}
+.hero{height:100dvh;min-height:720rem;background:#070707}
+.sky::before{
+  background:radial-gradient(100% 125% at 130% 240%,
+    #f0f0ec 115.9%,#ddddda 122%,#c8c8c5 128.2%,#ababaa 134.3%,
+    #8e8e8d 140.4%,#737372 146.5%,#5d5d5d 152.6%,#494949 158.7%,
+    #383838 164.8%,#2b2b2b 170.9%,#202020 177%,#181818 183.1%,
+    #121212 189.2%,#0d0d0d 195.3%,#090909 201.4%,#070707 207.5%,
+    #050505 219.7%,#030303 231.9%)
+}
+#orbShadow{background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.24) 52%,transparent 100%)}
+.holo{
+  background:
+    linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.055)) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 42%,rgba(255,255,255,.2)) border-box;
+  box-shadow:0 16rem 34rem -16rem rgba(0,0,0,.7)
+}
+.hero-note p{color:rgba(255,255,255,.72);text-shadow:0 1rem 18rem rgba(0,0,0,.72)}
+.hero-note .cta{visibility:hidden}
+.hero-scroll .dot{background:#2c2c2c;border:1rem solid rgba(255,255,255,.18)}
+.hero-scroll span,.hero-stat span{color:rgba(255,255,255,.68);text-shadow:0 1rem 12rem rgba(0,0,0,.75)}
+.hero-stat b{font-size:0;color:#fff;text-shadow:0 1rem 12rem rgba(0,0,0,.75)}
+.hero-stat b::after{content:'12';font-size:16rem}
+.hero-stat>span{font-size:0}
+.hero-stat>span::after{content:'answers across four topics';font-size:12rem}
+::selection{background:#f2f2ee;color:#090909}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <!-- ▼▼ LOGO SLOT — replace this whole <a class="logo"> with your own mark ▼▼ -->
+    <a class="logo" href="#" aria-label="Sentra — home">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13.2" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M16 2.8a13.2 13.2 0 0 1 0 26.4A6.6 6.6 0 0 1 16 16a6.6 6.6 0 0 0 0-13.2z"
+              fill="currentColor"/>
+        <circle cx="16" cy="16" r="2.9" fill="#c4544a"/>
+      </svg>
+      <span class="word">sentra</span>
+    </a>
+    <!-- ▲▲ LOGO SLOT ▲▲ -->
+    <nav class="nav-pill">
+      <a class="is-active" href="#">Platform</a><a href="#">Fleet</a><a href="#">Research</a>
+      <a href="#">Docs</a><a href="#">Company</a>
+    </nav>
+    <a class="join" href="#">Request Access</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="branchCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="stage">
+    <div id="orbShadow" aria-hidden="true"></div>
+    <canvas id="orbCanvas" class="orb"></canvas>
+    <div id="holoHost" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-head">
+    <h1>
+      <span class="line l1 font-display anim reveal" style="animation-delay:.25s">Answers you can</span>
+      <span class="line l2 anim reveal" style="animation-delay:.42s">use right away.</span>
+    </h1>
+  </div>
+
+  <div class="hero-note anim fade" style="animation-delay:.85s">
+    <p>A practical guide to DesignCode — what you get, how access works, where support fits, and what to expect before you join.</p>
+    <a class="cta" href="#faq-directory">Browse answers</a>
+  </div>
+
+  <div class="hero-scroll anim fade" style="animation-delay:1s">
+    <span class="dot">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </span>
+    <span>Explore the answers</span>
+  </div>
+
+  <div class="hero-stat anim fade" style="animation-delay:1s">
+    <div class="stat-av"><img src="data:image/webp;base64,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" alt="" width="26" height="26" loading="lazy"><img src="data:image/webp;base64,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" alt="" width="26" height="26" loading="lazy"><img src="data:image/webp;base64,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" alt="" width="26" height="26" loading="lazy"></div>
+    <b>8.4M</b><span>decisions traced this week</span>
+  </div>
+</section>
+
+<div class="panel">
+  <section class="s2" id="systems">
+    <div class="wrap">
+      <div class="s2-head">
+        <h2 class="rv">Observability For<br>Moving Machines</h2>
+        <p class="rv">See the reasoning behind every action your systems take, from raw perception through to the actuator. Replay any decision frame by frame, measure it against policy, and ship a correction without pulling a single unit off the line.</p>
+      </div>
+
+      <div class="s2-cards">
+        <article class="c c1 rv">
+          <div class="card-body"></div>
+          <div class="obj"><canvas class="objc"></canvas></div>
+          <div class="inner">
+            <h3>Continuous Decision<br>Tracing</h3>
+            <div class="desc">Every inference, input and action recorded with a full causal chain.</div>
+            <svg class="ico" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M19.6 13h36.8"/>
+              <path d="M17.7 17.7 33.2 33.2M58.3 17.7 42.8 33.2M33.2 42.8 17.7 58.3M42.8 42.8 58.3 58.3"/>
+              <path d="M31.2 38H19.5a6.5 6.5 0 0 0-6.5 6.5V56.3M44.8 38h11.7a6.5 6.5 0 0 1 6.5 6.5V56.3"/>
+              <g fill="#1b1310"><circle cx="13" cy="13" r="6.4"/><circle cx="63" cy="13" r="6.4"/><circle cx="13" cy="63" r="6.4"/><circle cx="63" cy="63" r="6.4"/><circle cx="38" cy="38" r="7"/></g>
+              <g fill="none"><circle cx="13" cy="13" r="6.4"/><circle cx="63" cy="13" r="6.4"/><circle cx="13" cy="63" r="6.4"/><circle cx="63" cy="63" r="6.4"/><circle cx="38" cy="38" r="7"/></g>
+            </svg>
+          </div>
+          <span class="arrow"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="translate(17 17) rotate(-135) scale(0.70) translate(-14 -17.5)"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.4V31.6"/><path d="M4.6 21.4c3.9 3.6 7 6.9 9.4 10.2 2.4-3.3 5.5-6.6 9.4-10.2"/></g></g></svg></span>
+        </article>
+
+        <article class="c c2 rv">
+          <div class="card-body"></div>
+          <div class="obj"><canvas class="objc"></canvas></div>
+          <div class="inner">
+            <svg class="ico" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M42.4 16.6C45.4 26.6 49.4 30.6 59.4 33.6M59.4 42.4C49.4 45.4 45.4 49.4 42.4 59.4M33.6 59.4C30.6 49.4 26.6 45.4 16.6 42.4M16.6 33.6C26.6 30.6 30.6 26.6 33.6 16.6"/>
+              <g fill="#1b1310"><circle cx="38" cy="12" r="6.4"/><circle cx="64" cy="38" r="6.4"/><circle cx="38" cy="64" r="6.4"/><circle cx="12" cy="38" r="6.4"/></g>
+              <g fill="none"><circle cx="38" cy="12" r="6.4"/><circle cx="64" cy="38" r="6.4"/><circle cx="38" cy="64" r="6.4"/><circle cx="12" cy="38" r="6.4"/></g>
+            </svg>
+            <h3>Policy Guardrails<br>That Hold</h3>
+            <div class="desc">Stop an unsafe action before it reaches hardware, not after the fact.</div>
+          </div>
+          <span class="arrow"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="translate(17 17) rotate(-135) scale(0.70) translate(-14 -17.5)"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.4V31.6"/><path d="M4.6 21.4c3.9 3.6 7 6.9 9.4 10.2 2.4-3.3 5.5-6.6 9.4-10.2"/></g></g></svg></span>
+        </article>
+
+        <article class="c c3 rv">
+          <div class="card-body"></div>
+          <div class="obj"><canvas class="objc"></canvas></div>
+          <div class="inner">
+            <h3>Fleet-Wide<br>Behaviour Search</h3>
+            <div class="desc">Query thousands of units for the exact moment a behaviour appeared.</div>
+            <svg class="ico" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M12 56.6C12 32 20.4 17.6 32.4 12.9M64 56.6C64 32 55.6 17.6 43.6 12.9M18.4 63h39.2"/>
+              <path d="M38 31.6V17.9M33.4 42.6 17.9 58.1M42.6 42.6 58.1 58.1"/>
+              <g fill="#1b1310"><circle cx="38" cy="11.5" r="6.4"/><circle cx="12" cy="63" r="6.4"/><circle cx="64" cy="63" r="6.4"/><circle cx="38" cy="38" r="6.6"/></g>
+              <g fill="none"><circle cx="38" cy="11.5" r="6.4"/><circle cx="12" cy="63" r="6.4"/><circle cx="64" cy="63" r="6.4"/><circle cx="38" cy="38" r="6.6"/></g>
+            </svg>
+          </div>
+          <span class="arrow"><svg viewBox="0 0 34 34" aria-hidden="true"><g transform="translate(17 17) rotate(-135) scale(0.70) translate(-14 -17.5)"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.4V31.6"/><path d="M4.6 21.4c3.9 3.6 7 6.9 9.4 10.2 2.4-3.3 5.5-6.6 9.4-10.2"/></g></g></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s3">
+    <div class="wrap">
+      <h2 class="rv">Core Modules:<br>Perception, Planning<br>And Control</h2>
+      <ul class="rows">
+        <li class="row rv">
+          <svg class="ri" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M4.4 3.2c3 2.2 9.2 2.2 12.2 0M4.4 3.2c2 3.4 2 15.2 0 18.6M16.6 3.2c-2 3.4-2 15.2 0 18.6M4.4 21.8c3-2.2 9.2-2.2 12.2 0"/>
+            <path d="M10.5 7.3c1.4 3.9 1.4 8.6 0 11.5M10.5 7.3c1.4 3.9 4.3 8.6 6.1 11.5"/>
+          </svg>
+          <div class="rt">
+            <h3>Perception &amp; Sensor Fusion</h3>
+            <p>Ingest lidar, vision and radar into one time-aligned model of the world.</p>
+          </div>
+          <div class="tags"><span class="tag">Lidar</span><span class="tag">Vision</span><span class="tag">Fusion</span></div>
+          <div class="date">Jun 2, 2026</div>
+          <a class="rbtn" href="#">Open</a>
+        </li>
+        <li class="row rv">
+          <svg class="ri" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M3.6 3.4c3.4 2.2 14 2.2 17.4 0M3.6 3.4c2 3.4 2 15.2 0 18.6M21 3.4c-2 3.4-2 15.2 0 18.6M3.6 22c3.4-2.2 14-2.2 17.4 0"/>
+            <path d="M8 8.6h9v8.4H8z"/><path d="M8 8.6 17 17M17 8.6 8 17"/>
+          </svg>
+          <div class="rt">
+            <h3>Planning &amp; Trajectory Review</h3>
+            <p>Replay every route the planner considered and the cost that ruled it out.</p>
+          </div>
+          <div class="tags"><span class="tag">Routing</span><span class="tag">Cost Maps</span><span class="tag">Replay</span></div>
+          <div class="date">Jul 18, 2026</div>
+          <a class="rbtn" href="#">Open</a>
+        </li>
+        <li class="row rv">
+          <svg class="ri" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <g fill="currentColor">
+              <path d="M13 1.6 15.5 7 13 9 10.5 7z"/><path d="M13 24.4 10.5 19 13 17l2.5 2z"/>
+              <path d="M1.6 13 7 10.5 9 13l-2 2.5z"/><path d="M24.4 13 19 15.5 17 13l2-2.5z"/>
+            </g>
+            <circle cx="13" cy="13" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <div class="rt">
+            <h3>Control &amp; Safety Envelopes</h3>
+            <p>Hard limits the planner cannot argue with, logged each time they hold.</p>
+          </div>
+          <div class="tags"><span class="tag">Limits</span><span class="tag">Failsafe</span><span class="tag">Audit</span></div>
+          <div class="date">Aug 5, 2026</div>
+          <a class="rbtn" href="#">Open</a>
+        </li>
+      </ul>
+
+      <a class="showall rv" href="#">
+        <span class="fill"></span>
+        <span>Browse All Modules</span>
+        <svg viewBox="0 0 30 30" fill="none"><path d="M8 22 22 8M12 8h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+
+<div class="cur" id="cur"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="notchBR" clipPathUnits="objectBoundingBox"><path id="pBR" d=""/></clipPath>
+  <clipPath id="notchTR" clipPathUnits="objectBoundingBox"><path id="pTR" d=""/></clipPath>
+</defs></svg>
+
+<script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   Card outline: rounded rect with a rectangular bite in one
+   corner — convex r1 where the bite meets the card edges, a big
+   concave fillet r2 at its inner corner. Measured off the shot:
+   400x338 card, R39 outer, bite 122x124, r1 29, r2 68.
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const W=400,H=338,R=39,BX=278,BSZ=124,r1=29,r2=68;
+  const nx=v=>(v/W).toFixed(5), ny=v=>(v/H).toFixed(5);
+  const P=(x,y)=>nx(x)+','+ny(y);
+  const A=(r,x,y,sw)=>`A${nx(r)},${ny(r)} 0 0,${sw} ${P(x,y)}`;
+  // bottom-right bite
+  const dBR=[
+    `M${P(R,0)}`,`L${P(W-R,0)}`,A(R,W,R,1),
+    `L${P(W,H-BSZ-r1)}`,A(r1,W-r1,H-BSZ,1),
+    `L${P(BX+r2,H-BSZ)}`,A(r2,BX,H-BSZ+r2,0),
+    `L${P(BX,H-r1)}`,A(r1,BX-r1,H,1),
+    `L${P(R,H)}`,A(R,0,H-R,1),`L${P(0,R)}`,A(R,R,0,1),'Z'].join(' ');
+  // top-right bite
+  const dTR=[
+    `M${P(R,0)}`,`L${P(BX-r1,0)}`,A(r1,BX,r1,1),
+    `L${P(BX,BSZ-r2)}`,A(r2,BX+r2,BSZ,0),
+    `L${P(W-r1,BSZ)}`,A(r1,W,BSZ+r1,1),
+    `L${P(W,H-R)}`,A(R,W-R,H,1),`L${P(R,H)}`,A(R,0,H-R,1),
+    `L${P(0,R)}`,A(R,R,0,1),'Z'].join(' ');
+  document.getElementById('pBR').setAttribute('d',dBR);
+  document.getElementById('pTR').setAttribute('d',dTR);
+  document.querySelectorAll('.c1 .card-body,.c3 .card-body').forEach(e=>e.style.clipPath='url(#notchBR)');
+  document.querySelectorAll('.c2 .card-body').forEach(e=>e.style.clipPath='url(#notchTR)');
+})();
+
+/* The robot rides the scroll: it drifts down the page more slowly than the
+   content until it sits just above the three cards, then locks to the
+   document and scrolls away with everything else.                          */
+(function(){
+  const stage=document.querySelector('.stage'), hero=document.querySelector('.hero');
+  const holo=document.getElementById('holoHost');
+  if(!stage||!hero)return;
+  const K=0.50;                        // on-screen travel per pixel scrolled — lower = slower
+  const DELAY=250;                     // ms of dead time before the robot reacts at all
+  let lock=600, cur=0, raf=null, lastScroll=-1e9;
+  const buf=[];                        // delay line: past values of the desired position
+  const cardsEls=[];
+  window.__holoFade=[1,1,1,1];
+  function measure(){
+    const vh=innerHeight;
+    const orbY0=vh*0.60;               // stage centre while untouched
+    // rest with the robot straddling the hero's bottom edge
+    const target=hero.getBoundingClientRect().bottom+scrollY-60;
+    lock=Math.max(200,(target-orbY0)/(1-K));
+  }
+  function target(){
+    const s=scrollY;
+    return s<=lock ? -s*K : -lock*K-(s-lock);
+  }
+  // where the page was DELAY ms ago — a true dead time, not a filter
+  function delayed(now){
+    const tq=now-DELAY;
+    while(buf.length>2&&buf[1].t<=tq)buf.shift();
+    if(buf.length<2||buf[0].t>=tq)return buf[0].y;
+    const a=buf[0],b=buf[1],k=(tq-a.t)/Math.max(1,b.t-a.t);
+    return a.y+(b.y-a.y)*Math.max(0,Math.min(1,k));
+  }
+  let last=0;
+  function frame(now){
+    const dt=last?Math.min(0.1,(now-last)/1000):0.016; last=now;
+    buf.push({t:now,y:target()});
+    const want=delayed(now);
+    cur+=(want-cur)*(1-Math.pow(0.05,dt));   // only enough to smooth the delayed signal
+    stage.style.setProperty('--sy',cur.toFixed(1)+'px');
+    if(holo){
+      if(!cardsEls.length)cardsEls.push.apply(cardsEls,holo.querySelectorAll('.holo'));
+      const s=Math.max(0,-cur/K), span=lock*0.42;   // cards fade on the robot's own clock
+      cardsEls.forEach(function(el,i){
+        const p=Math.max(0,Math.min(1,(s-i*span*0.30)/span));   // one after another
+        window.__holoFade[i]=1-p;
+        el.style.filter=p>0.001?'blur('+(p*14).toFixed(2)+'px)':'';
+      });
+    }
+    const settled=(now-lastScroll>DELAY+150)&&Math.abs(target()-cur)<0.15;
+    if(!settled)raf=requestAnimationFrame(frame);
+    else{raf=null;last=0;cur=target();buf.length=0;buf.push({t:now,y:cur});
+         stage.style.setProperty('--sy',cur.toFixed(1)+'px');}
+  }
+  function kick(){
+    lastScroll=performance.now();
+    if(!raf){last=0;buf.length=0;buf.push({t:lastScroll,y:cur});   // hold the old value first
+             raf=requestAnimationFrame(frame);}
+  }
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',function(){measure();kick();});
+  measure();cur=target();stage.style.setProperty('--sy',cur.toFixed(1)+'px');kick();
+  setTimeout(function(){measure();kick();},600);
+})();
+
+/* grain as a canvas bitmap — a tiled feTurbulence costs ~10x for the same look */
+(function(){
+  const el=document.querySelector('.grain');if(!el)return;
+  const N=150,c=document.createElement('canvas');c.width=c.height=N;
+  const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
+  let sd=0x9e3779b9>>>0;
+  for(let i=0;i<d.length;i+=4){
+    sd=(sd*1664525+1013904223)>>>0;
+    const v=112+(sd/4294967296)*74;          // centred, so it darkens as well as lifts
+    d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+  }
+  x.putImageData(im,0,0);
+  el.style.backgroundImage='url('+c.toDataURL()+')';
+})();
+
+(function(){
+  const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
+  if(!nav||!hero)return;
+  const io=new IntersectionObserver(function(es){nav.classList.toggle('solid',!es[0].isIntersecting)},
+    {rootMargin:'-78px 0px 0px 0px',threshold:0});
+  io.observe(hero);
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Reveal on scroll
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const els=[...document.querySelectorAll('.rv')];
+  const io=new IntersectionObserver((ents)=>{
+    ents.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach((e,i)=>{e.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(e)});
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   Cursor
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('cur');let x=0,y=0,tx=0,ty=0,on=false;
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    tx=e.clientX;ty=e.clientY;
+    if(!on){on=true;x=tx;y=ty;c.classList.add('on')}
+  },{passive:true});
+  addEventListener('pointerleave',()=>{on=false;c.classList.remove('on')});
+  (function loop(){x+=(tx-x)*0.22;y+=(ty-y)*0.22;
+    c.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${on?1:0})`;
+    requestAnimationFrame(loop)})();
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   THREE.JS
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+if(typeof THREE==='undefined'){console.warn('three.js failed to load');return;}
+const DPR=()=>Math.min(devicePixelRatio||1,2);
+// the orb's dome uses transmission (an extra scene render each frame), so full
+// DPR on a 1500x1050 canvas is the expensive half of the hero
+const ORB_DPR=()=>Math.min(devicePixelRatio||1,1.4);
+/* three r147 uses .outputEncoding / .encoding (renamed to colorSpace in r152) */
+function setSRGBOut(r){
+  if('outputColorSpace' in r && THREE.SRGBColorSpace) r.outputColorSpace=THREE.SRGBColorSpace;
+  else if(THREE.sRGBEncoding!==undefined) r.outputEncoding=THREE.sRGBEncoding;
+}
+function setSRGBTex(t){
+  if('colorSpace' in t && THREE.SRGBColorSpace) t.colorSpace=THREE.SRGBColorSpace;
+  else if(THREE.sRGBEncoding!==undefined) t.encoding=THREE.sRGBEncoding;
+}
+
+/* ---------- shared studio environment (PMREM) ---------- */
+function studioEnv(renderer,opts){
+  const s=new THREE.Scene();
+  const g=new THREE.PlaneGeometry(1,1);
+  function panel(col,int,x,y,z,sx,sy,rx,ry){
+    const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col}));
+    m.material.color.multiplyScalar(int);
+    m.position.set(x,y,z);m.scale.set(sx,sy,1);m.rotation.set(rx||0,ry||0,0);s.add(m);
+  }
+  s.background=new THREE.Color(opts.bg||0x0b0d10);
+  panel(0xffffff,opts.key||6.0, -3.2, 3.4, 2.2, 7,7, -0.5, 0.9);      // key upper-left
+  panel(0xffffff,(opts.key||6.0)*0.35, -1.2, 2.2, 3.4, 3.2,3.2, -0.2, 0.35); // small kicker
+  panel(opts.rim||0x8fd0ff,opts.rimI||3.2,  4.2, 0.6,-2.0, 7,7, 0, -2.2); // cool rim right/back
+  panel(0xffd9a0,opts.warm||1.6, -2.4,-2.6, 2.6, 5,5, 0.6, 0.5);      // warm bounce lower-left
+  panel(0xffffff,opts.top||1.4,  0.0, 5.0, 0.0, 8,8, -Math.PI/2,0);   // soft top
+  const p=new THREE.PMREMGenerator(renderer);p.compileEquirectangularShader();
+  const t=p.fromScene(s,0.025).texture;p.dispose();
+  s.traverse(o=>{if(o.material)o.material.dispose()});g.dispose();
+  return t;
+}
+
+function glowTex(){
+  const c=document.createElement('canvas');c.width=c.height=256;
+  const x=c.getContext('2d');const gr=x.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,'rgba(255,255,255,.58)');gr.addColorStop(0.14,'rgba(255,255,255,.36)');
+  gr.addColorStop(0.32,'rgba(255,255,255,.155)');gr.addColorStop(0.55,'rgba(255,255,255,.055)');
+  gr.addColorStop(0.78,'rgba(255,255,255,.014)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gr;x.fillRect(0,0,256,256);
+  const t=new THREE.CanvasTexture(c);setSRGBTex(t);return t;
+}
+const GLOW=glowTex();
+function glowSprite(color,size,opacity){
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:color,transparent:true,
+    blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,
+    opacity:opacity===undefined?1:opacity}));
+  s.scale.setScalar(size);return s;
+}
+
+/* ---------- rounded-rect profile swept along an arc ---------- */
+function roundedRectShape(w,h,r){
+  const s=new THREE.Shape();
+  const x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+  s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+  s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  return s;
+}
+class ArcCurve3 extends THREE.Curve{
+  constructor(radius,a0,a1,quat){super();this.r=radius;this.a0=a0;this.a1=a1;this.q=quat;}
+  getPoint(t,tgt){
+    const p=tgt||new THREE.Vector3();
+    const a=this.a0+(this.a1-this.a0)*t;
+    p.set(Math.cos(a)*this.r,Math.sin(a)*this.r,0);
+    if(this.q)p.applyQuaternion(this.q);
+    return p;
+  }
+}
+function strut(radius,a0,a1,quat,w,h,mat,steps){
+  const path=new ArcCurve3(radius,a0,a1,quat);
+  const g=new THREE.ExtrudeGeometry(roundedRectShape(w,h,Math.min(w,h)*0.42),
+    {steps:steps||Math.max(8,Math.round(Math.abs(a1-a0)*26)),bevelEnabled:false,extrudePath:path});
+  g.computeVertexNormals();
+  return new THREE.Mesh(g,mat);
+}
+
+/* ---------- solid curved plate on a sphere ---------- */
+function spherePlate(r0,r1,t0,tLen,p0,pLen,mat,su,sv,cr){
+  su=su||20;sv=sv||8;cr=cr||0;
+  const grp=new THREE.Group();
+  // half-width scale at parametric v, for a rounded-rect outline of corner radius cr
+  const HW=function(v){
+    if(cr<=0)return 1;
+    const H=tLen/2, W=pLen/2, R=Math.min(cr,Math.min(H,W)*0.98);
+    const y=Math.abs(v-0.5)*tLen;
+    if(y<=H-R)return 1;
+    const d=y-(H-R);
+    return (W-R+Math.sqrt(Math.max(0,R*R-d*d)))/W;
+  };
+  const P=function(u,v,r){
+    const k=HW(v);
+    const th=t0+v*tLen, ph=p0+pLen*0.5+(u-0.5)*pLen*k;
+    return new THREE.Vector3(Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)).multiplyScalar(r);
+  };
+  const pos=[],nor=[],uv=[],idx=[];
+  const UVK=1.15;                    // repeats per unit of surface arc length
+  for(let j=0;j<=sv;j++)for(let i=0;i<=su;i++){
+    const th=t0+(j/sv)*tLen, ph=p0+pLen*0.5+((i/su)-0.5)*pLen*HW(j/sv);
+    const p=P(i/su,j/sv,r1);pos.push(p.x,p.y,p.z);
+    const n=p.clone().normalize();nor.push(n.x,n.y,n.z);
+    uv.push(ph*Math.sin(th)*UVK, th*UVK);   // equal-arc-length mapping
+  }
+  for(let j=0;j<sv;j++)for(let i=0;i<su;i++){
+    const a=j*(su+1)+i,b=a+su+1;idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);grp.add(new THREE.Mesh(g,mat));
+  const wp=[];
+  function quad(A,B,C,D){wp.push(A.x,A.y,A.z,B.x,B.y,B.z,C.x,C.y,C.z,A.x,A.y,A.z,C.x,C.y,C.z,D.x,D.y,D.z);}
+  for(let i=0;i<su;i++){
+    const u0=i/su,u1=(i+1)/su;
+    quad(P(u0,0,r1),P(u1,0,r1),P(u1,0,r0),P(u0,0,r0));
+    quad(P(u1,1,r1),P(u0,1,r1),P(u0,1,r0),P(u1,1,r0));
+  }
+  for(let j=0;j<sv;j++){
+    const v0=j/sv,v1=(j+1)/sv;
+    quad(P(0,v1,r1),P(0,v0,r1),P(0,v0,r0),P(0,v1,r0));
+    quad(P(1,v0,r1),P(1,v1,r1),P(1,v1,r0),P(1,v0,r0));
+  }
+  const gw=new THREE.BufferGeometry();
+  gw.setAttribute('position',new THREE.Float32BufferAttribute(wp,3));
+  gw.computeVertexNormals();
+  grp.add(new THREE.Mesh(gw,mat.userData.plain||mat));
+  return grp;
+}
+
+/* ---------- procedural machined-metal maps ---------- */
+let _metalMaps=null;
+function metalMaps(){
+  if(_metalMaps)return _metalMaps;
+  const S=1024;
+  let seed=20260815>>>0;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const hc=document.createElement('canvas');hc.width=hc.height=S;
+  const h=hc.getContext('2d');
+  h.fillStyle='#808080';h.fillRect(0,0,S,S);
+  // broad blotchy wear
+  for(let i=0;i<90;i++){
+    const x=rnd()*S,y=rnd()*S,r=30+rnd()*150,v=rnd()>0.5?1:-1;
+    const g=h.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+(128+v*14)+','+(128+v*14)+','+(128+v*14)+',0.5)');
+    g.addColorStop(1,'rgba(128,128,128,0)');
+    h.fillStyle=g;h.fillRect(x-r,y-r,r*2,r*2);
+  }
+  // panel lines — irregular grid of recessed seams
+  h.strokeStyle='#6d6d6d';
+  for(let i=0;i<22;i++){
+    const y=rnd()*S;h.lineWidth=1.5+rnd()*2.5;
+    h.beginPath();h.moveTo(0,y);h.lineTo(S,y);h.stroke();
+    h.strokeStyle='#9a9a9a';h.lineWidth=1;
+    h.beginPath();h.moveTo(0,y+2.5);h.lineTo(S,y+2.5);h.stroke();
+    h.strokeStyle='#6d6d6d';
+  }
+  for(let i=0;i<12;i++){
+    const x=rnd()*S,y0=rnd()*S,len=S*(0.15+rnd()*0.6);
+    h.lineWidth=1.5+rnd()*2.2;
+    h.beginPath();h.moveTo(x,y0);h.lineTo(x,y0+len);h.stroke();
+  }
+  // rivet rows
+  for(let i=0;i<16;i++){
+    const y=rnd()*S,x0=rnd()*S,n=6+Math.floor(rnd()*14),d=8+rnd()*10;
+    for(let k=0;k<n;k++){
+      const x=(x0+k*d)%S;
+      const g=h.createRadialGradient(x,y,0,x,y,3.4);
+      g.addColorStop(0,'#b4b4b4');g.addColorStop(0.6,'#909090');g.addColorStop(1,'rgba(128,128,128,0)');
+      h.fillStyle=g;h.beginPath();h.arc(x,y,3.4,0,6.283);h.fill();
+    }
+  }
+  // vent slot clusters
+  for(let i=0;i<14;i++){
+    const x=rnd()*S,y=rnd()*S,n=3+Math.floor(rnd()*5),w=26+rnd()*46,hh=4+rnd()*3;
+    for(let k=0;k<n;k++){
+      h.fillStyle='#6a6a6a';h.fillRect(x,y+k*(hh+4),w,hh);
+      h.fillStyle='#a4a4a4';h.fillRect(x,y+k*(hh+4)+hh,w,1.2);
+    }
+  }
+  // micro scratches
+  h.globalAlpha=0.22;
+  for(let i=0;i<700;i++){
+    const x=rnd()*S,y=rnd()*S,a=rnd()*6.283,l=6+rnd()*70;
+    h.strokeStyle=rnd()>0.5?'#a8a8a8':'#6e6e6e';h.lineWidth=0.5+rnd()*0.7;
+    h.beginPath();h.moveTo(x,y);h.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);h.stroke();
+  }
+  h.globalAlpha=1;
+  // ── normal map (Sobel on a blurred copy of the height field) ──
+  const bc=document.createElement('canvas');bc.width=bc.height=S;
+  const b=bc.getContext('2d');b.filter='blur(1.1px)';b.drawImage(hc,0,0);b.filter='none';
+  const src=b.getImageData(0,0,S,S).data;
+  const nc=document.createElement('canvas');nc.width=nc.height=S;
+  const nctx=nc.getContext('2d');const nimg=nctx.createImageData(S,S);const nd=nimg.data;
+  const at=(x,y)=>src[(((y+S)%S)*S+((x+S)%S))*4]/255;
+  const STR=1.15;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    const dx=(at(x+1,y-1)+2*at(x+1,y)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x-1,y)+at(x-1,y+1));
+    const dy=(at(x-1,y+1)+2*at(x,y+1)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x,y-1)+at(x+1,y-1));
+    let nx=-dx*STR,ny=-dy*STR,nz=1;
+    const il=1/Math.sqrt(nx*nx+ny*ny+1);
+    const o=(y*S+x)*4;
+    nd[o]=(nx*il*0.5+0.5)*255;nd[o+1]=(ny*il*0.5+0.5)*255;nd[o+2]=(nz*il*0.5+0.5)*255;nd[o+3]=255;
+  }
+  nctx.putImageData(nimg,0,0);
+  // ── roughness map: contrast-stretched height ──
+  const rc=document.createElement('canvas');rc.width=rc.height=S;
+  const rctx=rc.getContext('2d');const rimg=rctx.createImageData(S,S);const rd=rimg.data;
+  const raw=h.getImageData(0,0,S,S).data;
+  for(let i=0;i<raw.length;i+=4){
+    const v=raw[i]/255;
+    const r=Math.min(1,Math.max(0,0.36+(0.5-v)*0.34));
+    rd[i]=rd[i+1]=rd[i+2]=r*255;rd[i+3]=255;
+  }
+  rctx.putImageData(rimg,0,0);
+  const mk=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;};
+  _metalMaps={normal:mk(nc),rough:mk(rc)};
+  return _metalMaps;
+}
+
+function qFromEuler(x,y,z){return new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z,'XYZ'));}
+
+/* ---------- iris: fibres, collarette and a limbal ring ---------- */
+function irisTexture(){
+  const S=1024,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d');
+  let sd=0x5eed1a>>>0;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const R=S/2, TAU=Math.PI*2;
+  const P=(a,r)=>[R+Math.cos(a)*r,R+Math.sin(a)*r];
+  x.save();x.beginPath();x.arc(R,R,R,0,TAU);x.clip();
+
+  // base: dark at the pupil, warm ring, then blue out to a deep limbus
+  const g=x.createRadialGradient(R,R,R*0.14,R,R,R);
+  g.addColorStop(0.00,'#06182b');
+  g.addColorStop(0.20,'#0e3a55');
+  g.addColorStop(0.33,'#3f7a6a');   // warm central heterochromia
+  g.addColorStop(0.44,'#2f86b4');
+  g.addColorStop(0.66,'#42b6e0');
+  g.addColorStop(0.84,'#1d6c9e');
+  g.addColorStop(1.00,'#06213a');
+  x.fillStyle=g;x.fillRect(0,0,S,S);
+
+  // radial furrows — long fine fibres from the collarette outward
+  for(let i=0;i<520;i++){
+    const a0=rnd()*TAU, wob=(rnd()-0.5)*0.05;
+    const r0=R*(0.30+rnd()*0.06), r1=R*(0.62+rnd()*0.34);
+    const grad=x.createLinearGradient(...P(a0,r0),...P(a0+wob,r1));
+    const al=(0.05+rnd()*0.20).toFixed(3);
+    grad.addColorStop(0,'rgba(214,246,255,'+al+')');
+    grad.addColorStop(1,'rgba(214,246,255,0)');
+    x.strokeStyle=grad;x.lineWidth=0.6+rnd()*2.4;
+    x.beginPath();x.moveTo(...P(a0,r0));
+    x.quadraticCurveTo(...P(a0+wob*0.5,(r0+r1)/2),...P(a0+wob,r1));x.stroke();
+  }
+  // darker counter-fibres for depth
+  for(let i=0;i<180;i++){
+    const a0=rnd()*TAU, r0=R*(0.32+rnd()*0.10), r1=R*(0.60+rnd()*0.30);
+    x.strokeStyle='rgba(2,16,32,'+(0.10+rnd()*0.26).toFixed(3)+')';
+    x.lineWidth=1+rnd()*3.4;
+    x.beginPath();x.moveTo(...P(a0,r0));x.lineTo(...P(a0+(rnd()-0.5)*0.04,r1));x.stroke();
+  }
+  // crypts — irregular dark lacunae just outside the collarette
+  for(let i=0;i<34;i++){
+    const a0=rnd()*TAU, rr=R*(0.36+rnd()*0.16);
+    const w=R*(0.03+rnd()*0.055), h=R*(0.02+rnd()*0.035);
+    x.save();x.translate(...P(a0,rr));x.rotate(a0);
+    x.fillStyle='rgba(2,14,28,'+(0.20+rnd()*0.30).toFixed(3)+')';
+    x.beginPath();x.ellipse(0,0,w,h,0,0,TAU);x.fill();
+    x.restore();
+  }
+  // collarette — a wavy ring, not a perfect circle
+  x.strokeStyle='rgba(186,238,255,0.34)';x.lineWidth=R*0.028;
+  x.beginPath();
+  for(let i=0;i<=180;i++){
+    const a0=i/180*TAU, rr=R*(0.315+0.016*Math.sin(a0*9)+0.008*Math.sin(a0*23+1));
+    const q=P(a0,rr); i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);
+  }
+  x.stroke();
+  // fine sparkle
+  for(let i=0;i<160;i++){
+    const a0=rnd()*TAU, rr=R*(0.34+rnd()*0.52);
+    x.fillStyle='rgba(232,250,255,'+(0.05+rnd()*0.22).toFixed(3)+')';
+    x.beginPath();x.arc(...P(a0,rr),0.6+rnd()*1.8,0,TAU);x.fill();
+  }
+  // limbal shading, then dissolve the rim into the eyeball
+  const lg=x.createRadialGradient(R,R,R*0.66,R,R,R*0.96);
+  lg.addColorStop(0,'rgba(3,18,32,0)');
+  lg.addColorStop(0.62,'rgba(3,18,32,0.42)');
+  lg.addColorStop(1,'rgba(30,26,10,0.30)');
+  x.fillStyle=lg;x.fillRect(0,0,S,S);
+  x.globalCompositeOperation='destination-out';
+  const fade=x.createRadialGradient(R,R,R*0.80,R,R,R);
+  fade.addColorStop(0,'rgba(0,0,0,0)');
+  fade.addColorStop(0.52,'rgba(0,0,0,0.38)');
+  fade.addColorStop(1,'rgba(0,0,0,1)');
+  x.fillStyle=fade;x.fillRect(0,0,S,S);
+  x.globalCompositeOperation='source-over';
+  x.restore();
+  const t=new THREE.CanvasTexture(c);setSRGBTex(t);t.anisotropy=8;return t;
+}
+
+/* ---------- drifting dust / spark field ---------- */
+function dustField(count,rIn,rOut,color,size,spd,seed0){
+  let sd=(seed0||1337)>>>0;
+  const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const pos=new Float32Array(count*3), aSize=new Float32Array(count),
+        aPhase=new Float32Array(count), aSpd=new Float32Array(count);
+  for(let i=0;i<count;i++){
+    const u=rnd()*2-1, th=rnd()*Math.PI*2, r=rIn+(rOut-rIn)*Math.cbrt(rnd());
+    const sq=Math.sqrt(1-u*u);
+    pos[i*3]=Math.cos(th)*sq*r; pos[i*3+1]=u*r*0.8; pos[i*3+2]=Math.sin(th)*sq*r;
+    aSize[i]=size*(0.35+rnd()*1.3);
+    aPhase[i]=rnd()*6.283;
+    aSpd[i]=0.5+rnd();
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('aSize',new THREE.Float32BufferAttribute(aSize,1));
+  g.setAttribute('aPhase',new THREE.Float32BufferAttribute(aPhase,1));
+  g.setAttribute('aSpd',new THREE.Float32BufferAttribute(aSpd,1));
+  const m=new THREE.ShaderMaterial({
+    uniforms:{uTime:{value:0},uPix:{value:600},uColor:{value:new THREE.Color(color)},uSpd:{value:spd||1}},
+    vertexShader:[
+      'attribute float aSize;attribute float aPhase;attribute float aSpd;',
+      'uniform float uTime;uniform float uPix;uniform float uSpd;varying float vA;',
+      'void main(){',
+      ' float t=uTime*uSpd;',
+      ' vec3 p=position;',
+      ' p.y+=sin(t*0.32*aSpd+aPhase)*0.20;',
+      ' p.x+=cos(t*0.24*aSpd+aPhase*1.7)*0.16;',
+      ' p.z+=sin(t*0.19*aSpd+aPhase*2.3)*0.16;',
+      ' vec4 mv=modelViewMatrix*vec4(p,1.0);',
+      ' gl_PointSize=aSize*uPix/max(0.001,-mv.z);',
+      ' vA=0.25+0.75*pow(0.5+0.5*sin(t*1.5+aPhase*3.0),2.0);',
+      ' gl_Position=projectionMatrix*mv;}'].join('\n'),
+    fragmentShader:[
+      'uniform vec3 uColor;varying float vA;',
+      'void main(){',
+      ' float d=length(gl_PointCoord-0.5);',
+      ' float a=pow(smoothstep(0.5,0.0,d),3.0)*0.95;',
+      ' if(a<0.004)discard;',
+      ' gl_FragColor=vec4(uColor,a*vA);}'].join('\n'),
+    transparent:true,blending:THREE.NormalBlending,depthWrite:false,toneMapped:false});
+  const pts=new THREE.Points(g,m);pts.frustumCulled=false;
+  pts.userData.mat=m;return pts;
+}
+
+/* ---------- holographic UI panels that deploy off the orb ----------
+   Two layers per panel: a frosted glass plate (normal blending, so it
+   actually reads as a pane) and the readout ink on top (additive).   */
+function rrPath(x,X,Y,W,H,r){
+  x.beginPath();x.moveTo(X+r,Y);x.lineTo(X+W-r,Y);x.quadraticCurveTo(X+W,Y,X+W,Y+r);
+  x.lineTo(X+W,Y+H-r);x.quadraticCurveTo(X+W,Y+H,X+W-r,Y+H);x.lineTo(X+r,Y+H);
+  x.quadraticCurveTo(X,Y+H,X,Y+H-r);x.lineTo(X,Y+r);x.quadraticCurveTo(X,Y,X+r,Y);x.closePath();
+}
+/* Every readout is a function of time, so the cards keep running instead of
+   sitting there as a still. Redrawn on a throttle, not every frame.        */
+function paintInk(x,cw,ch,kind,t){
+  const S=cw/300;
+  const W=(a)=>'rgba(58,38,30,'+a+')';
+  x.clearRect(0,0,cw,ch);
+  const pad=16*S;
+  x.fillStyle=W(0.80);
+  x.font='600 '+Math.round(10.5*S)+'px "Inter", system-ui, sans-serif';
+  x.fillText(kind.label,pad,pad+9.5*S);
+  x.fillStyle=W(0.20+0.22*(0.5+0.5*Math.sin(t*2.2)));        // a slow pulse on the status tick
+  x.beginPath();x.arc(cw-pad-3*S,pad+5.5*S,2.6*S,0,6.283);x.fill();
+  x.strokeStyle=W(0.14);x.lineWidth=1*S;
+  x.beginPath();x.moveTo(pad,pad+18*S);x.lineTo(cw-pad,pad+18*S);x.stroke();
+  const bodyY=pad+29*S, bodyH=ch-bodyY-pad-9*S, bodyW=cw-pad*2;
+
+  if(kind.type==='area'){
+    x.strokeStyle=W(0.09);x.lineWidth=1*S;
+    for(let i=0;i<=3;i++){const py=bodyY+i*bodyH/3;
+      x.beginPath();x.moveTo(pad,py);x.lineTo(cw-pad,py);x.stroke();}
+    const sc=t*0.55;                                          // the trace scrolls leftward
+    const wave=(u)=>0.52+0.26*Math.sin(u*7.1-sc*3.1)+0.13*Math.sin(u*17.3-sc*1.7+1.2)
+                        +0.06*Math.sin(u*31.0-sc*4.3+0.4);
+    const pts=[];
+    for(let i=0;i<=72;i++){
+      const u=i/72;
+      pts.push([pad+u*bodyW,bodyY+bodyH*(1-Math.max(0.07,Math.min(0.95,wave(u))))]);
+    }
+    const gf=x.createLinearGradient(0,bodyY,0,bodyY+bodyH);
+    gf.addColorStop(0,'rgba(58,38,30,0.20)');gf.addColorStop(1,'rgba(58,38,30,0)');
+    x.beginPath();x.moveTo(pts[0][0],bodyY+bodyH);
+    pts.forEach(function(q){x.lineTo(q[0],q[1]);});
+    x.lineTo(pts[pts.length-1][0],bodyY+bodyH);x.closePath();
+    x.fillStyle=gf;x.fill();
+    x.strokeStyle=W(0.80);x.lineWidth=1.9*S;x.beginPath();
+    pts.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);});x.stroke();
+    const L=pts[pts.length-1];
+    x.fillStyle=W(0.95);x.beginPath();x.arc(L[0],L[1],3*S,0,6.283);x.fill();
+    x.strokeStyle=W(0.35);x.lineWidth=1*S;
+    x.beginPath();x.moveTo(L[0],bodyY);x.lineTo(L[0],bodyY+bodyH);x.stroke();
+
+  }else if(kind.type==='bars'){
+    const n=10,gw=bodyW/n;
+    x.strokeStyle=W(0.14);x.lineWidth=1*S;
+    x.beginPath();x.moveTo(pad,bodyY+bodyH);x.lineTo(cw-pad,bodyY+bodyH);x.stroke();
+    for(let i=0;i<n;i++){                                     // each bar breathes on its own phase
+      const v=0.18+0.74*Math.abs(Math.sin(i*1.73+0.6+t*(0.55+0.07*(i%4))));
+      const hh=bodyH*v, hot=v>0.74;
+      x.fillStyle=W(hot?0.82:0.30);
+      rrPath(x,pad+i*gw+gw*0.20,bodyY+bodyH-hh,gw*0.58,hh,Math.min(gw*0.28,3.2*S));x.fill();
+    }
+    x.save();x.setLineDash([6*S,5*S]);x.lineDashOffset=-t*14*S;
+    x.strokeStyle=W(0.42);x.lineWidth=1.4*S;
+    x.beginPath();x.moveTo(pad,bodyY+bodyH*0.24);x.lineTo(cw-pad,bodyY+bodyH*0.24);x.stroke();
+    x.restore();
+
+  }else if(kind.type==='waterfall'){
+    x.strokeStyle=W(0.09);x.lineWidth=1*S;
+    for(let i=0;i<=4;i++){const px=pad+i*bodyW/4;
+      x.beginPath();x.moveTo(px,bodyY);x.lineTo(px,bodyY+bodyH);x.stroke();}
+    const spans=[[0.00,0.97,0.78],[0.05,0.54,0.42],[0.09,0.28,0.34],
+                 [0.33,0.24,0.40],[0.40,0.16,0.30],[0.59,0.35,0.52]];
+    const rh=bodyH/spans.length;
+    const head=(t*0.24)%1;                                    // playhead sweeps the window
+    spans.forEach(function(sp,i){
+      const y=bodyY+i*rh+rh*0.24, hh=rh*0.50;
+      const grow=Math.min(1,Math.max(0,(head-sp[0])*4.2));    // spans fill in as it passes
+      const wdt=Math.max(3.5*S,sp[1]*bodyW*grow);
+      x.fillStyle=W(sp[2]*(0.45+0.55*grow));
+      rrPath(x,pad+sp[0]*bodyW,y,wdt,hh,hh*0.5);x.fill();
+    });
+    x.save();x.setLineDash([3*S,4*S]);
+    x.strokeStyle=W(0.55);x.lineWidth=1.3*S;
+    x.beginPath();x.moveTo(pad+bodyW*head,bodyY);x.lineTo(pad+bodyW*head,bodyY+bodyH);x.stroke();
+    x.restore();
+
+  }else{
+    const n=1284+Math.round(Math.sin(t*0.63)*9+Math.sin(t*1.7+1.1)*4+Math.sin(t*3.3)*1.5);
+    const txt=String(n).replace(/\B(?=(\d{3})+$)/,'\u2009');
+    x.fillStyle=W(0.90);
+    x.font='300 '+Math.round(bodyH*0.60)+'px "Inter", system-ui, sans-serif';
+    x.fillText(txt,pad,bodyY+bodyH*0.60);
+    x.strokeStyle=W(0.40);x.lineWidth=1.6*S;x.beginPath();
+    for(let i=0;i<=34;i++){
+      const u=i/34, v=0.5+0.42*Math.sin(u*8.6+0.5-t*1.6)*Math.sin(u*2.3+0.2-t*0.4);
+      const px=pad+u*bodyW, py=bodyY+bodyH*(0.74+0.22*(1-v));
+      i?x.lineTo(px,py):x.moveTo(px,py);
+    }
+    x.stroke();
+  }
+  x.fillStyle=W(0.46);
+  x.font='500 '+Math.round(8.5*S)+'px "Inter", system-ui, sans-serif';
+  x.fillText(kind.foot,pad,ch-pad+2*S);
+}
+function inkCanvas(kind,w,h){
+  const c=document.createElement('canvas');
+  const dpr=Math.min(devicePixelRatio||1,2);
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  const x=c.getContext('2d');
+  const draw=function(t){ x.setTransform(dpr,0,0,dpr,0,0); paintInk(x,w,h,kind,t); };
+  draw(0);
+  return { el:c, draw:draw };
+}
+/* ---------- iris: fibres, collarette and a limbal ring ---------- */
+function irisTexture(){
+  const S=1024,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d');
+  let sd=0x5eed1a>>>0;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const R=S/2, TAU=Math.PI*2;
+  const P=(a,r)=>[R+Math.cos(a)*r,R+Math.sin(a)*r];
+  x.save();x.beginPath();x.arc(R,R,R,0,TAU);x.clip();
+
+  // base: dark at the pupil, warm ring, then blue out to a deep limbus
+  const g=x.createRadialGradient(R,R,R*0.14,R,R,R);
+  g.addColorStop(0.00,'#06182b');
+  g.addColorStop(0.20,'#0e3a55');
+  g.addColorStop(0.33,'#3f7a6a');   // warm central heterochromia
+  g.addColorStop(0.44,'#2f86b4');
+  g.addColorStop(0.66,'#42b6e0');
+  g.addColorStop(0.84,'#1d6c9e');
+  g.addColorStop(1.00,'#06213a');
+  x.fillStyle=g;x.fillRect(0,0,S,S);
+
+  // radial furrows — long fine fibres from the collarette outward
+  for(let i=0;i<520;i++){
+    const a0=rnd()*TAU, wob=(rnd()-0.5)*0.05;
+    const r0=R*(0.30+rnd()*0.06), r1=R*(0.62+rnd()*0.34);
+    const grad=x.createLinearGradient(...P(a0,r0),...P(a0+wob,r1));
+    const al=(0.05+rnd()*0.20).toFixed(3);
+    grad.addColorStop(0,'rgba(214,246,255,'+al+')');
+    grad.addColorStop(1,'rgba(214,246,255,0)');
+    x.strokeStyle=grad;x.lineWidth=0.6+rnd()*2.4;
+    x.beginPath();x.moveTo(...P(a0,r0));
+    x.quadraticCurveTo(...P(a0+wob*0.5,(r0+r1)/2),...P(a0+wob,r1));x.stroke();
+  }
+  // darker counter-fibres for depth
+  for(let i=0;i<180;i++){
+    const a0=rnd()*TAU, r0=R*(0.32+rnd()*0.10), r1=R*(0.60+rnd()*0.30);
+    x.strokeStyle='rgba(2,16,32,'+(0.10+rnd()*0.26).toFixed(3)+')';
+    x.lineWidth=1+rnd()*3.4;
+    x.beginPath();x.moveTo(...P(a0,r0));x.lineTo(...P(a0+(rnd()-0.5)*0.04,r1));x.stroke();
+  }
+  // crypts — irregular dark lacunae just outside the collarette
+  for(let i=0;i<34;i++){
+    const a0=rnd()*TAU, rr=R*(0.36+rnd()*0.16);
+    const w=R*(0.03+rnd()*0.055), h=R*(0.02+rnd()*0.035);
+    x.save();x.translate(...P(a0,rr));x.rotate(a0);
+    x.fillStyle='rgba(2,14,28,'+(0.20+rnd()*0.30).toFixed(3)+')';
+    x.beginPath();x.ellipse(0,0,w,h,0,0,TAU);x.fill();
+    x.restore();
+  }
+  // collarette — a wavy ring, not a perfect circle
+  x.strokeStyle='rgba(186,238,255,0.34)';x.lineWidth=R*0.028;
+  x.beginPath();
+  for(let i=0;i<=180;i++){
+    const a0=i/180*TAU, rr=R*(0.315+0.016*Math.sin(a0*9)+0.008*Math.sin(a0*23+1));
+    const q=P(a0,rr); i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);
+  }
+  x.stroke();
+  // fine sparkle
+  for(let i=0;i<160;i++){
+    const a0=rnd()*TAU, rr=R*(0.34+rnd()*0.52);
+    x.fillStyle='rgba(232,250,255,'+(0.05+rnd()*0.22).toFixed(3)+')';
+    x.beginPath();x.arc(...P(a0,rr),0.6+rnd()*1.8,0,TAU);x.fill();
+  }
+  // limbal shading, then dissolve the rim into the eyeball
+  const lg=x.createRadialGradient(R,R,R*0.66,R,R,R*0.96);
+  lg.addColorStop(0,'rgba(3,18,32,0)');
+  lg.addColorStop(0.62,'rgba(3,18,32,0.42)');
+  lg.addColorStop(1,'rgba(30,26,10,0.30)');
+  x.fillStyle=lg;x.fillRect(0,0,S,S);
+  x.globalCompositeOperation='destination-out';
+  const fade=x.createRadialGradient(R,R,R*0.80,R,R,R);
+  fade.addColorStop(0,'rgba(0,0,0,0)');
+  fade.addColorStop(0.52,'rgba(0,0,0,0.38)');
+  fade.addColorStop(1,'rgba(0,0,0,1)');
+  x.fillStyle=fade;x.fillRect(0,0,S,S);
+  x.globalCompositeOperation='source-over';
+  x.restore();
+  const t=new THREE.CanvasTexture(c);setSRGBTex(t);t.anisotropy=8;return t;
+}
+
+/* ---------- drifting dust / spark field ---------- */
+function dustField(count,rIn,rOut,color,size,spd,seed0){
+  let sd=(seed0||1337)>>>0;
+  const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const pos=new Float32Array(count*3), aSize=new Float32Array(count),
+        aPhase=new Float32Array(count), aSpd=new Float32Array(count);
+  for(let i=0;i<count;i++){
+    const u=rnd()*2-1, th=rnd()*Math.PI*2, r=rIn+(rOut-rIn)*Math.cbrt(rnd());
+    const sq=Math.sqrt(1-u*u);
+    pos[i*3]=Math.cos(th)*sq*r; pos[i*3+1]=u*r*0.8; pos[i*3+2]=Math.sin(th)*sq*r;
+    aSize[i]=size*(0.35+rnd()*1.3);
+    aPhase[i]=rnd()*6.283;
+    aSpd[i]=0.5+rnd();
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('aSize',new THREE.Float32BufferAttribute(aSize,1));
+  g.setAttribute('aPhase',new THREE.Float32BufferAttribute(aPhase,1));
+  g.setAttribute('aSpd',new THREE.Float32BufferAttribute(aSpd,1));
+  const m=new THREE.ShaderMaterial({
+    uniforms:{uTime:{value:0},uPix:{value:600},uColor:{value:new THREE.Color(color)},uSpd:{value:spd||1}},
+    vertexShader:[
+      'attribute float aSize;attribute float aPhase;attribute float aSpd;',
+      'uniform float uTime;uniform float uPix;uniform float uSpd;varying float vA;',
+      'void main(){',
+      ' float t=uTime*uSpd;',
+      ' vec3 p=position;',
+      ' p.y+=sin(t*0.32*aSpd+aPhase)*0.20;',
+      ' p.x+=cos(t*0.24*aSpd+aPhase*1.7)*0.16;',
+      ' p.z+=sin(t*0.19*aSpd+aPhase*2.3)*0.16;',
+      ' vec4 mv=modelViewMatrix*vec4(p,1.0);',
+      ' gl_PointSize=aSize*uPix/max(0.001,-mv.z);',
+      ' vA=0.25+0.75*pow(0.5+0.5*sin(t*1.5+aPhase*3.0),2.0);',
+      ' gl_Position=projectionMatrix*mv;}'].join('\n'),
+    fragmentShader:[
+      'uniform vec3 uColor;varying float vA;',
+      'void main(){',
+      ' float d=length(gl_PointCoord-0.5);',
+      ' float a=pow(smoothstep(0.5,0.0,d),3.4)*0.85;',
+      ' if(a<0.004)discard;',
+      ' gl_FragColor=vec4(uColor,a*vA);}'].join('\n'),
+    transparent:true,blending:THREE.NormalBlending,depthWrite:false,toneMapped:false});
+  const pts=new THREE.Points(g,m);pts.frustumCulled=false;
+  pts.userData.mat=m;return pts;
+}
+
+/* ---------- holographic UI panels that deploy off the orb ----------
+   Two layers per panel: a frosted glass plate (normal blending, so it
+   actually reads as a pane) and the readout ink on top (additive).   */
+/* ═══════════ HUD texture ═══════════
+   Deliberately sparse: everything lives outside r=0.29 so the eye can roam
+   the middle of the visor without ever crossing a line.                    */
+function hudTexture(){
+  const S=2048,c=document.createElement('canvas');c.width=c.height=S;
+  const x=c.getContext('2d');
+  x.clearRect(0,0,S,S);
+  const cx=S/2,cy=S/2;
+  const W=(a)=>'rgba(232,246,255,'+a+')';
+  function circle(r,lw,al,dash){
+    x.save();x.strokeStyle=W(al);x.lineWidth=lw;
+    if(dash)x.setLineDash(dash);
+    x.beginPath();x.arc(cx,cy,r*S,0,Math.PI*2);x.stroke();x.restore();
+  }
+  function arc(r,a0,a1,lw,al,dash){
+    x.save();x.strokeStyle=W(al);x.lineWidth=lw;
+    if(dash)x.setLineDash(dash);
+    x.beginPath();x.arc(cx,cy,r*S,a0,a1);x.stroke();x.restore();
+  }
+  circle(0.462,2.2,0.16);                       // outer hairline
+  arc(0.424,-0.55,1.85,3.0,0.22,[22,26]);       // two soft dashed runs
+  arc(0.424,2.95,5.10,3.0,0.22,[22,26]);
+  circle(0.345,3.0,0.34);                       // instrument ring
+  for(let i=0;i<120;i++){                       // tick collar
+    const a=i/120*Math.PI*2, big=i%6===0, r0=0.324*S;
+    const r1=r0-(big?0.017:0.009)*S;
+    x.strokeStyle=W(big?0.34:0.18);x.lineWidth=big?2.6:1.6;
+    x.beginPath();x.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);
+    x.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);x.stroke();
+  }
+  // one small readout — everything else is line-work
+  x.fillStyle=W(0.26);
+  x.font='500 '+Math.round(S*0.0092)+'px "Inter", system-ui, sans-serif';
+  x.save();x.translate(S*0.600,S*0.638);x.rotate(-0.20);
+  ['GAZE LOCK','TRACE 22.4','FOV 0.84'].forEach(function(t,i){x.fillText(t,0,i*S*0.0158);});
+  x.restore();
+  const t=new THREE.CanvasTexture(c);
+  setSRGBTex(t);t.anisotropy=8;
+  return t;
+}
+
+/* ---------- polar cap geometry (flat disc wrapped on a sphere) ---------- */
+function capGeometry(radius,maxAngle,seg,rings){
+  const pos=[],uv=[],idx=[];
+  for(let j=0;j<=rings;j++){
+    const rt=j/rings, th=rt*maxAngle;
+    for(let i=0;i<=seg;i++){
+      const a=i/seg*Math.PI*2;
+      const sx=Math.sin(th)*Math.cos(a), sy=Math.sin(th)*Math.sin(a), sz=Math.cos(th);
+      pos.push(sx*radius,sy*radius,sz*radius);
+      uv.push(0.5+0.5*rt*Math.cos(a),0.5+0.5*rt*Math.sin(a));
+    }
+  }
+  for(let j=0;j<rings;j++)for(let i=0;i<seg;i++){
+    const a=j*(seg+1)+i,b=a+seg+1;
+    idx.push(a,b,a+1, b,b+1,a+1);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);g.computeVertexNormals();
+  return g;
+}
+
+/* ═══════════════════ THE ORB ═══════════════════
+   Local frame: +Z is the visor axis. The exoskeleton is a dark spherical
+   shell with a frontal cap removed, over-laid with a bright metal roll-cage
+   of swept meridian ribs and latitude bands.                              */
+function buildOrb(env){
+  const G=new THREE.Group();   // animated wrapper
+  const O=new THREE.Group();   // visor frame
+  G.add(O);
+
+  const MM=metalMaps();
+  const plain=(m)=>{const q=m.clone();q.normalMap=null;q.roughnessMap=null;m.userData.plain=q;return m;};
+  const NS=new THREE.Vector2(0.42,0.42);
+  const WHITE=new THREE.MeshPhysicalMaterial({color:0xece5d8,metalness:1.0,roughness:0.175,
+    envMap:env,envMapIntensity:1.7,clearcoat:0.35,clearcoatRoughness:0.06,side:THREE.DoubleSide,
+    normalMap:MM.normal,normalScale:NS,roughnessMap:MM.rough});plain(WHITE);
+  const GREY =new THREE.MeshPhysicalMaterial({color:0xb2aa9a,metalness:1.0,roughness:0.26,
+    envMap:env,envMapIntensity:1.45,side:THREE.DoubleSide,
+    normalMap:MM.normal,normalScale:new THREE.Vector2(0.7,0.7),roughnessMap:MM.rough});plain(GREY);
+  const SHELL=new THREE.MeshPhysicalMaterial({color:0x17190f,metalness:0.85,roughness:0.5,
+    envMap:env,envMapIntensity:0.55,side:THREE.DoubleSide,
+    normalMap:MM.normal,normalScale:new THREE.Vector2(0.32,0.32),roughnessMap:MM.rough});plain(SHELL);
+  const BLACK=new THREE.MeshStandardMaterial({color:0x0b0d08,metalness:0.5,roughness:0.72,
+    envMap:env,envMapIntensity:0.35});
+  const DARKP=new THREE.MeshPhysicalMaterial({color:0x7d7466,metalness:0.92,roughness:0.42,
+    envMap:env,envMapIntensity:1.05,side:THREE.DoubleSide,
+    normalMap:MM.normal,normalScale:new THREE.Vector2(0.6,0.6),roughnessMap:MM.rough});plain(DARKP);
+
+  const capA=0.865;                // visor half-angle
+  O.scale.set(1.045,0.965,1.0);
+  const SR=1.0;                    // shell radius
+
+  /* — inner body — */
+  const core=new THREE.Mesh(new THREE.SphereGeometry(0.845,64,44),
+    new THREE.MeshPhysicalMaterial({color:0x16170d,metalness:0.68,roughness:0.55,
+      envMap:env,envMapIntensity:0.45}));
+  O.add(core);
+
+  /* — internals seen through the visor — */
+  const inner=new THREE.Group();O.add(inner);
+  const bulb=new THREE.PointLight(0xffd08a,2.4,3.2,2.0);bulb.position.set(-0.10,0.12,0.34);inner.add(bulb);
+  const bulb2=new THREE.PointLight(0xfff0c8,1.1,2.6,2.0);bulb2.position.set(0.30,-0.20,0.30);inner.add(bulb2);
+  // broad dark deck across the lower half of the visor
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(1.30,0.60,0.34),
+    new THREE.MeshStandardMaterial({color:0x1b1d10,metalness:0.6,roughness:0.62,
+      envMap:env,envMapIntensity:0.35}));
+  deck.position.set(-0.02,-0.52,0.28);deck.rotation.z=0.06;inner.add(deck);
+  const ledge=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.10,0.22),
+    new THREE.MeshStandardMaterial({color:0x3a3d22,metalness:0.75,roughness:0.4,
+      envMap:env,envMapIntensity:0.6}));
+  ledge.position.set(-0.02,-0.20,0.40);ledge.rotation.z=0.05;inner.add(ledge);
+  const bay=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.30,0.16),
+    new THREE.MeshStandardMaterial({color:0x0d0e07,metalness:0.5,roughness:0.7,
+      envMap:env,envMapIntensity:0.25}));
+  bay.position.set(0.28,0.18,0.52);bay.rotation.z=-0.10;inner.add(bay);
+  for(let i=0;i<9;i++){
+    const w=0.09+((i*37)%23)/100, h=0.05+((i*53)%17)/120;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.04),BLACK);
+    const a=(i/9)*Math.PI*2+0.5, r=0.42+((i*29)%20)/70;
+    m.position.set(Math.cos(a)*r*0.85,Math.sin(a)*r*0.75,0.44+((i*17)%13)/90);
+    m.rotation.z=((i*31)%100)/110-0.45;
+    inner.add(m);
+  }
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.035,0.02),
+    new THREE.MeshBasicMaterial({color:0xffb02e,toneMapped:false}));
+  strip.position.set(-0.02,-0.55,0.62);strip.rotation.z=0.16;inner.add(strip);
+
+  /* — amber visor glass — */
+  const glass=new THREE.Mesh(new THREE.SphereGeometry(0.972,96,64),
+    new THREE.MeshPhysicalMaterial({
+      color:0xcfae4a,metalness:0.0,roughness:0.04,transmission:0.95,thickness:0.55,ior:1.44,
+      envMap:env,envMapIntensity:1.15,clearcoat:1,clearcoatRoughness:0.02,
+      attenuationColor:0xa88c24,attenuationDistance:3.2,
+      transparent:true,side:THREE.FrontSide}));
+  O.add(glass);
+
+  /* — dark shell, frontal cap removed — */
+  const shell=new THREE.Mesh(
+    new THREE.SphereGeometry(SR,140,90,0,Math.PI*2,capA,Math.PI-capA-0.02),SHELL);
+  shell.rotation.x=Math.PI/2;O.add(shell);
+
+  /* — visor rim — */
+  const rimR=Math.sin(capA)*SR, rimZ=Math.cos(capA)*SR;
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(rimR,0.023,16,170),WHITE);
+  rim.position.z=rimZ;O.add(rim);
+  const rim2=new THREE.Mesh(new THREE.TorusGeometry(rimR*1.012,0.009,10,170),GREY);
+  rim2.position.z=rimZ*0.985;O.add(rim2);
+
+  /* — exoskeleton: tiled shell with rounded-rect windows — */
+  const cage=new THREE.Group();O.add(cage);
+  const A=Math.PI/180;
+  const GAP=0.075, CR=0.115;
+  // three latitude bands of tiles; a missing tile is a window onto the dark shell
+  const bands=[
+    {t0:capA+0.115,t1:capA+0.70,n:8,off:0.00,r:1.135,keep:[1,1,0,1,1,1,1,0]},
+    {t0:capA+0.74, t1:capA+1.34,n:8,off:0.39,r:1.092,keep:[1,0,1,1,0,1,1,1]},
+    {t0:capA+1.42, t1:2.52,     n:6,off:0.18,r:1.070,keep:[1,1,0,1,1,1]}
+  ];
+  const TMAT=[WHITE,GREY,WHITE,DARKP,WHITE,GREY,WHITE,GREY];
+  bands.forEach(function(bd,bi){
+    const step=Math.PI*2/bd.n;
+    for(let i=0;i<bd.n;i++){
+      if(!bd.keep[i])continue;
+      const p0=bd.off+i*step+GAP*0.5, pl=step-GAP;
+      cage.add(spherePlate(SR*1.0,SR*bd.r,bd.t0,bd.t1-bd.t0,p0,pl,
+        TMAT[(i+bi*3)%TMAT.length],Math.max(10,Math.round(pl*26)),
+        Math.max(8,Math.round((bd.t1-bd.t0)*24)),CR));
+    }
+  });
+  // narrow rib strips bridging the window gaps so the cage reads as one piece
+  [[capA+0.68,0.055,1.055],[capA+1.36,0.05,1.045]].forEach(function(d){
+    for(let i=0;i<10;i++)
+      cage.add(spherePlate(SR*1.0,SR*d[2],d[0],d[1],i*0.6283+0.05,0.53,GREY,14,3,0.02));
+  });
+  // meridian spine ribs over the window seams
+  for(let i=0;i<8;i++){
+    cage.add(spherePlate(SR*1.0,SR*1.062,capA+0.03,2.42,i*(Math.PI/4)-0.030,0.060,GREY,4,40,0.0));
+  }
+  // bright lip framing the visor, then a dark gasket before the plates
+  cage.add(spherePlate(SR*1.0,SR*1.070,capA+0.010,0.040,0,Math.PI*2,WHITE,150,3));
+  cage.add(spherePlate(SR*1.0,SR*1.030,capA+0.052,0.055,0,Math.PI*2,SHELL,150,3));
+
+  /* — greebles: the small hardware that makes it read as built, not moulded — */
+  const sphDir=(th,ph)=>new THREE.Vector3(Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th));
+  const place=(m,th,ph,r)=>{const d=sphDir(th,ph);m.position.copy(d).multiplyScalar(r);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),d);cage.add(m);return m;};
+  let gs=7919;const grn=()=>{gs=(gs*1103515245+12345)>>>0;return gs/4294967296;};
+  const boltG=new THREE.CylinderGeometry(0.020,0.023,0.026,6);
+  for(let i=0;i<74;i++){
+    const th=capA+0.10+grn()*1.55, ph=grn()*6.283, d=sphDir(th,ph);
+    const bl=new THREE.Mesh(boltG,GREY);
+    bl.position.copy(d).multiplyScalar(SR*(1.10+grn()*0.008));
+    bl.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);
+    cage.add(bl);
+  }
+  const ventG=new THREE.BoxGeometry(0.150,0.019,0.030);
+  for(let k=0;k<9;k++){
+    const g2=new THREE.Group();
+    for(let j=0;j<4;j++){
+      const b=new THREE.Mesh(ventG,DARKP);
+      b.position.set(0,(j-1.5)*0.044,0);b.rotation.x=-0.45;g2.add(b);
+    }
+    place(g2,capA+0.20+grn()*1.15,grn()*6.283,SR*1.085).rotateZ(grn()*3.14);
+  }
+  const padG=new THREE.BoxGeometry(0.19,0.125,0.032);
+  for(let k=0;k<12;k++)
+    place(new THREE.Mesh(padG,k%2?WHITE:DARKP),capA+0.14+grn()*1.5,grn()*6.283,SR*1.098)
+      .rotateZ(grn()*3.14);
+  const markG=new THREE.BoxGeometry(0.112,0.046,0.013);
+  for(let k=0;k<16;k++)
+    place(new THREE.Mesh(markG,k%3?GREY:DARKP),capA+0.16+grn()*1.5,grn()*6.283,SR*1.104)
+      .rotateZ(grn()*3.14);
+  const rivG=new THREE.SphereGeometry(0.015,8,6);
+  for(let k=0;k<12;k++){
+    const th0=capA+0.18+grn()*1.4, ph0=grn()*6.283, n=3+Math.floor(grn()*4);
+    for(let j=0;j<n;j++){
+      const m=new THREE.Mesh(rivG,GREY);
+      m.position.copy(sphDir(th0+(j-1)*0.045,ph0+(j%2)*0.03)).multiplyScalar(SR*1.106);
+      cage.add(m);
+    }
+  }
+  for(let k=0;k<4;k++){                                  // stand-off antennae
+    const g2=new THREE.Group();
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.015,0.16,8),GREY);
+    st.rotation.x=Math.PI/2;st.position.z=0.08;
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(0.020,10,8),WHITE);tip.position.z=0.17;
+    g2.add(st,tip);
+    place(g2,capA+0.32+grn()*1.1,grn()*6.283,SR*1.08);
+  }
+  const hoseMat=new THREE.MeshStandardMaterial({color:0x241f19,metalness:0.5,roughness:0.78,
+    envMap:env,envMapIntensity:0.4,normalMap:MM.normal,normalScale:new THREE.Vector2(1.8,1.8)});
+  [[1.35,0.35,1.05],[1.92,2.55,0.75],[1.15,4.35,0.90],
+   [1.62,1.35,0.85],[2.10,5.20,0.70]].forEach(function(d){
+    const th=d[0],ph0=d[1],span=d[2],pts=[];
+    for(let i=0;i<=24;i++){
+      const u=i/24;
+      pts.push(sphDir(th+Math.sin(u*3.14)*0.16,ph0+u*span).multiplyScalar(SR*1.062));
+    }
+    cage.add(new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,0.024,9,false),hoseMat));
+  });
+
+  /* — green light slot on the right flank — */
+  const slotDir=new THREE.Vector3(0.885,-0.375,0.27).normalize();
+  const slot=new THREE.Group();
+  const outline=roundedRectShape(0.155,0.54,0.076);
+  const hole=roundedRectShape(0.082,0.465,0.040);
+  outline.holes.push(new THREE.Path(hole.getPoints(48).reverse()));
+  const slotRing=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:0.045,bevelEnabled:false}),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(0x24ff52).multiplyScalar(2.0),toneMapped:false}));
+  const slotCore=new THREE.Mesh(
+    new THREE.ExtrudeGeometry(roundedRectShape(0.112,0.50,0.055),{depth:0.02,bevelEnabled:false}),
+    new THREE.MeshBasicMaterial({color:0xdcff7a,toneMapped:false}));
+  slotCore.position.z=-0.022;
+  const housing=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.70,0.14),BLACK);
+  housing.position.z=-0.10;
+  slot.add(housing,slotCore,slotRing);
+  const sg=glowSprite(0x54ff74,1.0,0.55);sg.scale.set(0.62,1.25,1);slot.add(sg);
+  slot.position.copy(slotDir).multiplyScalar(1.045);
+  slot.lookAt(slotDir.clone().multiplyScalar(3));
+  O.add(slot);
+
+  /* — left octagonal pod — */
+  const podDir=new THREE.Vector3(-0.97,0.10,0.20).normalize();
+  const pod=new THREE.Group();
+  const podOut=new THREE.Mesh(new THREE.CylinderGeometry(0.335,0.395,0.30,8,1,false),WHITE);
+  const podIn =new THREE.Mesh(new THREE.CylinderGeometry(0.272,0.272,0.335,8),BLACK);
+  podOut.rotation.x=Math.PI/2;podIn.rotation.x=Math.PI/2;
+  podOut.rotation.y=Math.PI/8;podIn.rotation.y=Math.PI/8;
+  pod.add(podOut,podIn);
+  pod.position.copy(podDir).multiplyScalar(0.995);
+  pod.lookAt(podDir.clone().multiplyScalar(3));
+  O.add(pod);
+
+  /* — bottom port + hex bolt — */
+  const portDir=new THREE.Vector3(-0.32,-0.86,0.40).normalize();
+  const port=new THREE.Group();
+  const pc=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.115,0.17,26),WHITE);
+  const bolt=new THREE.Mesh(new THREE.CylinderGeometry(0.058,0.058,0.215,6),
+    new THREE.MeshPhysicalMaterial({color:0xc3c6bd,metalness:1,roughness:0.2,
+      envMap:env,envMapIntensity:1.5}));
+  pc.rotation.x=Math.PI/2;bolt.rotation.x=Math.PI/2;
+  port.add(pc,bolt);
+  port.position.copy(portDir).multiplyScalar(1.0);
+  port.lookAt(portDir.clone().multiplyScalar(3));
+  O.add(port);
+
+  /* — green LED mast — */
+  const mastDir=new THREE.Vector3(0.16,0.80,0.58).normalize();
+  const mast=new THREE.Group();
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(0.038,0.048,0.17,16),WHITE);
+  post.rotation.x=Math.PI/2;post.position.z=0.085;
+  const ledRing=new THREE.Mesh(new THREE.TorusGeometry(0.042,0.014,14,40),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(0x30ff55).multiplyScalar(2.4),toneMapped:false}));
+  ledRing.position.z=0.175;
+  const ledCore=new THREE.Mesh(new THREE.CircleGeometry(0.028,24),
+    new THREE.MeshBasicMaterial({color:0x06210a}));
+  ledCore.position.z=0.178;
+  const lg=glowSprite(0x48ff66,0.30,0.85);lg.position.z=0.18;
+  mast.add(post,ledRing,ledCore,lg);
+  mast.position.copy(mastDir).multiplyScalar(0.995);
+  mast.lookAt(mastDir.clone().multiplyScalar(3));
+  O.add(mast);
+
+  /* — eye: fibrous iris, black pupil, catchlight, soft halo behind — */
+  const irisDir=new THREE.Vector3(-0.245,0.005,0.955).normalize();
+  const FWD=new THREE.Vector3(0,0,1);
+  const iris=new THREE.Group();
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(0.276,96),
+    new THREE.MeshBasicMaterial({map:irisTexture(),transparent:true,toneMapped:false,
+      depthWrite:false}));
+  iris.add(disc);
+  const cor=new THREE.Mesh(new THREE.CircleGeometry(0.086,48),
+    new THREE.MeshBasicMaterial({color:0x02060d,toneMapped:false}));
+  cor.position.set(0,0,0.012);iris.add(cor);                       // pupil, properly black
+  const cl1=new THREE.Mesh(new THREE.CircleGeometry(0.0235,26),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(0xffffff).multiplyScalar(2.4),
+      toneMapped:false}));
+  cl1.position.set(-0.071,0.077,0.026);iris.add(cl1);              // catchlight
+  const clg=glowSprite(0xffffff,0.170,0.55);clg.position.set(-0.071,0.077,0.024);iris.add(clg);
+  const cl2=new THREE.Mesh(new THREE.CircleGeometry(0.0098,18),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(0xdff4ff).multiplyScalar(1.7),toneMapped:false}));
+  cl2.position.set(0.080,-0.073,0.026);iris.add(cl2);              // secondary glint
+  iris.position.copy(irisDir).multiplyScalar(1.006);               // clear of the 0.972 dome
+  iris.quaternion.setFromUnitVectors(FWD,irisDir);
+  O.add(iris);
+
+  /* — HUD — */
+  // 0.96 of the cap angle keeps it inside the visor rim so nothing wraps onto the
+  // flank to be read from behind; FrontSide kills any mirrored back face.
+  const hud=new THREE.Mesh(capGeometry(1.020,capA*0.96,120,54),
+    new THREE.MeshBasicMaterial({map:hudTexture(),transparent:true,toneMapped:false,
+      blending:THREE.AdditiveBlending,depthWrite:false,opacity:1.0,side:THREE.FrontSide}));
+  O.add(hud);
+
+  G.userData={hud:hud,iris:iris,ledGlow:lg,slotGlow:sg,frame:O,
+    pupil:cor,irisDisc:disc,irisBase:irisDir.clone(),eyeDir:irisDir.clone()};
+  return G;
+}
+/* ═══════════════════ THE CLOVER ═══════════════════ */
+function ropeTexture(){
+  const w=512,h=128,c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#8c7448');g.addColorStop(0.42,'#d3bd90');g.addColorStop(1,'#6d5c3c');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.strokeStyle='#161a5c';x.lineWidth=5.5;x.lineCap='round';
+  for(let i=0;i<30;i++)for(let j=0;j<8;j++){
+    const px=i*(w/30)+(j%2?w/60:0)+8, py=j*(h/7);
+    x.beginPath();x.moveTo(px-4.5,py-6);x.lineTo(px+4.5,py+6);x.stroke();
+  }
+  x.globalAlpha=0.18;x.fillStyle='#4a3d22';
+  for(let j=0;j<7;j++){x.fillRect(0,j*(h/6)-1,w,2);}
+  x.globalAlpha=1;
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  t.repeat.set(5,1);setSRGBTex(t);return t;
+}
+function fresnelMat(cool,warm,intensity,power){
+  return new THREE.ShaderMaterial({
+    uniforms:{uCool:{value:new THREE.Color(cool)},uWarm:{value:new THREE.Color(warm)},
+      uInt:{value:intensity},uPow:{value:power}},
+    vertexShader:[
+      'varying vec3 vN;varying vec3 vV;varying vec3 vW;',
+      'void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);',
+      'vV=normalize(-mv.xyz);vN=normalize(normalMatrix*normal);',
+      'vW=normalize(mat3(modelMatrix)*normal);',
+      'gl_Position=projectionMatrix*mv;}'].join('\n'),
+    fragmentShader:[
+      'uniform vec3 uCool;uniform vec3 uWarm;uniform float uInt;uniform float uPow;',
+      'varying vec3 vN;varying vec3 vV;varying vec3 vW;',
+      'void main(){',
+      ' float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),uPow);',
+      ' float m=smoothstep(-0.55,0.75,vW.y+vW.x*0.35);',
+      ' vec3 c=mix(uWarm,uCool,m);',
+      ' float a=clamp(f*uInt,0.0,1.0);',
+      ' gl_FragColor=vec4(c*a,a);}'].join('\n'),
+    transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+    side:THREE.DoubleSide,toneMapped:false});
+}
+/* smudges and ripples so the glass has a surface, not a perfect ideal */
+let _glassMaps=null;
+function glassMaps(){
+  if(_glassMaps)return _glassMaps;
+  const S=512;
+  let sd=0xbeef77>>>0;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  const hc=document.createElement('canvas');hc.width=hc.height=S;
+  const h=hc.getContext('2d');
+  h.fillStyle='#808080';h.fillRect(0,0,S,S);
+  for(let i=0;i<150;i++){                        // soft blown-glass swells
+    const x0=rnd()*S,y0=rnd()*S,r=24+rnd()*130,v=rnd()>0.5?1:-1;
+    const g=h.createRadialGradient(x0,y0,0,x0,y0,r);
+    g.addColorStop(0,'rgba('+(128+v*20)+','+(128+v*20)+','+(128+v*20)+',0.5)');
+    g.addColorStop(1,'rgba(128,128,128,0)');
+    h.fillStyle=g;h.fillRect(x0-r,y0-r,r*2,r*2);
+  }
+  h.globalAlpha=0.34;                            // drawn ripples
+  for(let i=0;i<150;i++){
+    const y0=rnd()*S, amp=3+rnd()*10, ph=rnd()*6.3;
+    h.strokeStyle=rnd()>0.5?'#9c9c9c':'#646464';h.lineWidth=0.8+rnd()*2.6;
+    h.beginPath();
+    for(let k=0;k<=32;k++){const px=k/32*S;
+      const py=y0+Math.sin(k/32*6.283*(1+rnd()*0.02)+ph)*amp;
+      k?h.lineTo(px,py):h.moveTo(px,py);}
+    h.stroke();
+  }
+  // dust and seed inclusions caught in the pour
+  h.globalAlpha=0.55;
+  for(let i=0;i<900;i++){
+    const x0=rnd()*S,y0=rnd()*S,r=0.5+rnd()*2.2;
+    h.fillStyle=rnd()>0.5?'rgba(168,168,168,0.8)':'rgba(96,96,96,0.7)';
+    h.beginPath();h.arc(x0,y0,r,0,6.283);h.fill();
+  }
+  // faint scratch pattern from handling
+  h.globalAlpha=0.22;
+  for(let i=0;i<180;i++){
+    const x0=rnd()*S,y0=rnd()*S,a=rnd()*6.283,l=8+rnd()*60;
+    h.strokeStyle=rnd()>0.5?'#c8c8c8':'#5e5e5e';h.lineWidth=0.5+rnd()*0.9;
+    h.beginPath();h.moveTo(x0,y0);h.lineTo(x0+Math.cos(a)*l,y0+Math.sin(a)*l);h.stroke();
+  }
+  h.globalAlpha=1;
+  const bc=document.createElement('canvas');bc.width=bc.height=S;
+  const b=bc.getContext('2d');b.filter='blur(1.1px)';b.drawImage(hc,0,0);b.filter='none';
+  const src=b.getImageData(0,0,S,S).data;
+  const nc=document.createElement('canvas');nc.width=nc.height=S;
+  const nx=nc.getContext('2d');const ni=nx.createImageData(S,S);const nd=ni.data;
+  const at=(x,y)=>src[(((y+S)%S)*S+((x+S)%S))*4]/255;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    const dx=(at(x+1,y-1)+2*at(x+1,y)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x-1,y)+at(x-1,y+1));
+    const dy=(at(x-1,y+1)+2*at(x,y+1)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x,y-1)+at(x+1,y-1));
+    const ax=-dx*2.2,ay=-dy*2.2,il=1/Math.sqrt(ax*ax+ay*ay+1),o=(y*S+x)*4;
+    nd[o]=(ax*il*0.5+0.5)*255;nd[o+1]=(ay*il*0.5+0.5)*255;nd[o+2]=(il*0.5+0.5)*255;nd[o+3]=255;
+  }
+  nx.putImageData(ni,0,0);
+  const rc=document.createElement('canvas');rc.width=rc.height=S;
+  const rx2=rc.getContext('2d');const ri=rx2.createImageData(S,S);const rd=ri.data;
+  const raw=h.getImageData(0,0,S,S).data;
+  for(let i=0;i<raw.length;i+=4){
+    const v=Math.min(1,Math.max(0,0.045+(0.5-raw[i]/255)*0.52));
+    rd[i]=rd[i+1]=rd[i+2]=v*255;rd[i+3]=255;
+  }
+  rx2.putImageData(ri,0,0);
+  const mk=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.anisotropy=8;return t;};
+  _glassMaps={normal:mk(nc),rough:mk(rc)};
+  return _glassMaps;
+}
+function glassParts(env){
+  const GM=glassMaps();
+  // DoubleSide + real opacity = you see the far wall through the near one, which
+  // is what gives these body instead of a neon outline.
+  const glass=new THREE.MeshPhysicalMaterial({
+    color:0xdce9fc,metalness:0.0,roughness:0.045,
+    envMap:env,envMapIntensity:5.6,
+    clearcoat:1,clearcoatRoughness:0.02,
+    iridescence:0.72,iridescenceIOR:1.32,iridescenceThicknessRange:[140,760],
+    transparent:true,opacity:0.38,depthWrite:false,
+    normalMap:GM.normal,normalScale:new THREE.Vector2(0.55,0.55),
+    roughnessMap:GM.rough,
+    specularIntensity:1.0,side:THREE.DoubleSide});
+  const core=new THREE.MeshPhysicalMaterial({
+    color:0xa8cbe9,metalness:0.0,roughness:0.18,
+    envMap:env,envMapIntensity:2.2,
+    normalMap:GM.normal,normalScale:new THREE.Vector2(0.35,0.35),
+    transparent:true,opacity:0.22,depthWrite:false,side:THREE.BackSide});
+  return {glass:glass,core:core,
+          rim:fresnelMat(0x35b4ff,0xff9838,1.05,2.3),
+          hot:fresnelMat(0xf2fbff,0xfff4e2,1.75,8.5)};
+}
+function shelled(geo,P,G){
+  const inner=new THREE.Mesh(geo,P.core);inner.scale.setScalar(0.88);G.add(inner);
+  G.add(new THREE.Mesh(geo,P.glass));
+  G.add(new THREE.Mesh(geo,P.rim));
+  G.add(new THREE.Mesh(geo,P.hot));
+}
+/* card 1 — three square links locked through one another and bound by a
+   single band, so it reads as one object like the other two               */
+function buildTraceChain(env){
+  const G=new THREE.Group(),P=glassParts(env);
+  const geo=new THREE.TorusGeometry(0.62,0.115,4,4);        // 4 sides = a square link
+  [[0,0,0],[0,Math.PI/2,0.20],[Math.PI/2,0,-0.20]].forEach(function(r){
+    const sub=new THREE.Group();
+    sub.rotation.set(r[0],r[1],r[2]);
+    shelled(geo,P,sub);G.add(sub);
+  });
+  // the band that ties them together
+  const band=new THREE.MeshStandardMaterial({
+    map:ropeTexture(),roughness:0.66,metalness:0.05,envMap:env,envMapIntensity:0.22});
+  const b1=new THREE.Mesh(new THREE.TorusGeometry(0.80,0.072,18,130),band);
+  b1.rotation.x=Math.PI/2;b1.rotation.z=0.14;
+  const b2=new THREE.Mesh(new THREE.TorusGeometry(0.80,0.072,18,130),band);
+  b2.rotation.y=Math.PI/2;b2.rotation.x=0.14;
+  G.add(b1,b2);
+  return G;
+}
+/* card 2 — a hard crystal held inside a cage */
+function buildGuardCrystal(env){
+  const G=new THREE.Group(),P=glassParts(env);
+  shelled(new THREE.OctahedronGeometry(1.02,0),P,G);
+  const band=new THREE.MeshStandardMaterial({
+    map:ropeTexture(),roughness:0.7,metalness:0.0,envMap:env,envMapIntensity:0.18});
+  const r1=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.062,18,140),band);
+  r1.rotation.x=Math.PI/2;r1.rotation.z=0.16;
+  const r2=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.062,18,140),band);
+  r2.rotation.y=Math.PI/2;r2.rotation.x=0.16;
+  G.add(r1,r2);
+  return G;
+}
+/* card 3 — a bound cluster of units */
+function buildFleetCluster(env){
+  const G=new THREE.Group(),P=glassParts(env);
+  const d=0.50,geo=new THREE.BoxGeometry(0.62,0.62,0.62);
+  [[-1,1,0.10,0.22],[1,1,-0.12,-0.35],[-1,-1,-0.08,0.48],[1,-1,0.14,-0.18]].forEach(function(p){
+    const sub=new THREE.Group();
+    sub.position.set(p[0]*d,p[1]*d,p[2]);
+    sub.rotation.set(p[3]*0.6,p[3],p[3]*0.35);
+    shelled(geo,P,sub);G.add(sub);
+  });
+  const mid=new THREE.Group();mid.rotation.set(0.5,0.7,0.2);
+  shelled(new THREE.BoxGeometry(0.46,0.46,0.46),P,mid);G.add(mid);
+  const rope=new THREE.MeshStandardMaterial({
+    map:ropeTexture(),roughness:0.7,metalness:0.0,envMap:env,envMapIntensity:0.18});
+  const r1=new THREE.Mesh(new THREE.TorusGeometry(0.575,0.082,20,150),rope);
+  r1.rotation.y=Math.PI/2;r1.rotation.x=0.12;
+  const r2=new THREE.Mesh(new THREE.TorusGeometry(0.575,0.082,20,150),rope);
+  r2.rotation.x=Math.PI/2;r2.rotation.z=0.12;
+  G.add(r1,r2);
+  return G;
+}
+
+/* ═══════════════════ HERO ORB SCENE ═══════════════════ */
+(function(){
+  const cv=document.getElementById('orbCanvas');if(!cv)return;
+  let renderer,scene,camera,orb,env,running=true;
+  try{
+    renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,premultipliedAlpha:false,powerPreference:'high-performance'});
+  }catch(e){console.warn(e);return;}
+  renderer.setPixelRatio(ORB_DPR());
+  setSRGBOut(renderer);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=0.90;
+  renderer.setClearColor(0x000000,0);   // the sky shows through
+
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(28,1,0.1,60);
+  camera.position.set(0,0,6.85);
+
+  env=studioEnv(renderer,{key:6.2,rim:0xff8a44,rimI:3.4,warm:2.0,top:1.4,bg:0x3a3230});
+  scene.environment=env;
+
+  // key follows the branch scene's sun, up and to the right
+  const key=new THREE.DirectionalLight(0xfff0dc,2.5);key.position.set(3.6,4.6,3.0);scene.add(key);
+  // hot sunset rim raking the far shoulder
+  const rim=new THREE.DirectionalLight(0xff9040,2.6);rim.position.set(5.0,1.4,-3.4);scene.add(rim);
+  // bounce off the lit ground haze
+  const warm=new THREE.DirectionalLight(0xffb877,0.85);warm.position.set(-1.6,-3.2,2.4);scene.add(warm);
+  // cool zenith fill keeps the shadow side from going muddy
+  const fill=new THREE.DirectionalLight(0x9fb4d6,0.55);fill.position.set(-3.8,2.6,1.2);scene.add(fill);
+  const under=new THREE.DirectionalLight(0xffd0a0,0.30);under.position.set(0.4,-3.4,0.8);scene.add(under);
+  scene.add(new THREE.AmbientLight(0xb2938a,0.24));
+
+  orb=buildOrb(env);
+  orb.scale.setScalar(0.62);
+  scene.add(orb);
+
+
+  // ── deployable holo UI ──
+  const HOLO=[
+    {p:[ 1.54, 0.70,0.50],a:[ 0.66, 0.48,0.58],w:1.14,h:0.62,
+     k:{label:'PERCEPTION',type:'area',foot:'FUSION 0.842 · 12 SENSORS',value:''}},
+    {p:[ 1.60, 0.12,0.45],a:[ 0.90, 0.06,0.50],w:1.02,h:0.56,
+     k:{label:'POLICY',type:'bars',foot:'ENVELOPE NOMINAL',value:''}},
+    {p:[-1.46,-0.70,0.60],a:[-0.54,-0.60,0.60],w:1.18,h:0.52,
+     k:{label:'TRACE',type:'waterfall',foot:'22.4 ms · 6 SPANS',value:''}},
+    {p:[-1.74, 0.32,0.55],a:[-0.86,-0.08,0.54],w:0.80,h:0.44,
+     k:{label:'UNITS',type:'value',foot:'ONLINE',value:'1 284'}}
+  ];
+  const holoGrp=new THREE.Group();holoGrp.scale.setScalar(0.775);scene.add(holoGrp);
+  const holoHost=document.getElementById('holoHost');
+  const PX_PER_UNIT=300;                       // the ink canvases are authored at this scale
+  const panels=HOLO.map(function(d,i){
+    const g=new THREE.Object3D();              // an invisible carrier; the card itself is DOM
+    g.userData.target=new THREE.Vector3(d.p[0],d.p[1],d.p[2]);
+    g.userData.anchor=new THREE.Vector3(d.a[0],d.a[1],d.a[2]);
+    g.userData.delay=0.35+i*0.16;
+    g.userData.phase=i*1.7;
+    holoGrp.add(g);
+    const el=document.createElement('div');
+    el.className='holo';
+    el.style.width =(d.w*0.775*PX_PER_UNIT)+'px';
+    el.style.height=(d.h*0.775*PX_PER_UNIT)+'px';
+    const ink=inkCanvas(d.k,Math.round(d.w*PX_PER_UNIT),Math.round(d.h*PX_PER_UNIT));
+    ink.el.style.width='100%';ink.el.style.height='100%';ink.el.style.display='block';
+    el.appendChild(ink.el);
+    g.userData.ink=ink;
+    g.userData.nextDraw=i*0.05;          // stagger so the four never repaint on one frame
+    g.userData.idx=i;
+    holoHost.appendChild(el);
+    g.userData.el=el;
+    return g;
+  });
+  const projV=new THREE.Vector3();
+
+  const dust=dustField(460,1.15,4.0,0xfff0dc,0.052,1.0,9161);scene.add(dust);
+  const motes=dustField(160,0.95,2.2,0xffe2c0,0.034,1.6,4423);scene.add(motes);
+  const sparks=dustField(70,0.85,1.7,0x9dffb0,0.032,2.4,7717);
+  sparks.position.set(0.55,-0.15,0.25);scene.add(sparks);
+
+
+  function resize(){
+    const r=cv.getBoundingClientRect();
+    const w=Math.max(2,Math.round(r.width)),h=Math.max(2,Math.round(r.height));
+    renderer.setPixelRatio(ORB_DPR());
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    const k=h*0.9;
+    dust.userData.mat.uniforms.uPix.value=k;
+    motes.userData.mat.uniforms.uPix.value=k;
+    sparks.userData.mat.uniforms.uPix.value=k;
+  }
+  resize();addEventListener('resize',function(){resize();remeasure();});
+
+  let mx=0,my=0,tmx=0,tmy=0;
+  const EYE_W=new THREE.Vector3(),EYE_L=new THREE.Vector3(),EYE_T=new THREE.Vector3(),
+        EYE_F=new THREE.Vector3(0,0,1),EYE_Q=new THREE.Quaternion();
+  const HEAD_T=new THREE.Vector3(),HEAD_Q=new THREE.Quaternion(),
+        IDLE_Q=new THREE.Quaternion(),IDLE_E=new THREE.Euler();
+  let box=null;
+  const remeasure=()=>{box=cv.getBoundingClientRect();};
+  addEventListener('scroll',remeasure,{passive:true});
+  addEventListener('pointermove',e=>{
+    if(!box||!box.height)remeasure();
+    if(!box.height)return;
+    tmx=(e.clientX-(box.left+box.width*0.5))/(box.height*0.5);
+    tmy=(e.clientY-(box.top+box.height*0.5))/(box.height*0.5);
+  },{passive:true});
+
+  const io=new IntersectionObserver(es=>{running=es[0].isIntersecting},{threshold:0});
+  io.observe(cv);
+
+  const t0=performance.now();
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(!running)return;
+    const t=(performance.now()-t0)/1000;
+    mx+=(tmx-mx)*0.05;my+=(tmy-my)*0.05;
+    // aim the visor at the cursor, with a small resting bias so it never sits dead flat
+    HEAD_T.set(tmx*0.62-0.24,-tmy*0.58+0.12,3.35).normalize();
+    HEAD_Q.setFromUnitVectors(EYE_F,HEAD_T);
+    IDLE_E.set(Math.sin(t*0.315)*0.045,Math.sin(t*0.235)*0.075,0.05+Math.sin(t*0.19)*0.03);
+    IDLE_Q.setFromEuler(IDLE_E);
+    HEAD_Q.multiply(IDLE_Q);
+    orb.quaternion.slerp(HEAD_Q,0.055);          // head is heavier than the eye
+    orb.position.y=Math.sin(t*0.55)*0.04;
+    const u=orb.userData;
+    // ── the eye follows the pointer ──
+    EYE_W.set(tmx*4.0,-tmy*3.0,1.0).normalize();          // where the cursor is, camera space
+    EYE_Q.copy(orb.quaternion).invert();
+    EYE_L.copy(EYE_W).applyQuaternion(EYE_Q).normalize(); // into the orb's frame
+    const ang=EYE_L.angleTo(EYE_F);                       // visor axis is local +Z
+    if(ang>0.34)EYE_T.copy(EYE_F).lerp(EYE_L,0.34/ang).normalize();
+    else EYE_T.copy(EYE_L);
+    u.eyeDir.lerp(EYE_T,0.16).normalize();      // the eye darts first
+    u.iris.position.copy(u.eyeDir).multiplyScalar(0.978);
+    u.iris.quaternion.setFromUnitVectors(EYE_F,u.eyeDir);
+    u.pupil.position.set(mx*0.024,-my*0.019,0.012);       // pupil drifts a touch further
+    // living iris: slow dilation, a faster flicker, and drifting fibres
+    const dil=1+0.155*Math.sin(t*0.62)+0.055*Math.sin(t*1.9+1.1)+0.03*Math.sin(t*4.7);
+    u.pupil.scale.setScalar(dil);
+    u.irisDisc.rotation.z=t*0.038;
+    u.irisDisc.scale.setScalar(1+0.016*Math.sin(t*0.7+0.6));
+    u.hud.rotation.z=t*0.055;
+    u.ledGlow.material.opacity=0.75+Math.sin(t*3.1)*0.22;
+    dust.userData.mat.uniforms.uTime.value=t;
+    motes.userData.mat.uniforms.uTime.value=t;
+    sparks.userData.mat.uniforms.uTime.value=t;
+    dust.rotation.y=t*0.02;motes.rotation.y=-t*0.03;
+    // holo UI: deploy outward from the orb, then breathe
+    holoGrp.quaternion.copy(orb.quaternion).slerp(new THREE.Quaternion(),0.86);
+    const cvw=cv.clientWidth, cvh=cv.clientHeight;
+    panels.forEach(function(g){
+      const u=Math.max(0,Math.min(1,(t-g.userData.delay)/0.85));
+      const e=1-Math.pow(1-u,3);
+      const tg=g.userData.target, an=g.userData.anchor;
+      const br=Math.sin(t*0.6+g.userData.phase)*0.035;
+      g.position.lerpVectors(an,tg,e).multiplyScalar(1+br);
+      // project the carrier into the canvas box and place the DOM card there
+      g.updateWorldMatrix(true,false);
+      projV.setFromMatrixPosition(g.matrixWorld).project(camera);
+      const px=(projV.x*0.5+0.5)*cvw, py=(-projV.y*0.5+0.5)*cvh;
+      const el=g.userData.el, st=g.userData.st||(g.userData.st={x:1e9,y:1e9,s:0,r:9,o:-1});
+      const ph=g.userData.phase;
+      const fx=px+Math.cos(t*0.37+ph*1.3)*4.5*e;          // continuous drift
+      const fy=py+Math.sin(t*0.55+ph)*7.5*e;
+      const rot=Math.sin(t*0.43+ph*0.8)*1.1*e;            // and a slow list
+      const sc=(0.55+0.45*e)*(1+br*0.35);
+      if(Math.abs(fx-st.x)>0.3||Math.abs(fy-st.y)>0.3||Math.abs(sc-st.s)>0.002||Math.abs(rot-st.r)>0.05){
+        el.style.transform='translate3d('+fx+'px,'+fy+'px,0) translate(-50%,-50%) rotate('+
+          rot+'deg) scale('+sc+')';
+        st.x=fx;st.y=fy;st.s=sc;st.r=rot;
+      }
+      const sf=(window.__holoFade&&window.__holoFade[g.userData.idx]!==undefined)
+        ?window.__holoFade[g.userData.idx]:1;
+      const op=e*sf;
+      if(Math.abs(op-st.o)>0.008){el.style.opacity=op;st.o=op;}
+      if(t>=g.userData.nextDraw){        // ~20Hz is plenty for a readout
+        g.userData.nextDraw=t+0.05;
+        g.userData.ink.draw(t);
+      }
+    });
+    renderer.render(scene,camera);
+  })();
+})();
+
+/* ═══════════════════ CARD-HOVER CLOVER ═══════════════════ */
+(function(){
+  const cards=[...document.querySelectorAll('.s2-cards .c')];
+  if(!cards.length)return;
+  const host=cards[0].querySelector('.objc');if(!host)return;
+
+  let renderer,scene,camera,env,active=null,raf=null,objs=null;
+  const cvs=cards.map(c=>c.querySelector('.objc'));
+
+  function init(){
+    if(renderer)return;
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(DPR());
+    setSRGBOut(renderer);
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+    renderer.setClearColor(0x000000,0);
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(30,1,0.1,50);camera.position.set(0,0,5.85);
+    env=studioEnv(renderer,{key:9.0,rim:0x49a6ff,rimI:12.0,warm:6.5,top:2.2,bg:0x03060e});
+    scene.environment=env;
+    const k=new THREE.DirectionalLight(0xffffff,2.4);k.position.set(-2.6,3.2,3.0);scene.add(k);
+    const b=new THREE.DirectionalLight(0x8ac6ff,1.5);b.position.set(3.0,-1.2,-2.0);scene.add(b);
+    const w2=new THREE.DirectionalLight(0xffcf9a,1.7);w2.position.set(-2.2,-2.4,1.6);scene.add(w2);
+    scene.add(new THREE.AmbientLight(0x30384a,0.85));
+    objs=[buildTraceChain(env),buildGuardCrystal(env),buildFleetCluster(env)];
+    const SC=[1.20,0.94,1.08];   // equal outer radius, not equal scale
+    objs.forEach(function(o,i){o.scale.setScalar(SC[i]);o.visible=false;scene.add(o);});
+  }
+
+  function render(cv,t){
+    // offsetWidth, not getBoundingClientRect — the .obj box is scaled while it
+    // deploys and the transformed rect would feed itself a shrinking size.
+    const w=Math.max(2,cv.offsetWidth||300),h=Math.max(2,cv.offsetHeight||300);
+    const dpr=DPR(), bw=Math.round(w*dpr), bh=Math.round(h*dpr);
+    if(renderer.domElement.width!==bw||renderer.domElement.height!==bh)renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    const ob=objs[active];
+    ob.rotation.y=t*0.46;ob.rotation.x=0.20+Math.sin(t*0.62)*0.18;
+    ob.rotation.z=Math.sin(t*0.41)*0.10;
+    ob.position.set(Math.cos(t*0.55)*0.24,Math.sin(t*0.78)*0.16,Math.sin(t*0.55)*0.28);
+    renderer.render(scene,camera);
+    if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
+    const ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.drawImage(renderer.domElement,0,0,cv.width,cv.height);
+  }
+
+  const t0=performance.now();
+  function loop(){
+    if(active===null){raf=null;return;}
+    raf=requestAnimationFrame(loop);
+    render(cvs[active],(performance.now()-t0)/1000);
+  }
+  cards.forEach((c,i)=>{
+    c.addEventListener('pointerenter',()=>{
+      init();c.classList.add('hot');active=i;
+      objs.forEach(function(o,j){o.visible=(j===i);});
+      if(!raf)loop();
+    });
+    c.addEventListener('pointerleave',()=>{
+      c.classList.remove('hot');
+      if(active===i)active=null;
+    });
+    c.addEventListener('pointermove',e=>{
+      const r=c.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+      c.querySelector('.card-body').style.transform=
+        `perspective(900px) rotateY(${px*7}deg) rotateX(${-py*7}deg)`;
+    });
+    c.addEventListener('pointerleave',()=>{
+      c.querySelector('.card-body').style.transform='';
+    });
+  });
+})();
+
+})();
+</script>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ------------------------------------------------------------------ *
+ * A cherry bough crosses a sunset. The main limb is a tapered tube
+ * swept along a curve; everything beyond it is grown recursively —
+ * four generations of forks thinning to twigs that carry the blossom.
+ * ------------------------------------------------------------------ */
+
+const BLADES = 3200;     // moss-grass, tufted on the old wood only
+const PETALS = 150;      // leaves adrift in the air
+
+const rng = (() => {
+  let a = 0x51a7d3;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+})();
+const rand = (lo, hi) => lo + (hi - lo) * rng();
+const smoothstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+
+// ---------- renderer ----------
+const CV = document.getElementById('branchCanvas');
+const box = () => { const r = CV.getBoundingClientRect();
+  return { w: Math.max(2, Math.round(r.width)), h: Math.max(2, Math.round(r.height)) }; };
+const renderer = new THREE.WebGLRenderer({ canvas: CV, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));   // background layer
+{ const b = box(); renderer.setSize(b.w, b.h, false); }
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, box().w / box().h, 0.1, 200);
+camera.position.set(0, 1.0, 14);
+camera.lookAt(0, 1.0, 0);
+
+// low sun off to the right, where the sky's glow is — so the branch is
+// side-lit and the petals on that side light up from behind
+// Well off the limb's axis. A sun nearly parallel to the branch gives almost
+// no variation in N.L across the cross-section, and the bough renders as a
+// flat plank however good the bark texture is.
+const SUN     = new THREE.Vector3(4.0, 5.5, 3.2).normalize();
+const SUN_COL = new THREE.Vector3(1.00, 0.60, 0.28);
+const SKY_COL = new THREE.Vector3(0.94, 0.44, 0.22);
+
+// ---------- the main limb ----------
+const curve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-16.0,  2.6,  0.0),
+  new THREE.Vector3( -8.0, -0.6,  0.3),
+  new THREE.Vector3( -1.0, -2.0,  0.6),
+  new THREE.Vector3(  6.0, -0.6,  0.3),
+  new THREE.Vector3( 11.0,  3.0, -0.6),
+  new THREE.Vector3( 14.5,  9.5, -1.5),
+]);
+
+const R0 = 0.185, R1 = 0.042;
+function boughRadius(t) {
+  const taper = R0 + (R1 - R0) * Math.pow(t, 0.85);
+  const knot = 1 + 0.26 * Math.sin(t * 24.0 + 1.3) + 0.13 * Math.sin(t * 57.0) + 0.07 * Math.sin(t * 101.0 + 2.2);
+  return taper * knot;
+}
+
+function clumpJS(t) {
+  const c = Math.sin(t * 97.0 + 0.9) * 0.5 + Math.sin(t * 39.3 + 2.4) * 0.35 + Math.sin(t * 163.7 + 5.1) * 0.15;
+  return smoothstep(0.34, 0.72, c);
+}
+const CLUMP_GLSL = `
+  float clumpMask(float t) {
+    float c = sin(t*97.0+0.9)*0.5 + sin(t*39.3+2.4)*0.35 + sin(t*163.7+5.1)*0.15;
+    return smoothstep(0.34, 0.72, c);
+  }`;
+
+const UP = new THREE.Vector3(0, 1, 0);
+
+function boughFrame(t) {
+  const P = curve.getPointAt(t);
+  const T = curve.getTangentAt(t).normalize();
+  const B = new THREE.Vector3().crossVectors(T, UP).normalize();
+  const N = new THREE.Vector3().crossVectors(B, T).normalize();
+  return { P, T, B, N };
+}
+function boughSurface(t, th, outP, outN) {
+  const { P, B, N } = boughFrame(t);
+  const r = boughRadius(t);
+  const c = Math.cos(th), s = Math.sin(th);
+  outN.set(N.x * c + B.x * s, N.y * c + B.y * s, N.z * c + B.z * s).normalize();
+  outP.copy(P).addScaledVector(outN, r);
+}
+
+const WIND_GLSL = `
+  uniform float uTime;
+  vec3 windOffset(vec3 p) {
+    float ph = p.x * 0.16 + p.y * 0.11 + p.z * 0.30;
+    float a  = 0.048;
+    return vec3(
+      (sin(uTime*0.62 + ph) + 0.45*sin(uTime*1.43 + ph*2.3)) * a,
+      (sin(uTime*0.81 + ph*1.7)) * a * 0.40,
+      (sin(uTime*0.55 + ph*0.9)) * a * 0.55
+    );
+  }`;
+
+const NOISE_GLSL = `
+  float hash21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+
+  // Gradient noise, not value noise. Value noise puts its extrema on the
+  // lattice, which on a tube shows up as blobs in rows; gradient noise puts
+  // zeroes there instead and reads as grain.
+  vec2 hash22(vec2 p){
+    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+    return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+  }
+  float gnoise(vec2 p){
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(dot(hash22(i + vec2(0,0)), f - vec2(0,0)),
+                   dot(hash22(i + vec2(1,0)), f - vec2(1,0)), u.x),
+               mix(dot(hash22(i + vec2(0,1)), f - vec2(0,1)),
+                   dot(hash22(i + vec2(1,1)), f - vec2(1,1)), u.x), u.y);
+  }
+  // each octave is rotated as well as scaled, so no octave lines up with
+  // another and the grid never resolves
+  const mat2 ROT = mat2(0.80, 0.60, -0.60, 0.80);
+  float gfbm(vec2 p){
+    float a = 0.5, s = 0.0;
+    for (int i = 0; i < 5; i++) { s += a * gnoise(p); p = ROT * p * 2.03; a *= 0.5; }
+    return s;                                   // ~[-1,1]
+  }
+  float ridged(vec2 p){
+    float a = 0.5, s = 0.0;
+    for (int i = 0; i < 4; i++) { s += a * (1.0 - abs(gnoise(p) * 2.0)); p = ROT * p * 2.11; a *= 0.5; }
+    return s;                                   // creased ridges, ~[0,1]
+  }
+  float fbm(vec2 p){ return gfbm(p) * 0.5 + 0.5; }
+  float fbm4(vec2 p){ return gfbm(p) * 0.5 + 0.5; }
+  // one warp pass before sampling: fissures stop looking like combed noise
+  // and start meandering the way split bark does
+  float fbmw(vec2 p){
+    vec2 q = vec2(gfbm(p * 0.55 + 1.7), gfbm(p * 0.55 + 8.3));
+    return gfbm(p + q * 0.85) * 0.5 + 0.5;
+  }`;
+
+const uTime  = { value: 0 };
+const uMouse = { value: new THREE.Vector3(9999, 9999, 9999) };
+const uMouseR = { value: 2.6 };
+
+/* ================================================================== *
+ * WOOD — main limb, four generations of forks, and pedicels
+ * ================================================================== */
+const wood = { pos: [], nor: [], uvw: [], rad: [], idx: [] };
+
+function transportFrames(curve, segs) {
+  const pts = [], tans = [], nrms = [];
+  for (let i = 0; i <= segs; i++) {
+    pts.push(curve.getPointAt(i / segs));
+    tans.push(curve.getTangentAt(i / segs).normalize());
+  }
+  const ref = Math.abs(tans[0].y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
+  nrms.push(new THREE.Vector3().crossVectors(tans[0], ref).normalize());
+  for (let i = 1; i <= segs; i++) {
+    const axis = new THREE.Vector3().crossVectors(tans[i - 1], tans[i]);
+    const n = nrms[i - 1].clone();
+    if (axis.lengthSq() > 1e-12) {
+      axis.normalize();
+      n.applyAxisAngle(axis, Math.acos(Math.min(1, Math.max(-1, tans[i - 1].dot(tans[i])))));
+    }
+    nrms.push(n.normalize());
+  }
+  return { pts, tans, nrms };
+}
+
+// youth 0 = fissured old bark, 1 = smooth red twig
+function addTube(curve, radiusFn, segs, radial, youth, vScale) {
+  const { pts, tans, nrms } = transportFrames(curve, segs);
+  const base = wood.pos.length / 3;
+  const n = new THREE.Vector3(), bi = new THREE.Vector3();
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const r = radiusFn(t);
+    bi.crossVectors(tans[i], nrms[i]).normalize();
+    for (let j = 0; j <= radial; j++) {
+      const th = (j / radial) * Math.PI * 2;
+      const c = Math.cos(th), s = Math.sin(th);
+      n.set(nrms[i].x * c + bi.x * s, nrms[i].y * c + bi.y * s, nrms[i].z * c + bi.z * s).normalize();
+      wood.pos.push(pts[i].x + n.x * r, pts[i].y + n.y * r, pts[i].z + n.z * r);
+      wood.nor.push(n.x, n.y, n.z);
+      wood.uvw.push(j / radial, t * vScale, youth);
+      wood.rad.push(r);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) {
+    const a = base + i * (radial + 1) + j, b = a + radial + 1;
+    wood.idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+}
+
+addTube(curve, boughRadius, 280, 20, 0.0, 34.0);
+
+/* ---------- recursive growth ---------- */
+// per generation: how many forks, how much of the parent's length they keep,
+// how sharply they diverge, how strongly they reach for the light
+const GEN = [
+  { kids: [2, 3], lenMul: [0.64, 0.88], radMul: 0.58, spread: [0.45, 1.00], light: 0.12, segs: 14, radial: 7, youth: 0.22, buds: 0 },
+  { kids: [2, 3], lenMul: [0.64, 0.88], radMul: 0.57, spread: [0.50, 1.10], light: 0.14, segs: 11, radial: 6, youth: 0.46, buds: 0 },
+  { kids: [2, 3], lenMul: [0.64, 0.88], radMul: 0.56, spread: [0.55, 1.20], light: 0.06, segs: 9,  radial: 5, youth: 0.70, buds: 1 },
+  { kids: [1, 2], lenMul: [0.64, 0.88], radMul: 0.55, spread: [0.58, 1.30], light: 0.04, segs: 7,  radial: 5, youth: 0.86, buds: 2 },
+  { kids: [0, 0], lenMul: [0, 0],       radMul: 0,    spread: [0, 0],       light: 0,    segs: 6,  radial: 4, youth: 0.96, buds: 2 },
+];
+
+const clusters = [];   // { p, dir, size }
+const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+
+/* The standing copy must stay legible, so nothing is allowed to grow behind
+ * it. The test runs in NDC through this camera, not in world space: a world
+ * box cannot express "in front of the text", and a twig two units nearer the
+ * lens covers a screen rect that a far one misses entirely.
+ * Every viewport that matters is checked, so one build serves all of them. */
+const KEEPOUT = (() => {
+  const TAN = Math.tan(THREE.MathUtils.degToRad(45 / 2));
+  const VIEWPORTS = [[1280,720],[1366,768],[1440,900],[1680,1050],[1920,1080],[2560,1440],
+                     [390,844],[430,932],[768,1024],[834,1112]];
+  const boxes = [];
+  for (const [W, H] of VIEWPORTS) {
+    const pad = W >= 768 ? 56 : (W >= 640 ? 40 : 20);
+    const rects = [];
+    if (W >= 640) rects.push({ x: W - pad - 268, y: H - 192, w: 268, h: 100 });   // paragraph
+    else          rects.push({ x: 20, y: H - 140, w: W - 40, h: 78 });
+    rects.push({ x: pad, y: H - 54, w: 152, h: 32 });                              // scroll hint
+    rects.push({ x: W - pad - 62, y: H - 50, w: 64, h: 30 });                      // year
+    const A = W / H;
+    for (const r of rects) boxes.push({
+      A,
+      x0: 2 * r.x / W - 1 - 0.035,       x1: 2 * (r.x + r.w) / W - 1 + 0.035,
+      y0: 1 - 2 * (r.y + r.h) / H - 0.05, y1: 1 - 2 * r.y / H + 0.05,
+    });
+  }
+  return { TAN, boxes };
+})();
+
+function inKeepOut(p) {
+  const h = KEEPOUT.TAN * (14 - p.z);            // half-height of the frustum at p
+  if (h <= 0.05) return false;
+  const ndcY = (p.y - 1.0) / h;
+  for (const b of KEEPOUT.boxes) {
+    if (ndcY < b.y0 || ndcY > b.y1) continue;
+    const ndcX = p.x / (h * b.A);
+    if (ndcX > b.x0 && ndcX < b.x1) return true;
+  }
+  return false;
+}
+const addCluster = (c) => { if (!inKeepOut(c.p)) clusters.push(c); };
+
+function growBranch(startP, dir, len, r0, gen, maxGen) {
+  maxGen = maxGen === undefined ? GEN.length - 1 : maxGen;
+  const g = GEN[gen];
+  const r1 = r0 * g.radMul;
+
+  // a branch bows once and kinks sideways — a straight cylinder reads as
+  // dowel, and a whole tree of them reads as a rake
+  const side = tmpA.crossVectors(dir, UP).normalize();
+  if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+  const up = tmpB.crossVectors(side, dir).normalize();
+  // outer twigs are as likely to droop as to arch — without the sign flip
+  // every terminal ends up at the same height and the blossom reads as a mat
+  const bow = gen >= 2 ? rand(-0.34, 0.40) : rand(0.14, 0.42);
+  const kink = rand(-0.30, 0.30);
+
+  // Four control points, not a single quadratic: a branch reverses its
+  // curvature between nodes, and one arc can't do that. Centripetal
+  // Catmull-Rom so the wobble never cusps.
+  const sway = rand(-0.24, 0.24);
+  const node = (f, u, k) => startP.clone()
+    .addScaledVector(dir, len * f)
+    .addScaledVector(up, len * u)
+    .addScaledVector(side, len * k);
+
+  const c = new THREE.CatmullRomCurve3([
+    startP.clone(),
+    node(0.30, bow * 0.34 + sway * 0.55, kink * 0.72),
+    node(0.66, bow * 0.86 - sway * 0.40, kink * 0.20 + rand(-0.13, 0.13)),
+    node(1.00, bow, kink * 0.40 + rand(-0.20, 0.20)),
+  ], false, 'centripetal', 0.5);
+
+  // Sample the finished curve, not just its origin: a limb can start well
+  // clear of the copy and still sweep straight through it.
+  for (let i = 0; i <= 6; i++) if (inKeepOut(c.getPointAt(i / 6))) return;
+
+  // Draw the last few percent down to a point. Tubes are open-ended, so a
+  // twig that simply stops shows a flat hollow cap hanging in the air.
+  addTube(c, t => (r0 + (r1 - r0) * t) * (1.0 - 0.88 * smoothstep(0.93, 1.0, t)),
+          g.segs, g.radial, g.youth, len * 6.0);
+
+  // flower along the outer twigs, not only at their very ends
+  for (let i = 0; i < g.buds; i++) {
+    const tt = Math.min(0.34 + (i / g.buds) * 0.66 + rand(-0.08, 0.08), 1.0);
+    addCluster({ p: c.getPointAt(tt), dir: c.getTangentAt(tt).normalize(), size: Math.round(rand(2, 4)) });
+  }
+
+  if (gen >= maxGen) return;
+
+  const nKids = Math.round(rand(g.kids[0], g.kids[1]));
+  for (let i = 0; i < nKids; i++) {
+    // fork from the outer half of the parent, alternating sides
+    const t = 0.22 + (i / Math.max(nKids, 1)) * 0.72 + rand(-0.07, 0.07);
+    const tt = Math.min(t, 0.995);
+    const pt = c.getPointAt(tt);
+    const tan = c.getTangentAt(tt).normalize();
+
+    const ax = new THREE.Vector3().crossVectors(tan, UP).normalize();
+    if (ax.lengthSq() < 1e-6) ax.set(1, 0, 0);
+    const roll = (i / Math.max(nKids, 1)) * Math.PI * 2 + rand(-0.7, 0.7);
+    ax.applyAxisAngle(tan, roll);
+
+    const kdir = tan.clone().applyAxisAngle(ax, rand(g.spread[0], g.spread[1]));
+    kdir.addScaledVector(UP, g.light).normalize();     // phototropism
+
+    // Start the child from the parent's radius AT THE FORK, never from the
+    // parent's base radius — otherwise a child forking off a tapered tip is
+    // fatter than what it grows out of, and the junction visibly steps.
+    const parentR = r0 + (r1 - r0) * tt;
+    growBranch(pt, kdir, len * rand(g.lenMul[0], g.lenMul[1]), parentR * rand(0.62, 0.84), gen + 1, maxGen);
+  }
+}
+
+{
+  const LIMBS = 27;
+  const p = new THREE.Vector3(), n = new THREE.Vector3();
+  for (let i = 0; i < LIMBS; i++) {
+    // jitter the spacing hard: evenly spaced limbs of equal length read as a comb
+    const t = Math.min(Math.max((i + rand(-0.46, 0.46)) / LIMBS * 0.93 + 0.045, 0.02), 0.98);
+    const th = rng() < 0.82 ? rand(-1.3, 1.3) : rand(2.1, 4.2);
+    boughSurface(t, th, p, n);
+    const { T } = boughFrame(t);
+    // some limbs stand off the bough, some run along it, a few sweep back
+    const dir = n.clone().multiplyScalar(rand(0.45, 1.25))
+      .addScaledVector(T, rand(-0.30, 1.90))
+      .addScaledVector(UP, rand(-0.30, 0.65))
+      .normalize();
+    // seat the limb's base inside the bough so the two solids interpenetrate
+    p.addScaledVector(n, -boughRadius(t) * 0.75);
+    growBranch(p.clone(), dir, rand(0.85, 2.20) * (0.65 + 0.70 * (1 - t)), boughRadius(t) * rand(0.34, 0.50), 0);
+  }
+
+  // ---- weeping limbs, left of centre ----
+  // The frame was bottom-heavy on the right and empty on the left; these hang
+  // off the underside of the bough and fall, the way a shidarezakura does.
+  const tAtX = (targetX) => {
+    let best = 0.5, bestD = 1e9;
+    for (let i = 0; i <= 400; i++) {
+      const t = i / 400, d = Math.abs(curve.getPointAt(t).x - targetX);
+      if (d < bestD) { bestD = d; best = t; }
+    }
+    return best;
+  };
+
+  // Four, not seven, and capped at two generations. Letting these recurse the
+  // full depth turned the underside into a thicket; a weeping cherry reads as
+  // a few long clean strands, and the bottom of the frame wants air.
+  const DROOPS = 4;
+  for (let i = 0; i < DROOPS; i++) {
+    const targetX = -6.1 + (i / (DROOPS - 1)) * 3.0 + rand(-0.20, 0.20);   // −6.1 … −3.1
+    const t = tAtX(targetX);
+    const th = Math.PI + rand(-0.55, 0.55);            // off the underside
+    boughSurface(t, th, p, n);
+    const { T } = boughFrame(t);
+    const dir = n.clone().multiplyScalar(rand(0.35, 0.7))
+      .addScaledVector(UP, rand(-1.7, -1.15))          // committed to falling
+      .addScaledVector(T, rand(-0.30, 0.30))
+      .normalize();
+    p.addScaledVector(n, -boughRadius(t) * 0.75);
+    growBranch(p.clone(), dir, rand(1.7, 2.9), boughRadius(t) * rand(0.26, 0.36), 0, 2);
+  }
+}
+
+/* ---------- blossoms, buds, leaves and their pedicels ---------- */
+const blossoms = [], buds = [], leaves = [];
+{
+  const q = new THREE.Quaternion();
+  const zAxis = new THREE.Vector3(0, 0, 1), yAxis = new THREE.Vector3(0, 1, 0);
+  const tmp = new THREE.Vector3(), face = new THREE.Vector3();
+
+  for (const cl of clusters) {
+    const side = new THREE.Vector3().crossVectors(cl.dir, UP).normalize();
+    if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
+    const up2 = new THREE.Vector3().crossVectors(side, cl.dir).normalize();
+
+    for (let k = 0; k < cl.size; k++) {
+      const a = (k / cl.size) * Math.PI * 2 + rand(-0.5, 0.5);
+      const spread = rand(0.055, 0.145);
+      const outward = new THREE.Vector3()
+        .addScaledVector(side, Math.cos(a) * spread)
+        .addScaledVector(up2, Math.sin(a) * spread)
+        .addScaledVector(cl.dir, rand(0.04, 0.13));
+      const head = cl.p.clone().add(outward);
+
+      const pc = new THREE.QuadraticBezierCurve3(
+        cl.p.clone(),
+        cl.p.clone().addScaledVector(outward, 0.55).addScaledVector(UP, -0.015),
+        head.clone());
+      addTube(pc, t => 0.0065 - 0.0028 * t, 3, 3, 1.0, 1.0);
+
+      const isBud = rng() < 0.26;
+      face.copy(outward).normalize().addScaledVector(UP, -0.26).normalize();
+      tmp.set(rand(-0.3, 0.3), rand(-0.3, 0.3), rand(-0.3, 0.3));
+      face.add(tmp).normalize();
+      q.setFromUnitVectors(zAxis, face);
+      q.multiply(new THREE.Quaternion().setFromAxisAngle(zAxis, rng() * Math.PI * 2));
+
+      if (inKeepOut(head)) continue;
+      (isBud ? buds : blossoms).push({
+        p: head, q: q.clone(),
+        s: isBud ? rand(0.075, 0.115) : rand(0.20, 0.34),
+        tint: rng(),
+      });
+    }
+
+    if (rng() < 0.42) {
+      const a = rng() * Math.PI * 2;
+      const out = new THREE.Vector3()
+        .addScaledVector(side, Math.cos(a) * 0.9)
+        .addScaledVector(up2, Math.sin(a) * 0.9)
+        .addScaledVector(cl.dir, rand(0.4, 1.1)).normalize();
+      face.copy(out).addScaledVector(UP, -0.45).normalize();
+      q.setFromUnitVectors(yAxis, face);
+      q.multiply(new THREE.Quaternion().setFromAxisAngle(yAxis, rng() * Math.PI * 2));
+      const lp = cl.p.clone().addScaledVector(out, rand(0.03, 0.09));
+      if (!inKeepOut(lp)) leaves.push({ p: lp, q: q.clone(), s: rand(0.20, 0.32), tint: rng() });
+    }
+  }
+}
+
+// thin the canopy: the silhouette reads the same, the triangle count does not
+{
+  const keep = (arr, frac) => { const out = []; for (const o of arr) if (rng() < frac) out.push(o);
+    arr.length = 0; for (const o of out) arr.push(o); };
+  keep(blossoms, 0.62);
+  keep(buds, 0.45);
+}
+
+/* ---------- bark ---------- */
+const barkMat = new THREE.ShaderMaterial({
+  uniforms: { uTime, uSun: { value: SUN }, uSunCol: { value: SUN_COL }, uSkyCol: { value: SKY_COL } },
+  vertexShader: WIND_GLSL + `
+    attribute vec3 uvw;
+    attribute float rad;
+    varying vec3 vN; varying vec3 vW; varying vec3 vUvw; varying float vRad;
+    void main() {
+      vUvw = uvw; vRad = rad;
+      vN = normalize(normal);
+      vec3 p = position + windOffset(position);
+      vW = p;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: NOISE_GLSL + CLUMP_GLSL + `
+    precision highp float;
+    uniform vec3 uSun, uSunCol, uSkyCol;
+    varying vec3 vN; varying vec3 vW; varying vec3 vUvw; varying float vRad;
+
+    // relief: ridges running the length of the limb, cracks between them,
+    // lenticel bumps on young wood. Returned as a height we differentiate.
+    // Bark grain is strongly anisotropic — features run ten times longer
+    // along the limb than around it, so the domain is squashed in v before
+    // any noise is taken.
+    vec2 barkDomain(vec2 uv) { return vec2(uv.x * 8.0, uv.y * 0.72); }
+
+    float barkHeight(vec2 uv, float youth) {
+      vec2 q = barkDomain(uv);
+      vec2 w = vec2(gfbm(q * 0.5), gfbm(q * 0.5 + 9.1));
+      vec2 p = q + w * 0.55;                              // meander the fissures
+
+      float ridge = ridged(p);                            // creased ribs of bark
+      float plate = smoothstep(-0.25, 0.45, gfbm(q * 0.34));   // rough vs. smooth stretches
+      float crack = smoothstep(0.30, 0.86, ridged(p * 1.9 + 4.0));
+      float fine  = gfbm(p * 5.5) * 0.5 + 0.5;
+      // young wood: raised horizontal lenticels on an otherwise smooth skin
+      float lent  = smoothstep(0.42, 0.78, gfbm(vec2(uv.x * 2.4, uv.y * 5.5)) * 0.5 + 0.5);
+
+      float oldH   = (ridge - 0.5) * 1.9 * mix(0.35, 1.0, plate) - crack * 0.38 + fine * 0.22;
+      float youngH = lent * 0.55 + fine * 0.28;
+      return mix(oldH, youngH, youth);
+    }
+
+    // bump-map an unparametrised surface from screen-space derivatives
+    vec3 bumped(vec3 N, vec3 p, float h, float k) {
+      vec3 dpx = dFdx(p), dpy = dFdy(p);
+      float dhx = dFdx(h) * k, dhy = dFdy(h) * k;
+      vec3 r1 = cross(dpy, N), r2 = cross(N, dpx);
+      float det = dot(dpx, r1);
+      vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+      return normalize(abs(det) * N - grad);
+    }
+
+    void main() {
+      float u = vUvw.x, v = vUvw.y, youth = vUvw.z;
+      vec2 uv = vec2(u, v);
+      vec3 N = normalize(vN);
+
+      float h = barkHeight(uv, youth);
+      N = bumped(N, vW, h, mix(0.16, 0.035, youth));
+
+      vec2 q = barkDomain(uv);
+      float grain = gfbm(q * 1.25) * 0.5 + 0.5;
+      float mottle = gfbm(q * 0.28 + 21.0) * 0.5 + 0.5;   // slow drifts of colour
+      float crack = smoothstep(0.30, 0.86, ridged(q * 1.9 + 4.0));
+      float lent  = smoothstep(0.42, 0.78, gfbm(vec2(u * 2.4, v * 5.5)) * 0.5 + 0.5) * youth;
+
+      // old wood is grey-brown and fissured; new wood is a warm red-bronze.
+      // The slow mottle swings it between ashy grey and russet so no two
+      // stretches of the same limb read alike.
+      vec3 ashy   = mix(vec3(0.022, 0.019, 0.018), vec3(0.150, 0.134, 0.122), grain);
+      vec3 russet = mix(vec3(0.032, 0.020, 0.014), vec3(0.198, 0.136, 0.092), grain);
+      vec3 oldW   = mix(ashy, russet, mottle);
+      vec3 youngW = mix(vec3(0.070, 0.030, 0.024), vec3(0.190, 0.098, 0.070), grain);
+      vec3 col = mix(oldW, youngW, youth);
+      col *= 1.0 - 0.46 * crack * (1.0 - youth);
+      col = mix(col, vec3(0.215, 0.160, 0.112), lent * 0.55);
+
+      // lichen: pale sage crusts, only on old wood and mostly facing up
+      float lich = smoothstep(0.62, 0.86, gfbm(q * 0.6 + 31.0) * 0.5 + 0.5);
+      lich *= (1.0 - youth) * smoothstep(-0.1, 0.7, N.y) * smoothstep(0.15, 0.5, h);
+      col = mix(col, vec3(0.130, 0.145, 0.095), lich * 0.60);
+
+      float moss = clumpMask(v / 34.0) * smoothstep(0.15, 0.85, N.y) * (1.0 - youth);
+      col = mix(col, vec3(0.050, 0.078, 0.026), moss * 0.55);
+
+      // crevices sit in their own shadow
+      float ao = mix(0.45, 1.0, smoothstep(-0.35, 0.60, h));
+
+      float d = max(dot(N, uSun), 0.0);
+      float sky = 0.5 + 0.5 * N.y;
+      vec3 lit = col * (uSunCol * (0.14 + 1.70 * d) + uSkyCol * (0.20 + 0.52 * sky)) * ao;
+
+      vec3 V = normalize(cameraPosition - vW);
+      lit += col * uSkyCol * pow(1.0 - max(dot(N, V), 0.0), 4.0) * 0.9;
+
+      float spec = pow(max(dot(reflect(-uSun, N), V), 0.0), 18.0);
+      lit += uSunCol * spec * 0.075 * mix(0.4, 1.0, youth) * ao;
+
+      gl_FragColor = vec4(lit, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+
+const woodGeo = new THREE.BufferGeometry();
+woodGeo.setAttribute('position', new THREE.Float32BufferAttribute(wood.pos, 3));
+woodGeo.setAttribute('normal', new THREE.Float32BufferAttribute(wood.nor, 3));
+woodGeo.setAttribute('uvw', new THREE.Float32BufferAttribute(wood.uvw, 3));
+woodGeo.setAttribute('rad', new THREE.Float32BufferAttribute(wood.rad, 1));
+woodGeo.setIndex(wood.idx);
+const woodMesh = new THREE.Mesh(woodGeo, barkMat);
+woodMesh.frustumCulled = false;
+scene.add(woodMesh);
+
+/* ================================================================== *
+ * PETAL / BLOSSOM GEOMETRY
+ * ================================================================== */
+/* A maple leaf as a polar radius profile: five lobes with deep sinuses
+ * between them, sampled on a fan, so the silhouette is real geometry
+ * rather than an alpha cut-out. */
+const MAPLE_A = 2.62;                            // fan half-angle, ~150 degrees
+function mapleRadius(a) {
+  const lobes = Math.cos(a * 5.0);               // tips at 0, +/-72, +/-144 degrees
+  const r = 0.60 + 0.40 * Math.pow(Math.max(0, lobes), 0.45)
+                 - 0.34 * Math.pow(Math.max(0, -lobes), 0.60);
+  const close = 1.0 - 0.42 * Math.pow(Math.abs(a) / MAPLE_A, 3.0);   // draw the base in
+  return Math.max(0.10, r * close);
+}
+function petalGeometry(NS = 3, NV = 23) {        // rings x fan samples
+  const pos = [], uv = [], idx = [];
+  for (let i = 0; i < NS; i++) {
+    const s = i / (NS - 1);
+    for (let j = 0; j < NV; j++) {
+      const u = j / (NV - 1);
+      const a = (u * 2 - 1) * MAPLE_A;
+      const R = mapleRadius(a) * s;
+      const cup = 0.17 * (1 - Math.cos(a * 0.5)) * s * s;
+      pos.push(Math.sin(a) * R * 0.98, Math.cos(a) * R + 0.42 * s, cup);
+      uv.push(s, u);
+    }
+  }
+  for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NV - 1; j++) {
+    const a = i * NV + j, b = a + NV;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  return { pos, uv, idx, count: NS * NV };
+}
+
+const stamenTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.translate(64, 64);
+  g.strokeStyle = 'rgba(255,248,250,0.95)'; g.lineWidth = 2.4; g.lineCap = 'round';
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 + 0.2;
+    const len = 26 + (i % 3) * 7;
+    g.beginPath(); g.moveTo(0, 0);
+    g.quadraticCurveTo(Math.cos(a) * len * 0.5, Math.sin(a) * len * 0.5, Math.cos(a) * len, Math.sin(a) * len);
+    g.stroke();
+    g.fillStyle = i % 4 === 0 ? '#e8d24a' : '#f6e79a';
+    g.beginPath(); g.arc(Math.cos(a) * len, Math.sin(a) * len, 4.2, 0, Math.PI * 2); g.fill();
+  }
+  g.fillStyle = '#cfe07a';
+  g.beginPath(); g.arc(0, 0, 7, 0, Math.PI * 2); g.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+})();
+
+function blossomGeometry() {
+  const P = petalGeometry();
+  const pos = [], uv = [], kind = [], idx = [];
+  for (let i = 0; i < P.count; i++) {
+    pos.push(P.pos[i * 3], P.pos[i * 3 + 1], P.pos[i * 3 + 2]);
+    uv.push(P.uv[i * 2], P.uv[i * 2 + 1]);
+    kind.push(0);
+  }
+  for (const t of P.idx) idx.push(t);
+
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1));
+  g.setIndex(idx);
+  const tmp = new THREE.BufferGeometry();
+  tmp.setAttribute('position', g.getAttribute('position')); tmp.setIndex(idx); tmp.computeVertexNormals();
+  g.setAttribute('normal', tmp.getAttribute('normal'));
+  return g;
+}
+
+const PETAL_LIGHT_GLSL = `
+  uniform vec3 uSunCol, uSkyCol;
+  vec3 petalShade(vec3 N, vec3 V, vec3 L, vec3 base, vec3 warm) {
+    float wrap = dot(N, L) * 0.5 + 0.5;
+    vec3 col = base * (uSunCol * (0.30 + 0.90 * wrap) + uSkyCol * (0.5 + 0.5 * N.y) * 0.42);
+    float back = pow(max(dot(V, -L), 0.0), 2.4);
+    col += warm * back * 0.80;                       // low sun burning through the petal
+    return col;
+  }`;
+
+const blossomMat = new THREE.ShaderMaterial({
+  uniforms: { uTime, uSun: { value: SUN }, uSunCol: { value: SUN_COL }, uSkyCol: { value: SKY_COL },
+              uMouse, uMouseR, uStamen: { value: stamenTex } },
+  side: THREE.DoubleSide,
+  vertexShader: WIND_GLSL + `
+    attribute vec3 iPos;
+    attribute vec4 iQuat;
+    attribute vec3 iRnd;
+    attribute float kind;
+    uniform vec3 uMouse;
+    uniform float uMouseR;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+    varying float vTint; varying float vKind;
+
+    vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+    void main() {
+      vUv = uv; vKind = kind; vTint = iRnd.y;
+      vec3 local = qrot(iQuat, position * iRnd.x);
+      vN = normalize(qrot(iQuat, normal));
+
+      vec3 anchor = iPos + windOffset(iPos);
+      float w = sin(uTime * 1.55 + iRnd.z * 6.28) * 0.050 + sin(uTime * 0.83 + iRnd.z * 3.1) * 0.032;
+      anchor += vec3(w, w * 0.45, w * 0.3);
+
+      vec3 rel = anchor - uMouse;
+      vec3 planar = rel * vec3(1.0, 1.0, 0.26);      // depth barely counts
+      float infl = smoothstep(uMouseR, 0.0, length(planar));
+      infl *= infl;
+      anchor += normalize(planar + vec3(0.0001)) * infl * 0.17;
+      anchor.y -= infl * 0.055;
+      float shiver = sin(uTime * 7.5 + iRnd.z * 6.28) * infl * 0.028;
+      anchor += vec3(shiver, shiver * 0.5, 0.0);
+
+      vec3 p = anchor + local;
+      vW = p;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }`,
+  fragmentShader: PETAL_LIGHT_GLSL + `
+    precision highp float;
+    uniform vec3 uSun;
+    uniform sampler2D uStamen;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vW;
+    varying float vTint; varying float vKind;
+
+    void main() {
+      vec3 N = normalize(vN);
+      if (!gl_FrontFacing) N = -N;
+      vec3 V = normalize(cameraPosition - vW);
+
+      if (vKind > 0.5) {
+        vec4 s = texture2D(uStamen, vUv);
+        if (s.a < 0.35) discard;
+        vec3 st = s.rgb * s.rgb;
+        st *= uSunCol * (0.55 + 0.70 * max(dot(N, uSun), 0.0)) + uSkyCol * 0.38;
+        gl_FragColor = vec4(st, 1.0);
+      } else {
+        float turn = smoothstep(0.0, 1.0, vTint);
+        vec3 throat = mix(vec3(0.400, 0.035, 0.028), vec3(0.545, 0.230, 0.030), turn);
+        vec3 rim    = mix(vec3(0.945, 0.235, 0.055), vec3(0.975, 0.735, 0.170), turn);
+        vec3 base = mix(throat, rim, smoothstep(0.04, 0.92, vUv.x));
+        float vein = smoothstep(0.62, 0.99, abs(sin((vUv.y - 0.5) * 15.708)));  // one rib per lobe
+        base *= 1.0 - 0.20 * vein * smoothstep(0.10, 0.85, vUv.x);
+        base *= 0.95 + 0.05 * sin(vUv.y * 40.0 + vUv.x * 5.0);
+        gl_FragColor = vec4(petalShade(N, V, uSun, base, vec3(1.00, 0.42, 0.10)), 1.0);
+      }
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+
+function instanceFlowers(geo, list) {
+  const n = list.length;
+  const iPos = new Float32Array(n * 3), iQuat = new Float32Array(n * 4), iRnd = new Float32Array(n * 3);
+  list.forEach((b, i) => {
+    iPos[i * 3] = b.p.x; iPos[i * 3 + 1] = b.p.y; iPos[i * 3 + 2] = b.p.z;
+    iQuat[i * 4] = b.q.x; iQuat[i * 4 + 1] = b.q.y; iQuat[i * 4 + 2] = b.q.z; iQuat[i * 4 + 3] = b.q.w;
+    const phase = rng();
+    b.phase = phase;
+    iRnd[i * 3] = b.s; iRnd[i * 3 + 1] = b.tint; iRnd[i * 3 + 2] = phase;
+  });
+  geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(iPos, 3));
+  geo.setAttribute('iQuat', new THREE.InstancedBufferAttribute(iQuat, 4));
+  geo.setAttribute('iRnd', new THREE.InstancedBufferAttribute(iRnd, 3));
+  geo.instanceCount = n;
+  return geo;
+}
+
+{
+  const m = new THREE.Mesh(instanceFlowers(blossomGeometry(), blossoms), blossomMat);
+  m.frustumCulled = false;
+  scene.add(m);
+}
+
+/* ---------- buds ---------- */
+{
+  const NS = 7, NV = 6, pos = [], uv = [], idx = [];
+  for (let i = 0; i < NS; i++) {
+    const s = i / (NS - 1);
+    const r = Math.sin(s * Math.PI * 0.92) * (0.55 - 0.18 * s) + 0.06;
+    for (let j = 0; j < NV; j++) {
+      const a = (j / (NV - 1)) * Math.PI * 2;
+      const lobe = 1 + 0.16 * Math.cos(a * 5.0);
+      pos.push(Math.cos(a) * r * lobe, Math.sin(a) * r * lobe, s * 1.25 - 0.1);
+      uv.push(s, j / (NV - 1));
+    }
+  }
+  for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NV - 1; j++) {
+    const a = i * NV + j, b = a + NV;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  const tmp = new THREE.BufferGeometry();
+  tmp.setAttribute('position', g.getAttribute('position')); tmp.setIndex(idx); tmp.computeVertexNormals();
+  g.setAttribute('normal', tmp.getAttribute('normal'));
+  g.setAttribute('kind', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3), 1));
+
+  const budMat = blossomMat.clone();
+  budMat.uniforms = blossomMat.uniforms;
+  budMat.fragmentShader = blossomMat.fragmentShader
+    .replace('vec3 throat = mix(vec3(0.480, 0.075, 0.040), vec3(0.560, 0.180, 0.030), vTint);',
+             'vec3 throat = mix(vec3(0.330, 0.045, 0.028), vec3(0.400, 0.090, 0.022), vTint);')
+    .replace('vec3 rim    = mix(vec3(0.960, 0.430, 0.090), vec3(0.930, 0.640, 0.130), vTint);',
+             'vec3 rim    = mix(vec3(0.760, 0.240, 0.055), vec3(0.700, 0.330, 0.060), vTint);');
+  budMat.needsUpdate = true;
+
+  const m = new THREE.Mesh(instanceFlowers(g, buds), budMat);
+  m.frustumCulled = false;
+  scene.add(m);
+}
+
+/* ---------- young leaves ---------- */
+{
+  const NS = 8, NV = 5, pos = [], uv = [], idx = [];
+  for (let i = 0; i < NS; i++) {
+    const s = i / (NS - 1);
+    for (let j = 0; j < NV; j++) {
+      const v = (j / (NV - 1)) * 2 - 1;
+      const wid = Math.pow(Math.sin(Math.PI * Math.pow(s, 0.62)), 0.85);
+      const serr = 1 + 0.055 * Math.sin(s * 34.0) * Math.abs(v);
+      pos.push(0.42 * wid * v * serr, s, 0.13 * Math.abs(v) * wid + 0.10 * s * s);
+      uv.push(s, (v + 1) * 0.5);
+    }
+  }
+  for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NV - 1; j++) {
+    const a = i * NV + j, b = a + NV;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.InstancedBufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  const tmp = new THREE.BufferGeometry();
+  tmp.setAttribute('position', g.getAttribute('position')); tmp.setIndex(idx); tmp.computeVertexNormals();
+  g.setAttribute('normal', tmp.getAttribute('normal'));
+  g.setAttribute('kind', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3), 1));
+
+  const leafMat = blossomMat.clone();
+  leafMat.uniforms = blossomMat.uniforms;
+  leafMat.fragmentShader = blossomMat.fragmentShader
+    .replace('vec3 throat = mix(vec3(0.480, 0.075, 0.040), vec3(0.560, 0.180, 0.030), vTint);',
+             'vec3 throat = mix(vec3(0.210, 0.055, 0.022), vec3(0.260, 0.100, 0.020), vTint);')
+    .replace('vec3 rim    = mix(vec3(0.960, 0.430, 0.090), vec3(0.930, 0.640, 0.130), vTint);',
+             'vec3 rim    = mix(vec3(0.640, 0.220, 0.045), vec3(0.700, 0.420, 0.070), vTint);')
+    .replace('vec3(1.00, 0.42, 0.10)', 'vec3(0.78, 0.34, 0.06)')
+    .replace('base *= 0.94 + 0.06 * sin(vUv.y * 22.0 + vUv.x * 3.0);',
+             'base *= 1.0 - 0.16 * smoothstep(0.55, 0.95, abs(sin(vUv.y * 9.0 + vUv.x * 7.0)));');
+  leafMat.needsUpdate = true;
+
+  const m = new THREE.Mesh(instanceFlowers(g, leaves), leafMat);
+  m.frustumCulled = false;
+  scene.add(m);
+}
+
+/* ---------- petals adrift ---------- */
+{
+  const P = petalGeometry(5, 41);
+  const g = new THREE.InstancedBufferGeometry();
+  const cpos = P.pos.slice();
+  for (let i = 0; i < cpos.length; i += 3) cpos[i + 1] -= 0.55;
+  g.setAttribute('position', new THREE.Float32BufferAttribute(cpos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(P.uv, 2));
+  g.setIndex(P.idx);
+  const tmp = new THREE.BufferGeometry();
+  tmp.setAttribute('position', g.getAttribute('position')); tmp.setIndex(P.idx); tmp.computeVertexNormals();
+  g.setAttribute('normal', tmp.getAttribute('normal'));
+
+  const seed = new Float32Array(PETALS * 4), org = new Float32Array(PETALS * 3);
+  for (let i = 0; i < PETALS; i++) {
+    org[i * 3] = rand(-16, 16); org[i * 3 + 1] = rand(-9, 11); org[i * 3 + 2] = rand(-5, 6);
+    seed[i * 4] = rand(0.34, 0.86);
+    seed[i * 4 + 1] = rng() * 6.28;
+    seed[i * 4 + 2] = rand(0.13, 0.27);
+    seed[i * 4 + 3] = rand(0.7, 2.3);
+  }
+  g.setAttribute('iOrg', new THREE.InstancedBufferAttribute(org, 3));
+  g.setAttribute('iSeed', new THREE.InstancedBufferAttribute(seed, 4));
+  g.instanceCount = PETALS;
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uTime, uSun: { value: SUN }, uSunCol: { value: SUN_COL }, uSkyCol: { value: SKY_COL } },
+    side: THREE.DoubleSide,
+    vertexShader: `
+      uniform float uTime;
+      attribute vec3 iOrg;
+      attribute vec4 iSeed;
+      varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying vec4 iSeedV;
+
+      mat3 rotAxis(vec3 a, float ang) {
+        float c = cos(ang), s = sin(ang), t = 1.0 - c;
+        return mat3(t*a.x*a.x+c, t*a.x*a.y-s*a.z, t*a.x*a.z+s*a.y,
+                    t*a.x*a.y+s*a.z, t*a.y*a.y+c, t*a.y*a.z-s*a.x,
+                    t*a.x*a.z-s*a.y, t*a.y*a.z+s*a.x, t*a.z*a.z+c);
+      }
+
+      void main() {
+        vUv = uv; iSeedV = iSeed;
+        float ph = iSeed.y;
+        float fall = uTime * iSeed.x;
+        vec3 p = iOrg;
+        p.y = mod(iOrg.y - fall + 11.0, 22.0) - 11.0;
+        p.x = iOrg.x + fall * 0.34 + sin(uTime * 0.9 + ph) * 0.85;
+        p.z = iOrg.z + sin(uTime * 0.6 + ph * 1.7) * 0.5;
+
+        mat3 R = rotAxis(normalize(vec3(sin(ph), 0.7, cos(ph * 1.3))), uTime * iSeed.w + ph);
+        vec3 local = R * (position * iSeed.z);
+        vN = normalize(R * normal);
+        vec3 w = p + local;
+        vW = w;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(w, 1.0);
+      }`,
+    fragmentShader: PETAL_LIGHT_GLSL + `
+      precision highp float;
+      uniform vec3 uSun;
+      varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying vec4 iSeedV;
+      void main() {
+        vec3 N = normalize(vN);
+        if (!gl_FrontFacing) N = -N;
+        vec3 V = normalize(cameraPosition - vW);
+        vec3 warmLeaf = mix(vec3(0.520, 0.085, 0.035), vec3(0.980, 0.520, 0.090), smoothstep(0.0, 0.8, vUv.x));
+        vec3 goldLeaf = mix(vec3(0.560, 0.210, 0.030), vec3(0.960, 0.720, 0.170), smoothstep(0.0, 0.8, vUv.x));
+        vec3 base = mix(warmLeaf, goldLeaf, fract(iSeedV.y * 0.31));
+        base *= 1.0 - 0.17 * smoothstep(0.62, 1.0, abs(sin((vUv.y - 0.5) * 15.708)));
+        gl_FragColor = vec4(petalShade(N, V, uSun, base, vec3(1.00, 0.40, 0.08)), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const m = new THREE.Mesh(g, mat);
+  m.frustumCulled = false;
+  scene.add(m);
+}
+
+/* ================================================================== *
+ * GRASS — a few tufts of moss-grass on the old wood
+ * ================================================================== */
+{
+  const SEGS = 3;
+  const geo = new THREE.InstancedBufferGeometry();
+  const verts = [], uvs = [], idx = [];
+  for (let i = 0; i <= SEGS; i++) {
+    const t = i / SEGS, w = 0.5 * (1 - t * t);
+    verts.push(-w, t, 0, w, t, 0);
+    uvs.push(0, t, 1, t);
+  }
+  verts[verts.length - 6] = 0; verts[verts.length - 3] = 0;
+  for (let i = 0; i < SEGS; i++) {
+    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+    idx.push(a, b, c, b, d, c);
+  }
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+
+  const offsets = new Float32Array(BLADES * 3);
+  const normals = new Float32Array(BLADES * 3);
+  const rnd = new Float32Array(BLADES * 4);
+  const p = new THREE.Vector3(), n = new THREE.Vector3();
+  let i = 0, guard = 0;
+  while (i < BLADES && guard++ < BLADES * 60) {
+    const t = rng();
+    const th = rng() * Math.PI * 2;
+    const topness = Math.max(Math.cos(th), 0);
+    if (rng() > clumpJS(t) * Math.pow(topness, 1.4)) continue;
+
+    boughSurface(t, th, p, n);
+    offsets[i * 3] = p.x; offsets[i * 3 + 1] = p.y; offsets[i * 3 + 2] = p.z;
+    normals[i * 3] = n.x; normals[i * 3 + 1] = n.y; normals[i * 3 + 2] = n.z;
+    rnd[i * 4] = rng() * Math.PI * 2;
+    rnd[i * 4 + 1] = (0.030 + 0.098 * topness * topness) * (0.6 + 0.8 * rng());
+    rnd[i * 4 + 2] = (rng() - 0.5) * 0.9;
+    rnd[i * 4 + 3] = rng();
+    i++;
+  }
+  geo.setAttribute('offset', new THREE.InstancedBufferAttribute(offsets, 3));
+  geo.setAttribute('nrm', new THREE.InstancedBufferAttribute(normals, 3));
+  geo.setAttribute('rand', new THREE.InstancedBufferAttribute(rnd, 4));
+  geo.instanceCount = i;
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uTime, uMouse, uMouseR, uSun: { value: SUN }, uSunCol: { value: SUN_COL }, uSkyCol: { value: SKY_COL } },
+    side: THREE.DoubleSide,
+    vertexShader: WIND_GLSL + `
+      attribute vec3 offset;
+      attribute vec3 nrm;
+      attribute vec4 rand;
+      uniform vec3 uMouse;
+      uniform float uMouseR;
+      varying float vT; varying float vShade; varying float vDark;
+
+      void main() {
+        float t = uv.y; vT = t;
+        float len = rand.y;
+
+        vec3 ref = abs(nrm.y) < 0.95 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+        vec3 T0 = normalize(cross(nrm, ref));
+        vec3 B0 = cross(nrm, T0);
+        float ca = cos(rand.x), sa = sin(rand.x);
+        vec3 widthDir = T0 * ca + B0 * sa;
+        vec3 leanDir  = T0 * -sa + B0 * ca;
+
+        float bend = t * t;
+        float gust = sin(uTime * 1.9 + offset.x * 0.9 + rand.x) * 0.12
+                   + sin(uTime * 0.9 + offset.x * 0.3) * 0.07;
+
+        vec3 world = offset + windOffset(offset)
+                   + nrm * (t * len)
+                   + widthDir * (position.x * 0.017)
+                   + leanDir * (rand.z * 0.40 * len) * bend
+                   + (T0 * gust + B0 * gust * 0.6) * bend * len * 2.0;
+
+        vec3 toB = offset - uMouse;
+        float infl = smoothstep(uMouseR, 0.0, length(toB * vec3(1.0, 1.0, 0.26)));
+        infl *= infl;
+        vec3 push = toB - nrm * dot(toB, nrm);
+        float pl = length(push);
+        push = pl > 0.0001 ? push / pl : T0;
+        world += push * infl * bend * (0.25 + len * 2.5);
+        world -= nrm * infl * bend * len * 0.75;
+        vDark = infl;
+
+        vShade = (0.7 + 0.3 * rand.w) * (0.8 + 0.2 * sin(rand.x * 2.0));
+        vShade *= 0.5 + 0.5 * clamp(nrm.y * 0.5 + 0.6, 0.0, 1.0);
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(world, 1.0);
+      }`,
+    fragmentShader: `
+      precision highp float;
+      uniform vec3 uSunCol, uSkyCol;
+      varying float vT; varying float vShade; varying float vDark;
+      void main() {
+        vec3 base = vec3(0.010, 0.032, 0.006);
+        vec3 tip  = vec3(0.070, 0.150, 0.030);
+        vec3 col = mix(base, tip, vT * vT) * vShade;
+        col *= 1.0 - vDark * 0.5;
+        col *= uSunCol * 0.9 + uSkyCol * 0.5;      // sits in the same warm light
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+
+  const m = new THREE.Mesh(geo, mat);
+  m.frustumCulled = false;
+  scene.add(m);
+}
+
+/* ---------- cursor ----------
+ * Unproject onto the plane the crown sits in, rather than raycasting the
+ * main limb. Hitting the limb meant the blossom only stirred when the
+ * pointer was over the trunk itself; this way anything near the pointer
+ * moves — twigs, flowers, the moss on the bough. Depth is weighted down in
+ * the shaders so the pointer acts on a soft column through the canopy.     */
+const raycaster = new THREE.Raycaster();
+const crownPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const ndc = new THREE.Vector2(10, 10);
+const targetMouse = new THREE.Vector3(9999, 9999, 9999);
+
+addEventListener('pointermove', (e) => {
+  const r = CV.getBoundingClientRect();
+  ndc.x =  ((e.clientX - r.left) / r.width) * 2 - 1;
+  ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+}, { passive: true });
+addEventListener('pointerleave', () => ndc.set(10, 10));
+
+function updateMouseWorld() {
+  if (ndc.x > 2) { targetMouse.set(9999, 9999, 9999); return; }
+  raycaster.setFromCamera(ndc, camera);
+  if (!raycaster.ray.intersectPlane(crownPlane, targetMouse)) targetMouse.set(9999, 9999, 9999);
+}
+
+// ---------- loop ----------
+const stillAir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+
+let live = true;
+new IntersectionObserver(es => { live = es[0].isIntersecting; }, { threshold: 0 }).observe(CV);
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (!live) return;
+  if (!stillAir) uTime.value += dt;
+
+  updateMouseWorld();
+  const m = uMouse.value;
+  if (targetMouse.x > 999 || m.x > 999) m.copy(targetMouse);
+  else m.lerp(targetMouse, 1 - Math.pow(0.0001, dt));
+
+  renderer.render(scene, camera);
+}
+tick();
+
+function onResize() {
+  const b = box();
+  camera.aspect = b.w / b.h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(b.w, b.h, false);
+}
+addEventListener('resize', onResize);
+
+</script>
+<script>
+(function(){
+  addEventListener('message',function(event){
+    if(event.origin!==location.origin)return;
+    const data=event.data||{};
+    if(data.source!=='designcode-faq-hero')return;
+    if(data.type==='pointerleave'){
+      dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));
+      return;
+    }
+    if(data.type!=='pointermove')return;
+    dispatchEvent(new PointerEvent('pointermove',{
+      clientX:Math.max(0,Math.min(1,Number(data.x)||0))*innerWidth,
+      clientY:Math.max(0,Math.min(1,Number(data.y)||0))*innerHeight,
+      pointerType:'mouse'
+    }));
+  });
+})();
+</script>
+</body>
+</html>

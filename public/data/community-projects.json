@@ -1,0 +1,74 @@
+{
+  "projects": [
+    {
+      "id": "lC3K8NYDNw3QAGteCpdv",
+      "projectTitle": "The highest available model",
+      "projectDescription": "Mockup",
+      "courseTitle": "Codex Masterclass: Build Stunning Websites and Apps with AI",
+      "sectionTitle": "Choose Models, Reasoning, and Permissions",
+      "contentKind": "course",
+      "ownerDisplayName": "Sofia Stezhko",
+      "ownerUserSlug": "sofia-stezhko",
+      "thumbnailUrl": "https://firebasestorage.googleapis.com/v0/b/designcodeio.appspot.com/o/public%2Fpromptui%2Fhomework-projects%2F3zuaIihKLQW8aOGsthcCLQTapTM2%2FlC3K8NYDNw3QAGteCpdv%2Fd4f58f65-4e4d-4605-8de2-56875965220f-2026-11-17-16.21.51.png?alt=media",
+      "verifiedAt": "2026-11-17T16:43:13.042Z",
+      "submittedAt": "2026-11-17T16:43:13.042Z",
+      "verificationSummary": "The submission includes both the required visual mockup image and a markdown source file documenting the high-reasoning task configuration."
+    },
+    {
+      "id": "REFJPXLvcVKOq5sSY5LX",
+      "projectTitle": "My portfolio",
+      "projectDescription": "A responsive, multi-page portfolio that introduces me as a product designer and showcases my work to prospective employers and collaborators",
+      "courseTitle": "Codex Masterclass: Build Stunning Websites and Apps with AI",
+      "sectionTitle": "How Codex Changes the Way You Work",
+      "contentKind": "course",
+      "ownerDisplayName": "Sofia Stezhko",
+      "ownerUserSlug": "sofia-stezhko",
+      "thumbnailUrl": "https://firebasestorage.googleapis.com/v0/b/designcodeio.appspot.com/o/public%2Fpromptui%2Fhomework-projects%2F3zuaIihKLQW8aOGsthcCLQTapTM2%2FREFJPXLvcVKOq5sSY5LX%2F9771d35a-a87f-408c-816d-4313de9d8280-2026-11-11-17.41.52.png?alt=media",
+      "verifiedAt": "2026-11-11T17:43:01.774Z",
+      "submittedAt": "2026-11-11T17:43:01.774Z",
+      "verificationSummary": "The submission includes a project image and a markdown manifest defining a lead role and plugin configurations."
+    },
+    {
+      "id": "2fhxQKqgiaukc3faDZZx",
+      "projectTitle": "Brand Vision card for Rainroot",
+      "projectDescription": "The card pairs embedded Sylva Lexend and moss photography with a translucent dark surface, a lime category label, and a headline that stays distinct from the body copy.",
+      "courseTitle": "Codex Masterclass: Build Stunning Websites and Apps with AI",
+      "sectionTitle": "Welcome to the Codex Masterclass",
+      "contentKind": "course",
+      "ownerDisplayName": "Sofia Stezhko",
+      "ownerUserSlug": "sofia-stezhko",
+      "thumbnailUrl": "https://firebasestorage.googleapis.com/v0/b/designcodeio.appspot.com/o/public%2Fpromptui%2Fhomework-projects%2F3zuaIihKLQW8aOGsthcCLQTapTM2%2F2fhxQKqgiaukc3faDZZx%2F74913835-24fd-4ec9-a03c-50798b8097e8-brand-vision.png?alt=media",
+      "verifiedAt": "2026-11-11T14:26:34.257Z",
+      "submittedAt": "2026-11-11T14:26:34.257Z",
+      "verificationSummary": "The submission includes a polished HTML feature card with Lexend typography and a specific visual aesthetic for Rainroot."
+    },
+    {
+      "id": "promptui-template-12-project-demo",
+      "projectTitle": "Client Launch SOP built from Template 12",
+      "projectDescription": "A structured launch operating document adapted from the General Documents template, with checklist sections, stakeholder notes, and handoff context.",
+      "courseTitle": "Advanced React Hooks",
+      "sectionTitle": "Intro to Advanced React Hooks",
+      "contentKind": "course",
+      "ownerDisplayName": "Jules Marlow",
+      "ownerUserSlug": "jules-marlow",
+      "thumbnailUrl": "/images/template-12.jpg",
+      "verifiedAt": "2026-06-27T07:54:52.792Z",
+      "submittedAt": "2026-06-27T07:54:52.792Z",
+      "verificationSummary": "Verified sample submission using General Documents System 12."
+    },
+    {
+      "id": "promptui-template-13-project-demo",
+      "projectTitle": "AI Product Landing Page built from Template 13",
+      "projectDescription": "A polished product landing page submission based on the Landing Pages template, including a hero, offer blocks, proof points, and conversion-focused CTA sections.",
+      "courseTitle": "Motion Design in After Effects",
+      "sectionTitle": "Character Animation Part 1",
+      "contentKind": "course",
+      "ownerDisplayName": "Mina Chen",
+      "ownerUserSlug": "mina-chen",
+      "thumbnailUrl": "/images/template-13.jpg",
+      "verifiedAt": "2026-06-27T07:46:52.792Z",
+      "submittedAt": "2026-06-27T07:46:52.792Z",
+      "verificationSummary": "Verified sample submission using Landing Pages System 13."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+:root {
+  --course-signal-border: rgba(239, 68, 68, 0.28);
+  --course-signal-control-active: #991b1b;
+  --course-signal-control-hover: #7f1d1d;
+  --course-signal-control: #450a0a;
+  --course-signal-dim: #e06c6c;
+  --course-signal-glow: #ef4444;
+  --course-signal-ink: #2b0606;
+  --course-signal-light: #fff1f2;
+  --course-signal-muted: #fca5a5;
+  --course-signal-panel: #240707;
+  --course-signal-screen: #0d0202;
+  --login-indigo: #fca5a5;
+  --login-indigo-strong: #ef4444;
+  --faq-accent: rgba(254, 202, 202, 0.86);
+  --faq-accent-soft: rgba(239, 68, 68, 0.12);
+}
+html .hero-rotator-word,
+html .hero-rotator-word .hero-letter {
+  color: #f87171 !important;
+  text-shadow: 0 0 18px rgba(239, 68, 68, 0.35) !important;
+}
+html .hero-beam-canvas {
+  filter: hue-rotate(102deg) saturate(1.45) !important;
+}
+html .hero-webgl-halftone {
+  background-image: radial-gradient(
+    rgba(255, 160, 160, 0.45) 1px,
+    transparent 1px
+  ) !important;
+}
+html .space-launch-button {
+  background: linear-gradient(180deg, #523a3d, #1f1516 55%, #382628) !important;
+  box-shadow:
+    0 22px 44px #180c0d59,
+    0 3px 10px #00000059,
+    inset 0 1px #ffffff24 !important;
+}
+html .space-launch-button:hover:not([aria-disabled="true"]) {
+  box-shadow:
+    0 28px 56px #b91c1c47,
+    0 4px 12px #0006,
+    inset 0 1px #ffffff29 !important;
+}
+html .space-launch-button:focus-visible {
+  outline-color: #ef4444 !important;
+}
+html
+  .space-launch-button[data-launch-fallback="true"]
+  .space-launch-button-inner {
+  background: linear-gradient(180deg, #b91c1cf2, #7f1d1dfa) !important;
+}
+html .space-launch-button-inner {
+  background: #0a0505 !important;
+}
+html .space-launch-button-canvas {
+  filter: hue-rotate(108deg) saturate(1.5) !important;
+}
+html .space-launch-button-label {
+  color: #fff1f2 !important;
+  text-shadow:
+    0 0 14px rgba(239, 68, 68, 0.55),
+    0 1px 6px rgba(0, 0, 0, 0.9) !important;
+}
+html .home-courses-shader-layer {
+  filter: hue-rotate(95deg) saturate(1.4) !important;
+}
+html .spotlight-card.home-course-card:hover {
+  border-color: rgba(239, 68, 68, 0.42) !important;
+}
+html .home-course-logo {
+  filter: hue-rotate(115deg) saturate(1.5)
+    drop-shadow(0 1px 4px rgba(0, 0, 0, 0.7)) !important;
+}
+html .designcode-crt-shell {
+  border-color: rgba(239, 68, 68, 0.12) !important;
+}
+html .designcode-crt-screen {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #7f1d1de0,
+    #450a0afa 56%,
+    #1c0505
+  ) !important;
+}
+html .designcode-crt-screen:after {
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(24, 4, 4, 0.46) 86%,
+      rgba(0, 0, 0, 0.78) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.05),
+      transparent 10%,
+      transparent 90%,
+      rgba(255, 40, 40, 0.04)
+    ) !important;
+}
+html .designcode-crt-shader {
+  filter: hue-rotate(110deg) saturate(1.4) !important;
+}
+html .payment-dot {
+  background: #ef4444 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6) !important;
+}
+html .designcode-chat-head strong,
+html .designcode-chat-line > span,
+html .designcode-chat-message a,
+html .designcode-chat-message th,
+html .designcode-chat-line.is-user .designcode-chat-message,
+html .designcode-chat-line.is-user p,
+html .header-chat-line.is-user .designcode-chat-message,
+html .header-chat-line.is-user p {
+  color: #fca5a5 !important;
+}
+html .designcode-chat-message :not(pre) > code {
+  border-color: rgba(239, 68, 68, 0.28) !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+html .designcode-chat-message pre {
+  border-color: rgba(239, 68, 68, 0.22) !important;
+  background: rgba(24, 4, 4, 0.78) !important;
+}
+html .designcode-chat-message blockquote {
+  border-left-color: rgba(239, 68, 68, 0.48) !important;
+}
+html .route-loading-screen {
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(239, 68, 68, 0.12),
+      transparent 18rem
+    ),
+    #020202 !important;
+}

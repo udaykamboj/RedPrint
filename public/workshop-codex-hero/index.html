@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Prompt Better User Interfaces and Apps | DesignCode</title>
+    <meta name="description" content="Get 300+ hours of training with templates, prompts, source code, downloadable videos, and AI chat for polished user interfaces and apps." />
+    <meta name="keywords" content="DesignCode, AI prompts, user interfaces, iOS apps, web apps, landing pages, templates, source code" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://designcode.io/workshop-codex-hero/index.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DesignCode" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://designcode.io/workshop-codex-hero/index.html" />
+    <meta property="og:title" content="Prompt Better User Interfaces and Apps | DesignCode" />
+    <meta property="og:description" content="Get 300+ hours of training with templates, prompts, source code, downloadable videos, and AI chat for polished user interfaces and apps." />
+    <meta property="og:image" content="https://designcode.io/og/home.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="960" />
+    <meta property="og:image:alt" content="DesignCode social preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prompt Better User Interfaces and Apps | DesignCode" />
+    <meta name="twitter:description" content="Get 300+ hours of training with templates, prompts, source code, downloadable videos, and AI chat for polished user interfaces and apps." />
+    <meta name="twitter:image" content="https://designcode.io/og/home.jpg" />
+    <meta name="twitter:image:alt" content="DesignCode social preview" />
+    <script type="application/ld+json" data-seo-jsonld="edge">{"@context":"https://schema.org","@type":"WebPage","name":"Prompt Better User Interfaces and Apps | DesignCode","description":"Get 300+ hours of training with templates, prompts, source code, downloadable videos, and AI chat for polished user interfaces and apps.","url":"https://designcode.io/workshop-codex-hero/index.html","image":"https://designcode.io/og/home.jpg","publisher":{"@type":"Organization","name":"DesignCode","url":"https://designcode.io"}}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  
+  <style>
+    :root { --u: calc(100vw / 1600); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,
+    body { width: 100%; height: 100%; overflow: hidden; background: #050914; }
+    canvas { display: block; }
+    #stage { position: fixed; inset: 0; z-index: 0; background: #050914; }
+    #gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #whiteout { position: absolute; inset: 0; background: #f0f3f3; opacity: 0; pointer-events: none; }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(120% 90% at 62% 34%, rgba(116,149,207,.04) 28%, rgba(1,4,12,.62) 100%);
+      mix-blend-mode: multiply;
+    }
+    #grain { position: absolute; inset: 0; pointer-events: none; opacity: .055; mix-blend-mode: overlay; }
+    #nav { display: none; }
+    .hero { position: absolute; inset: 0; height: 100%; }
+    .explore-row {
+      position: absolute;
+      left: 50%;
+      bottom: calc(56 * var(--u));
+      display: flex;
+      align-items: flex-end;
+      gap: calc(22 * var(--u));
+      visibility: hidden;
+      transform: translateX(-50%);
+    }
+    .thumb { position: relative; flex: 0 0 auto; border-radius: 50%; }
+    .t0 { width: calc(56 * var(--u)); height: calc(56 * var(--u)); margin-bottom: calc(-2 * var(--u)); }
+    .t1 { width: calc(74 * var(--u)); height: calc(74 * var(--u)); margin-bottom: calc(8 * var(--u)); }
+    .t2 { width: calc(72 * var(--u)); height: calc(72 * var(--u)); margin-bottom: calc(7 * var(--u)); }
+    .t3 { width: calc(58 * var(--u)); height: calc(58 * var(--u)); margin-bottom: calc(-3 * var(--u)); }
+    .explore { width: calc(112 * var(--u)); height: calc(112 * var(--u)); border: 0; border-radius: 50%; background: none; }
+    #exploreLabel,
+    #scrollHint { display: none; }
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050914;
+      transition: opacity .55s ease;
+    }
+    #boot.gone { opacity: 0; pointer-events: none; }
+    #boot .b {
+      color: rgba(255,255,255,.62);
+      font-family: Georgia, serif;
+      font-size: max(13px, calc(15 * var(--u)));
+      letter-spacing: calc(7 * var(--u));
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      :root { --u: calc(100vw / 430); }
+      .explore-row { bottom: calc(52 * var(--u)); gap: calc(10 * var(--u)); }
+      .t0,
+      .t3 { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+      .t1,
+      .t2 { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+      .explore { width: calc(88 * var(--u)); height: calc(88 * var(--u)); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" aria-hidden="true">
+    <canvas id="gl"></canvas>
+    <div id="vignette"></div>
+    <canvas id="grain"></canvas>
+    <div id="whiteout"></div>
+  </div>
+  <div id="nav" aria-hidden="true"></div>
+  <section class="hero" aria-hidden="true">
+    <div class="explore-row" id="exploreRow">
+      <span class="thumb t0"></span>
+      <span class="thumb t1"></span>
+      <span class="explore"></span>
+      <span class="thumb t2"></span>
+      <span class="thumb t3"></span>
+    </div>
+    <span id="exploreLabel"></span>
+    <span id="scrollHint"></span>
+  </section>
+  <div id="boot" aria-hidden="true"><div class="b">Codex</div></div>
+  <script>
+    window.__WORKSHOP_SCENE = {
+      showType: false,
+      showRing: false,
+      showCrystals: false,
+      enableAscent: false,
+      orbitStrength: 1.25,
+      palette: "night",
+      quality: "balanced"
+    };
+  </script>
+  <script src="/inner-green-assets/three.min.js"></script>
+  <script src="/workshop-codex-hero/scene.js?v=workshop-pass-night-interactions"></script>
+  <script>
+    window.addEventListener("message", function (event) {
+      var data = event.data || {};
+      if (data.type === "workshop-codex-pointer") {
+        window.dispatchEvent(new PointerEvent(data.pointerEventType || "pointermove", {
+          clientX: Number(data.clientX) || 0,
+          clientY: Number(data.clientY) || 0,
+          pointerType: data.pointerType || "mouse",
+          pointerId: Number(data.pointerId) || 1,
+          buttons: Number(data.buttons) || 0
+        }));
+      }
+      if (data.type === "workshop-codex-progress" && window.__g) {
+        var progress = Math.max(0, Math.min(1, Number(data.progress) || 0));
+        if (window.__g.setProgress) window.__g.setProgress(progress);
+        else window.__g.jump(progress);
+      }
+    });
+  </script>
+</body>
+</html>

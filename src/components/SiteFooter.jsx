@@ -1,3 +1,4 @@
+import { pressDescription, pressName } from "../press/content.js";
 import { appPath } from "@site/paths";
 import React from "react";
 import { I as ee } from "../recovered/FooterEngravedTerrain-DzLRD0X5.js";
@@ -32,7 +33,9 @@ import {
   $source_xk as xk,
 } from "../recovered/site.jsx";
 
-export default function SiteFooter() {
+const pressNewsletterUrl = import.meta.env.VITE_PRESS_NEWSLETTER_URL;
+
+export default function SiteFooter({ press = false }) {
   const [e, t] = React.useState(""),
     [n, s] = React.useState({
       tone: "",
@@ -60,14 +63,14 @@ export default function SiteFooter() {
       todayDateKey: E,
       calendarEventsByDate: A,
       calendarListItems: I,
-    } = LH(),
+    } = press ? LH(new Date(), []) : LH(),
     P = T.filter(Boolean),
     j = P.findIndex((K) => K.dateKey === E),
     N = j >= 0 ? Math.max(0, j - (j % 7)) : 0,
     F = P.slice(N, N + 14),
     S = I.filter((K) => K.status === "upcoming").slice(0, 4),
-    M = ra.map((K) => C5(K, Wd)),
-    D = Mk(),
+    M = press ? [] : ra.map((K) => C5(K, Wd)),
+    D = Mk(!press),
     R = jk.format(D),
     O = NB.format(D).toUpperCase(),
     _ = [
@@ -83,8 +86,8 @@ export default function SiteFooter() {
       },
       {
         id: "pricing",
-        label: "Pricing",
-        icon: "solar:card-2-linear",
+        label: press ? "Articles" : "Pricing",
+        icon: press ? "solar:book-bookmark-linear" : "solar:card-2-linear",
       },
       {
         id: "play",
@@ -94,22 +97,22 @@ export default function SiteFooter() {
     ],
     L = {
       newsletter: {
-        topLeft: "WEEKLY SIGNAL",
-        topRight: `SECTOR-${O}`,
-        bottomLeft: "DUTY CYCLE 07 DAYS",
-        bottomRight: "VARIANCES 03",
+        topLeft: press ? "NEWSLETTER" : "WEEKLY SIGNAL",
+        topRight: press ? "RED PRINT PRESS" : `SECTOR-${O}`,
+        bottomLeft: press ? "BOOK NEWS" : "DUTY CYCLE 07 DAYS",
+        bottomRight: press ? "READING NOTES" : "VARIANCES 03",
       },
       calendar: {
-        topLeft: "PROGRAM CALENDAR",
-        topRight: "LIVE OPS",
-        bottomLeft: `${S.length} UPCOMING`,
+        topLeft: press ? "READING CALENDAR" : "PROGRAM CALENDAR",
+        topRight: press ? "RED PRINT PRESS" : "LIVE OPS",
+        bottomLeft: press ? "READING DESK" : `${S.length} UPCOMING`,
         bottomRight: C.toUpperCase(),
       },
       pricing: {
-        topLeft: "PLAN TABLE",
-        topRight: "ACCESS MATRIX",
-        bottomLeft: "FREE PRO LIFETIME",
-        bottomRight: "CHECKOUT READY",
+        topLeft: press ? "ARTICLE LIBRARY" : "PLAN TABLE",
+        topRight: press ? "EDITORIAL INDEX" : "ACCESS MATRIX",
+        bottomLeft: press ? "ARTICLES · REFERENCES · GUIDES" : "FREE PRO LIFETIME",
+        bottomRight: press ? "RED PRINT PRESS" : "CHECKOUT READY",
       },
       play: {
         topLeft: "PIXEL DEFENSE",
@@ -236,7 +239,7 @@ export default function SiteFooter() {
       <section
         id={"newsletter"}
         className={"footer-newsletter footer-nova-scanner"}
-        aria-label={"DesignCode scanner"}
+        aria-label={press ? "Red Print Press reader scanner" : "DesignCode scanner"}
       >
         <span className={"footer-nova-beam"} aria-hidden={"true"} />
         <div className={"footer-nova-border"}>
@@ -246,7 +249,7 @@ export default function SiteFooter() {
               coverage: 0.22,
             })}
             <div className={"footer-nova-label"} aria-hidden={"true"}>
-              {"DesignCode Scanner"}
+              {press ? "Red Print Press" : "DesignCode Scanner"}
             </div>
             <span
               className={"footer-nova-screw footer-nova-screw-top"}
@@ -290,7 +293,7 @@ export default function SiteFooter() {
                             "--scanner-stagger-index": 0,
                           }}
                         >
-                          {"Weekly Playbook"}
+                          {press ? "Newsletter" : "Weekly Playbook"}
                         </p>
                         <h3
                           id={"footer-newsletter-title"}
@@ -301,7 +304,7 @@ export default function SiteFooter() {
                             "--scanner-stagger-index": 1,
                           }}
                         >
-                          <span>{"Ship better work, every week"}</span>
+                          <span>{press ? "The Red Print Press newsletter" : "Ship better work, every week"}</span>
                         </h3>
                         <p
                           className={
@@ -312,7 +315,7 @@ export default function SiteFooter() {
                           }}
                         >
                           {
-                            "Weekly lessons on copy, UI, and AI—for designers who publish, not plan."
+                            press ? "Book announcements, reading notes, and new essays from the press." : "Weekly lessons on copy, UI, and AI—for designers who publish, not plan."
                           }
                         </p>
                         <form
@@ -322,7 +325,9 @@ export default function SiteFooter() {
                           style={{
                             "--scanner-stagger-index": 3,
                           }}
-                          onSubmit={G}
+                          action={press ? pressNewsletterUrl || undefined : undefined}
+                          method={press ? "post" : undefined}
+                          onSubmit={press ? undefined : G}
                         >
                           <label className={"footer-newsletter-input"}>
                             {jsxRuntime.jsx(ee, {
@@ -333,6 +338,7 @@ export default function SiteFooter() {
                             })}
                             <input
                               type={"email"}
+                              name="email"
                               value={e}
                               onChange={(K) => {
                                 (t(K.target.value),
@@ -348,12 +354,12 @@ export default function SiteFooter() {
                               placeholder={"you@example.com"}
                               autoComplete={"email"}
                               aria-label={"Email address"}
-                              disabled={r}
+                              disabled={r || (press && !pressNewsletterUrl)}
                               required={!0}
                             />
                           </label>
-                          <button type={"submit"} disabled={r}>
-                            {r ? "Joining..." : "Get the playbook"}
+                          <button type={"submit"} disabled={r || (press && !pressNewsletterUrl)}>
+                            {press ? "Subscribe" : r ? "Joining..." : "Get the playbook"}
                           </button>
                           {n.message ? (
                             <div
@@ -402,7 +408,12 @@ export default function SiteFooter() {
                             </div>
                           ) : null}
                         </form>
-                        <div
+                        {press && !pressNewsletterUrl && (
+                          <p className="footer-newsletter-subtext footer-scanner-stagger" style={{ "--scanner-stagger-index": 4 }}>
+                            Signup isn’t open yet.
+                          </p>
+                        )}
+                        {!press && <div
                           className={
                             "footer-newsletter-social-proof footer-scanner-stagger"
                           }
@@ -434,13 +445,13 @@ export default function SiteFooter() {
                             <strong>{R}</strong>
                             {" designers and builders"}
                           </p>
-                        </div>
+                        </div>}
                       </jsxRuntime.Fragment>
                     )}
                     {c === "calendar" && (
                       <div
                         className={"footer-scanner-calendar"}
-                        aria-label={"Compact program calendar"}
+                        aria-label={press ? "Reading calendar" : "Compact program calendar"}
                       >
                         <div
                           className={
@@ -452,8 +463,7 @@ export default function SiteFooter() {
                         >
                           <span>{C}</span>
                           <small>
-                            {S.length}
-                            {" upcoming"}
+                            {press ? "Reading calendar" : `${S.length} upcoming`}
                           </small>
                         </div>
                         <div
@@ -475,6 +485,11 @@ export default function SiteFooter() {
                             );
                           })}
                         </div>
+                        {press ? (
+                          <a className="press-scanner-calendar-link footer-scanner-stagger" style={{ "--scanner-stagger-index": 9 }} href="/#calendar">
+                            Open the full calendar
+                          </a>
+                        ) : (
                         <div className={"footer-scanner-agenda"}>
                           {S.map((K, oe) => {
                             const fe = Io[K.type];
@@ -506,9 +521,24 @@ export default function SiteFooter() {
                             );
                           })}
                         </div>
+                        )}
                       </div>
                     )}
-                    {c === "pricing" && (
+                    {c === "pricing" && press && (
+                      <>
+                        <p className="footer-newsletter-kicker footer-scanner-stagger" style={{ "--scanner-stagger-index": 0 }}>Articles</p>
+                        <h3 className="footer-newsletter-title footer-scanner-stagger" style={{ "--scanner-stagger-index": 1 }}>
+                          <span>Explore the article library</span>
+                        </h3>
+                        <p className="footer-newsletter-subtext footer-scanner-stagger" style={{ "--scanner-stagger-index": 2 }}>
+                          Browse the original collection of articles, references, and practical guides.
+                        </p>
+                        <a className="btn-primary press-scanner-article-link footer-scanner-stagger" style={{ "--scanner-stagger-index": 3 }} href="/articles">
+                          Browse articles
+                        </a>
+                      </>
+                    )}
+                    {c === "pricing" && !press && (
                       <div
                         className={"footer-scanner-pricing"}
                         aria-label={"Compact pricing table"}
@@ -591,7 +621,7 @@ export default function SiteFooter() {
               className={"footer-nova-controls"}
               role={"group"}
               aria-label={
-                "Newsletter, calendar, pricing, and play scanner modes"
+                press ? "Newsletter, calendar, articles, and play scanner modes" : "Newsletter, calendar, pricing, and play scanner modes"
               }
             >
               <div className={"footer-nova-dial-block"}>
@@ -649,17 +679,13 @@ export default function SiteFooter() {
             </div>
           </div>
         </div>
-        <a href={"/pricing"} className={"footer-nova-link"}>
-          {vs() &&
+        <a href={press ? "/submissions" : "/pricing"} className={"footer-nova-link"}>
+          {!press && vs() &&
             jsxRuntime.jsx(oC, {
               className: "is-footer-nova",
             })}
           <span className={"footer-nova-link-copy"}>
-            {vs() ? "Black Friday · " : ""}
-            {nt().lifetime}
-            {" Lifetime or "}
-            {nt().yearly}
-            {"/year"}
+            {press ? "Proposal guide" : <>{vs() ? "Black Friday · " : ""}{nt().lifetime}{" Lifetime or "}{nt().yearly}{"/year"}</>}
           </span>
           {jsxRuntime.jsx(ee, {
             icon: "solar:arrow-right-up-linear",
@@ -672,20 +698,20 @@ export default function SiteFooter() {
       <section
         className={"footer-engraved"}
         ref={v}
-        aria-label={"DesignCode site links"}
+        aria-label={press ? "Red Print Press site links" : "DesignCode site links"}
       >
         <div className={"footer-engraved-content"}>
           <div className={"footer-engraved-col footer-engraved-brand"}>
-            <a className={"footer-engraved-mark brand-case"} href={"/"}>
-              <img src={"/designcode-logo.svg"} alt={""} aria-hidden={"true"} />
-              {"DesignCode"}
+            <a className={"footer-engraved-mark brand-case rp-brand-footer"} href={"/"}>
+              <img src="/redprint-icon.svg" alt="" aria-hidden="true" />
+              <span className={"rp-wordmark"}>{"redprint"}</span>
             </a>
             <p className={"footer-engraved-tagline"}>
               {
-                "Join 120,000 people to learn how to prompt better user interfaces and ship top-tier products. Stand out from a sea of AI slops."
+                press ? pressDescription : "Join 120,000 people to learn how to prompt better user interfaces and ship top-tier products. Stand out from a sea of AI slops."
               }
             </p>
-            <ul className={"footer-engraved-social"}>
+            {!press && <ul className={"footer-engraved-social"}>
               {UV.map((K) => (
                 <li key={K.label}>
                   <a
@@ -702,9 +728,9 @@ export default function SiteFooter() {
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul>}
             <p className={"footer-engraved-copy brand-case"}>
-              {"© 2026 DesignCode. All rights reserved."}
+              {press ? `© ${new Date().getFullYear()} ${pressName}` : "© 2026 DesignCode. All rights reserved."}
             </p>
           </div>
           {WV.map((K) => (

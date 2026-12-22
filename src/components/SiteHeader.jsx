@@ -110,17 +110,17 @@ export default function SiteHeader({
         <div className="header-brand-group">
           <a
             href="/"
-            className="brand"
-            aria-label="DesignCode home"
+            className="brand rp-brand"
+            aria-label="Red Print Press home"
             onMouseEnter={() => setIsBrandActive(true)}
             onMouseLeave={() => setIsBrandActive(false)}
             onFocus={() => setIsBrandActive(true)}
             onBlur={() => setIsBrandActive(false)}
           >
             <span className="brand-mark" aria-hidden="true">
-              <img src="/designcode-logo.svg" alt="" />
+              <img src="/redprint-icon.svg" alt="" />
             </span>
-            <BrandWordmark active={isBrandActive} />
+            <BrandWordmark text="redprint" active={isBrandActive} />
           </a>
           {isSaleActive() && (
             <a

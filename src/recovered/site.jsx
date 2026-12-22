@@ -33315,7 +33315,7 @@ We'll use Fable 5.1 to build and critique a front-end design, then apply the sam
     pointerEvents: "none",
     overflow: "hidden",
   };
-function HL({ className: e = "", style: t = {} }) {
+function HL({ className: e = "", style: t = {}, artwork = null }) {
   const n = React.useRef(null),
     [s, r] = React.useState(!1),
     [i, o] = React.useState(
@@ -33345,7 +33345,7 @@ function HL({ className: e = "", style: t = {} }) {
   return (
     React.useEffect(() => {
       const c = n.current;
-      if (!l || !c || typeof document > "u") return;
+      if (artwork || !l || !c || typeof document > "u") return;
       const d = document.createElement("script");
       ((d.src = UL), (d.async = !0), (d.dataset.asc11PortraitExport = "true"));
       const u = () => {
@@ -33363,7 +33363,7 @@ function HL({ className: e = "", style: t = {} }) {
             delete c.dataset.asciiDitherError);
         }
       );
-    }, [l]),
+    }, [l, artwork]),
     (
       <div
         ref={n}
@@ -33375,7 +33375,7 @@ function HL({ className: e = "", style: t = {} }) {
           ...WL,
           ...t,
         }}
-      />
+      >{artwork}</div>
     )
   );
 }
@@ -42966,6 +42966,7 @@ function xd({
   companyLogoLabel: b = "Members from teams at",
   companyTotalLabel: v = "Total member value",
   companyTotalSummary: w = "",
+  companyTotalDisplay: vDisplay = "",
   footerContent: k = null,
   isLoggedIn: x = !1,
   canClaimOffers: C = !1,
@@ -43677,15 +43678,14 @@ function xd({
                       );
                     })}
                   </div>
-                  {H > 0 ? (
+                  {H > 0 || vDisplay ? (
                     <div
                       className={"badge-company-total"}
-                      aria-label={`${v} $${H}`}
+                      aria-label={`${v} ${vDisplay || `$${H}`}`}
                     >
                       <span>{v}</span>
                       <strong>
-                        {"$"}
-                        {H.toLocaleString("en-US")}
+                        {vDisplay || `$${H.toLocaleString("en-US")}`}
                       </strong>
                       <small>{w || `Across ${y.length} partner offers`}</small>
                     </div>
@@ -48747,14 +48747,14 @@ const N9 = (e, t, n) => {
       )
     );
   },
-  yB = () => {
+  yB = (props) => {
     const e = React.useRef(null),
       t = Af(e, 700);
     return (
       <div ref={e} className={"home-stack-showcase-slot"}>
         {t ? (
           <React.Suspense fallback={null}>
-            {jsxRuntime.jsx(iB, {})}
+            {jsxRuntime.jsx(iB, props)}
           </React.Suspense>
         ) : null}
       </div>
@@ -48946,10 +48946,11 @@ const RB = (e = {}) => {
         })),
     Nl
   ),
-  Mk = () => {
+  Mk = (enabled = true) => {
     const [e, t] = React.useState(Ak);
     return (
       React.useEffect(() => {
+        if (!enabled) return;
         let n = !1;
         return (
           DB()
@@ -48961,7 +48962,7 @@ const RB = (e = {}) => {
             n = !0;
           }
         );
-      }, []),
+      }, [enabled]),
       IB + e
     );
   },
@@ -50628,6 +50629,9 @@ ${n || "Chapters for this part will be published soon."}
     const t = String(e || "/")
       .split("/")
       .filter(Boolean);
+    if (t[0] === "subjects") return "/courses";
+    if (t[0] === "journal") return "/articles";
+    if (t[0] === "about") return "/";
     if (
       t[0] !== "courses" ||
       !t[1] ||
@@ -51393,7 +51397,7 @@ const R_ = 20,
       key: "designcode-ui",
       name: "DesignCode UI",
       terms: ["designcode ui", "designcode"],
-      logoSrc: "/designcode-logo.svg",
+      logoSrc: "/redprint-icon.svg",
       description:
         "A reusable UI kit and component reference for building polished DesignCode-style interfaces faster.",
       teaches: "Component selection, visual consistency, and page assembly",
@@ -60322,12 +60326,16 @@ ${l}`
     className: t = "",
     material: n = !1,
     flat: s = !1,
+    title = "Trusted by 120,000+ builders who",
+    accent = "ship beautiful apps",
+    highlights = I5,
+    entries = ar,
   }) => {
     const r = React.useRef(null);
     vW(r, n);
     const i = (
       <div className={`logo-grid${n ? " is-crt-grid" : ""}`}>
-        {I5.map((o, l) => {
+        {highlights.map((o, l) => {
           const c = o.href ? "a" : "article";
           return jsxRuntime.jsxs(
             c,
@@ -60416,13 +60424,10 @@ ${l}`
         >
           <h2>
             <span className={"word-stagger"}>
-              {Qe(
-                "Trusted by 120,000+ builders who",
-                "testimonials-title-main",
-              )}
+              {Qe(title, "testimonials-title-main")}
             </span>{" "}
             <span className={"word-stagger"}>
-              {Qe("ship beautiful apps", "testimonials-title-accent")}
+              {Qe(accent, "testimonials-title-accent")}
             </span>
           </h2>
         </div>
@@ -60441,8 +60446,8 @@ ${l}`
           }}
         >
           <div className={"testimonials-track"}>
-            {[...ar, ...ar].map((o, l) => {
-              const c = (l % ar.length) + 1;
+            {[...entries, ...entries].map((o, l) => {
+              const c = (l % entries.length) + 1;
               return (
                 <article
                   key={`${o.name}-${l}`}
@@ -60452,15 +60457,21 @@ ${l}`
                 >
                   <div className={"testimonial-head"} data-reveal={!0}>
                     <div className={"testimonial-person"}>
-                      {jsxRuntime.jsx(vt, {
-                        src: o.avatar,
-                        preferredWidth: 320,
-                        sizes: "48px",
-                        alt: o.name,
-                        className: "testimonial-avatar",
-                        loading: "lazy",
-                        decoding: "async",
-                      })}
+                      {o.avatar ? (
+                        jsxRuntime.jsx(vt, {
+                          src: o.avatar,
+                          preferredWidth: 320,
+                          sizes: "48px",
+                          alt: o.name,
+                          className: "testimonial-avatar",
+                          loading: "lazy",
+                          decoding: "async",
+                        })
+                      ) : (
+                        <span className="testimonial-avatar press-testimonial-avatar" aria-hidden="true">
+                          {jsxRuntime.jsx(ee, { icon: "solar:user-rounded-linear", width: 20, height: 20 })}
+                        </span>
+                      )}
                       <div>
                         <p className={"testimonial-name"}>{o.name}</p>
                         <p className={"testimonial-role"}>{o.role}</p>
@@ -64500,10 +64511,10 @@ const fH = s5,
       r = n[0] || "",
       i = s[0] || Xc(r),
       o = u5(r),
-      l = di(Yt(e), ks(e));
+      l = e.displayTime || di(Yt(e), ks(e));
     return (
       <a
-        {...o5(e)}
+        {...(e.href ? { href: e.href } : o5(e))}
         className={`calendar-day-card is-${t.className}`}
         aria-label={`${e.title || t.label}, ${l}${s.length ? `, hosted by ${s.join(", ")}` : ""}`}
         title={e.title || t.label}
@@ -64684,6 +64695,7 @@ const fH = s5,
     onWeekChange: i = () => {},
     onToday: o = () => {},
     animationDelay: l = "0.2s",
+    legend = bH,
   }) => (
     <article
       className={"spotlight-card calendar-shell animate-on-scroll"}
@@ -64738,7 +64750,7 @@ const fH = s5,
           </div>
         </div>
         <div className={"calendar-legend"}>
-          {bH.map((c) => (
+          {legend.map((c) => (
             <span
               key={c.key}
               className={`calendar-legend-item is-${c.className}`}
@@ -64753,10 +64765,10 @@ const fH = s5,
       <_H calendarCells={t} todayDateKey={n} calendarEventsByDate={s} />
     </article>
   ),
-  g5 = () => {
-    const e = WH(),
+  g5 = ({ local = false } = {}) => {
+    const e = WH({ enabled: !local }),
       [t, n] = React.useState(() => ci(new Date())),
-      s = React.useMemo(() => DH(t, e.events), [e.events, t]),
+      s = React.useMemo(() => DH(t, local ? [] : e.events), [e.events, local, t]),
       r = React.useCallback((o) => {
         n((l) => xH(l, o));
       }, []),
@@ -65001,7 +65013,7 @@ const fH = s5,
     );
   },
   cm = (e = "") => Mr.find((t) => jr(t) === a5(e)),
-  WH = ({ includeDraft: e = !1 } = {}) => {
+  WH = ({ includeDraft: e = !1, enabled = true } = {}) => {
     const [t, n] = React.useState(() => ({
       status: "loading",
       events: Mr,
@@ -65010,6 +65022,7 @@ const fH = s5,
     }));
     return (
       React.useEffect(() => {
+        if (!enabled) return;
         let s = !0;
         return (
           (async () => {
@@ -65048,7 +65061,7 @@ const fH = s5,
             s = !1;
           }
         );
-      }, [e]),
+      }, [e, enabled]),
       t
     );
   },
@@ -66866,7 +66879,7 @@ const fH = s5,
     {
       key: "designcode",
       name: "DesignCode",
-      logoSrc: "/designcode-logo.svg",
+      logoSrc: "/redprint-icon.svg",
       href: "https://designcode.io",
     },
     {
@@ -67329,9 +67342,9 @@ const fH = s5,
       .sort((n, s) => n.rank - s.rank)
       .slice(0, PB)
       .map(({ item: n }) => n),
-  pg = ({ animationDelay: e = "0.42s" }) => {
+  pg = ({ animationDelay: e = "0.42s", subjects = null }) => {
     const t = React.useMemo(() => _V(), []),
-      n = Mk();
+      n = Mk(!subjects);
     return (
       <div
         className={"hero-social-proof animate-on-scroll"}
@@ -67340,7 +67353,7 @@ const fH = s5,
         }}
       >
         <div className={"hero-social-proof-avatars"} aria-hidden={"true"}>
-          {t.map((s) =>
+          {subjects ? subjects.slice(0, 3).map((item) => <span key={item.slug} className="press-hero-topic">{item.symbol}</span>) : t.map((s) =>
             jsxRuntime.jsx(
               vt,
               {
@@ -67356,8 +67369,8 @@ const fH = s5,
           )}
         </div>
         <p className={"hero-social-proof-text"} aria-live={"polite"}>
-          <strong>{jk.format(n)}</strong>
-          {" already enrolled"}
+          <strong>{subjects ? subjects.length : jk.format(n)}</strong>
+          {subjects ? " subject areas" : " already enrolled"}
         </p>
       </div>
     );
@@ -70810,7 +70823,7 @@ const ui = (e = "/") => {
       ),
     });
   },
-  Mq = ({ text: e = "DesignCode", active: t = !1 }) => {
+  Mq = ({ text: e = "redprint", active: t = !1 }) => {
     const n = _n.braille ||
         _n.breathe || {
           frames: ["⠁"],
@@ -70841,7 +70854,11 @@ const ui = (e = "/") => {
           aria-hidden={"true"}
         >
           <span className={"brand-text-label"}>{e}</span>
-          <span className={"brand-text-braille"}>{Zc(s, r, o)}</span>
+          <span className={"brand-text-braille"} aria-hidden={"true"}>
+            {Array.from(Zc(s, r, o)).map((ch, idx) => (
+              <span key={`b-${idx}`} className={"brand-text-braille-char"}>{ch}</span>
+            ))}
+          </span>
         </span>
       )
     );
@@ -71048,6 +71065,10 @@ const ui = (e = "/") => {
     loadingMessage: u = "Reading DesignCode context...",
     inputAriaLabel: h = "Ask DesignCode terminal",
     description: m = "",
+    answerPrompt = null,
+    monitorLabel = "DesignCode Terminal",
+    panelLabel = "ASK ANYTHING",
+    replyLabel = "AI",
   }) => {
     const p =
         String(e || "terminal").replace(/[^A-Za-z0-9_-]+/g, "-") || "terminal",
@@ -71214,7 +71235,7 @@ const ui = (e = "/") => {
         [V],
       ),
       Z = (Y) => {
-        if (Y.key === "Tab" && !Y.shiftKey) {
+        if (!answerPrompt && Y.key === "Tab" && !Y.shiftKey) {
           (Y.preventDefault(), G(Y.currentTarget));
           return;
         }
@@ -71257,8 +71278,8 @@ const ui = (e = "/") => {
           D("loading"),
           O(""));
         try {
-          const ae = d ? await d() : c,
-            se = await j1({
+          const ae = answerPrompt ? null : d ? await d() : c,
+            se = answerPrompt ? { message: await answerPrompt(oe) } : await j1({
               message: oe,
               history: fe,
               context: ae,
@@ -71367,7 +71388,7 @@ const ui = (e = "/") => {
                 className={"designcode-terminal-monitor-label"}
                 aria-hidden={"true"}
               >
-                {"DesignCode Terminal"}
+                {monitorLabel}
               </span>
               <span
                 className={"designcode-terminal-monitor-screw is-top"}
@@ -71396,7 +71417,7 @@ const ui = (e = "/") => {
                       <div className={"designcode-chat-head"}>
                         <div>
                           <span className={"payment-dot"} />
-                          <p>{"ASK ANYTHING"}</p>
+                          <p>{panelLabel}</p>
                         </div>
                         <strong>
                           {M === "loading" ? "TRANSMITTING" : "READY"}
@@ -71413,7 +71434,7 @@ const ui = (e = "/") => {
                             key={`designcode-chat-${p}-${K}-${Y.role}`}
                             className={`designcode-chat-line is-${Y.role}`}
                           >
-                            <span>{Y.role === "user" ? "YOU" : "AI"}</span>
+                            <span>{Y.role === "user" ? "YOU" : replyLabel}</span>
                             <M5 content={Y.content} />
                           </div>
                         ))}
@@ -72513,7 +72534,7 @@ const _q = new Set([
             <span className={"account-tooltip-caret"} aria-hidden={"true"} />
             <div className={"header-chat-head"}>
               <span className={"header-chat-mark"} aria-hidden={"true"}>
-                <img src={"/designcode-logo.svg"} alt={""} />
+                <img src={"/redprint-icon.svg"} alt={""} />
               </span>
               <div>
                 <p>{"DesignCode AI"}</p>
@@ -72932,8 +72953,10 @@ const _q = new Set([
     onChange: t,
     disabled: n = !1,
     animationDelay: s = "0.42s",
+    options = Ja,
+    groupLabel = "Pro billing period",
   }) => {
-    const r = Ja.find((i) => i.discountLabel)?.discountLabel || "";
+    const r = options.find((i) => i.discountLabel)?.discountLabel || "";
     return (
       <div
         className={"pricing-billing-control animate-on-scroll"}
@@ -72944,9 +72967,9 @@ const _q = new Set([
         <div
           className={"pricing-billing-toggle"}
           role={"group"}
-          aria-label={"Pro billing period"}
+          aria-label={groupLabel}
         >
-          {Ja.map((i) => {
+          {options.map((i) => {
             const o = e === i.billingKey;
             return (
               <button
@@ -73084,7 +73107,7 @@ const _q = new Set([
       )
     );
   },
-  wg = ({ id: e, isLoggedIn: t = !1, onRequestLogin: n = () => {} }) => {
+  wg = ({ id: e, isLoggedIn: t = !1, onRequestLogin: n = () => {}, preview = false }) => {
     const s = Pi(),
       r = Do(s.subscriptionStatus, s.currentUser?.claims),
       i = s.currentUser?.uid || "",
@@ -73133,6 +73156,7 @@ const _q = new Set([
         [m, o, c],
       );
     (React.useEffect(() => {
+      if (preview) return;
       let y = !0;
       return (
         hu({
@@ -73155,9 +73179,9 @@ const _q = new Set([
           y = !1;
         }
       );
-    }, []),
+    }, [preview]),
       React.useEffect(() => {
-        if (!i) return;
+        if (preview || !i) return;
         let y = !0;
         return (
           wm(vm(bm(Ht, "productPassClaims"), Ft("uid", "==", i)))
@@ -73175,7 +73199,7 @@ const _q = new Set([
             y = !1;
           }
         );
-      }, [i]));
+      }, [i, preview]));
     const f = async (y, b) => {
       const v = await kT({
         offerId: y,
@@ -73214,12 +73238,12 @@ const _q = new Set([
       headingPosition: "bottom",
       companyLogos: p,
       companyLogoLabel: "Product Pass offers",
-      isLoggedIn: s.isLoggedIn || t,
-      canClaimOffers: r.canAccessProductPass,
+      isLoggedIn: !preview && (s.isLoggedIn || t),
+      canClaimOffers: !preview && r.canAccessProductPass,
       memberStatusLabel: r.memberStatusLabel,
       refundAcknowledgment: vT,
       claimVerificationNotice:
-        s.authReady && cf(s.currentUser) ? (
+        !preview && s.authReady && cf(s.currentUser) ? (
           <Gx
             key={i}
             user={s.currentUser}
@@ -74084,7 +74108,7 @@ const dG = [
   uG = [".templates-library-content-surface > section", ".ticker-track"].join(
     ", ",
   );
-function hG() {
+function hG({ lines = Da, chips = dw } = {}) {
   const e = React.useRef(null),
     [t, n] = React.useState(!1),
     [s, r] = React.useState(
@@ -74099,7 +74123,7 @@ function hG() {
     [d, u] = React.useState(() =>
       typeof window < "u" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? Da[0].text.length
+        ? lines[0].text.length
         : 0,
     ),
     [h, m] = React.useState(!1);
@@ -74117,7 +74141,7 @@ function hG() {
     React.useEffect(() => {
       const k = window.matchMedia("(prefers-reduced-motion: reduce)"),
         x = () => {
-          (o(k.matches), k.matches && (c(0), u(Da[0].text.length), m(!1)));
+          (o(k.matches), k.matches && (c(0), u(lines[0].text.length), m(!1)));
         },
         C = () => {
           r(document.visibilityState === "visible");
@@ -74131,7 +74155,7 @@ function hG() {
         }
       );
     }, []));
-  const p = Da[l % Da.length],
+  const p = lines[l % lines.length],
     f = p.text.indexOf(p.mark),
     y = p.text.slice(0, f),
     b = p.text.slice(f + p.mark.length),
@@ -74150,7 +74174,7 @@ function hG() {
           : h &&
             ((x = KV),
             (C = () => {
-              (m(!1), c((E) => (E + 1) % Da.length));
+              (m(!1), c((E) => (E + 1) % lines.length));
             }));
       const T = window.setTimeout(C, x);
       return () => window.clearTimeout(T);
@@ -74162,7 +74186,7 @@ function hG() {
         data-animation-active={w ? "true" : "false"}
       >
         <p className={"ticker-heading"}>
-          <span className={"sr-only"}>{Da.map((k) => k.text).join(" ")}</span>
+          <span className={"sr-only"}>{lines.map((k) => k.text).join(" ")}</span>
           <span className={"ticker-heading-line"} aria-hidden={"true"}>
             <span
               className={"ticker-heading-type"}
@@ -74189,7 +74213,7 @@ function hG() {
           }}
         >
           <div className={"ticker-track"}>
-            {[...dw, ...dw].map((k, x) => (
+            {[...chips, ...chips].map((k, x) => (
               <article
                 key={`${k.label}-${x}`}
                 className={"ticker-chip"}
@@ -74209,7 +74233,7 @@ function hG() {
                     decoding={"async"}
                   />
                 ) : null}
-                <img
+                {k.logo ? <img
                   className={"ticker-logo"}
                   src={k.logo}
                   alt={k.label}
@@ -74219,7 +74243,11 @@ function hG() {
                   }}
                   loading={"lazy"}
                   decoding={"async"}
-                />
+                /> : (
+                  <span className="press-ticker-label" data-topic={k.topic}>
+                    {k.label}
+                  </span>
+                )}
               </article>
             ))}
           </div>
@@ -74596,7 +74624,7 @@ const pG = [
     {
       tool: "DesignCode UI",
       icon: "solar:widget-5-linear",
-      logoSrc: "/designcode-logo.svg",
+      logoSrc: "/redprint-icon.svg",
       text: "50% off DesignCode UI",
       homeText: "50% off DesignCode UI",
       href: "/product-pass#overview",
@@ -76130,7 +76158,7 @@ function EG({
           <div className={"login-modal-content"}>
             <div className={"login-modal-copy"}>
               <span className={"login-modal-logo"} aria-hidden={"true"}>
-                <img src={"/designcode-logo.svg"} alt={""} />
+                <img src={"/redprint-icon.svg"} alt={""} />
               </span>
               <Wl
                 as={"h2"}
@@ -77697,7 +77725,7 @@ function bC() {
   );
 }
 const w1 = "(max-width: 767px)";
-function eY({ courses: e = [], authorProfiles: t = {} }) {
+function eY({ courses: e = [], authorProfiles: t = {}, renderCard, itemLabel = "course" }) {
   const [n, s] = React.useState(0),
     [r, i] = React.useState(
       () => typeof window < "u" && window.matchMedia(w1).matches,
@@ -77738,7 +77766,7 @@ function eY({ courses: e = [], authorProfiles: t = {} }) {
       >
         {l.map(({ course: d, index: u }) =>
           d
-            ? jsxRuntime.jsx(
+            ? renderCard ? renderCard(d, u) : jsxRuntime.jsx(
                 wC,
                 {
                   course: d,
@@ -77758,7 +77786,7 @@ function eY({ courses: e = [], authorProfiles: t = {} }) {
           <button
             type={"button"}
             className={"home-latest-course-arrow is-prev"}
-            aria-label={"Previous course"}
+            aria-label={`Previous ${itemLabel}`}
             onClick={() => c(-1)}
           >
             {jsxRuntime.jsx(ee, {
@@ -77776,7 +77804,7 @@ function eY({ courses: e = [], authorProfiles: t = {} }) {
           <button
             type={"button"}
             className={"home-latest-course-arrow is-next"}
-            aria-label={"Next course"}
+            aria-label={`Next ${itemLabel}`}
             onClick={() => c(1)}
           >
             {jsxRuntime.jsx(ee, {
@@ -77804,6 +77832,7 @@ function wC({
     c = "Open the course outline and continue into each lesson.",
   animationDelay: d,
   coverLoading: u = "lazy",
+  editorial = null,
   coverSizes: h = "(max-width: 720px) 92vw, (max-width: 1180px) 42vw, 360px",
 }) {
   const m = An(e),
@@ -77892,7 +77921,7 @@ function wC({
             height: 13,
             "aria-hidden": "true",
           })}
-          {p} {p === 1 ? "lesson" : "lessons"}
+          {editorial ? (editorial.metaLabel || "Latest book") : `${p} ${p === 1 ? "lesson" : "lessons"}`}
         </span>
         {y && (
           <span>
@@ -77919,8 +77948,7 @@ function wC({
               : Hs(P)}
           </span>
           <span className={"home-course-byline-name"}>
-            {"by "}
-            {P}
+            {editorial ? "Red Print Press" : `by ${P}`}
           </span>
         </span>
       </div>,
@@ -77929,23 +77957,23 @@ function wC({
         data-reveal={!0}
       >
         <div className={"home-course-cover"}>
-          <Vf
+          {editorial ? <img src={editorial.image} alt="" className="home-course-cover-artwork" loading={u} sizes={h} /> : <Vf
             course={e}
             alt={""}
             className={"home-course-cover-artwork"}
             loading={u}
             preferredWidth={800}
             sizes={h}
-          />
+          />}
         </div>
         <span className={"home-course-logo"} aria-hidden={"true"}>
-          <Pd mark={C} size={18} />
+          {editorial ? <span className="press-card-mark">{editorial.symbol}</span> : <Pd mark={C} size={18} />}
         </span>
       </div>,
       <a
         className={"course-catalog-card-link home-course-card-link"}
         href={w}
-        aria-label={`Open ${b}`}
+        aria-label={`${editorial ? "Explore" : "Open"} ${b}`}
       />,
     ],
   });
@@ -78937,3 +78965,7 @@ export {
   zB as $source_zB,
   zl as $source_zl,
 };
+
+export { Kq as FormatToggle, n1 as FormatTransition };
+
+export { wC as SubjectCoverCard };

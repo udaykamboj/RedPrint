@@ -8,6 +8,7 @@ import {
 } from "./recovered/runtime.js";
 import "./styles/base.css";
 import "./styles/red-accent.css";
+import "./styles/press.css";
 
 const App = lazy(() =>
   appPath() === "/slack"

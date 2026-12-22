@@ -376,11 +376,11 @@ function m0() {
     "aria-live": "polite",
     children: [
       Mt.jsxs("span", {
-        className: "route-loading-brand",
+        className: "route-loading-brand rp-brand-loading",
         "aria-hidden": "true",
         children: [
-          Mt.jsx("img", { src: "/designcode-logo.svg", alt: "" }),
-          Mt.jsx("span", { className: "brand-case", children: "DesignCode" }),
+          Mt.jsx("img", { src: "/redprint-icon.svg", alt: "" }),
+          Mt.jsx("span", { className: "brand-case rp-wordmark", children: "redprint" }),
         ],
       }),
       Mt.jsx("span", {

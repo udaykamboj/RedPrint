@@ -1,147 +1,316 @@
 import React from "react";
-import SiteFooter from "../components/SiteFooter.jsx";
 import SiteHeader from "../components/SiteHeader.jsx";
+import PressFooter from "../press/PressFooter.jsx";
+import {
+  EditionsSection,
+  EditorialProcess,
+  PressPassSection,
+  ReadingCalendar,
+  SubjectCard,
+} from "../press/PressSections.jsx";
+import {
+  latestBooks,
+  pressName,
+  sampleTestimonialHighlights,
+  sampleTestimonials,
+  stackPhases,
+  subjects,
+} from "../press/content.js";
 import { I as Icon } from "../recovered/FooterEngravedTerrain-DzLRD0X5.js";
 import * as jsxRuntime from "@site/jsx-runtime";
 import {
   $source_Cs as useSpotlightTargets,
-  $source_DV as DV,
-  $source_Eh as Eh,
-  $source_FV as FV,
-  $source_HL as HL,
+  $source_DV as AnimatedMetric,
   $source_Kx as HeroBeam,
-  $source_LV as LV,
-  $source_Le as Le,
+  $source_LV as FounderProductIcon,
+  $source_pg as SubjectSignal,
   $source_Lh as renderHeroLetters,
-  $source_NV as NV,
-  $source_Ot as requestLogin,
-  $source_Pk as Pk,
-  $source_QV as QV,
+  $source_Pk as splitWords,
   $source_Qe as renderStaggeredWords,
-  $source_Qw as Qw,
-  $source_RV as RV,
-  $source_UB as UB,
-  $source_VV as VV,
-  $source_X5 as TerminalSection,
-  $source_XV as XV,
-  $source_Xw as Xw,
+  $source_QV as holodexRails,
+  $source_Qw as holodexCycleMs,
+  $source_VV as initialHolodexIndex,
+  $source_XV as holodexInitialDelayMs,
   $source_YS as TestimonialsSection,
-  $source__l as heroWords,
-  $source_aa as packageSlides,
   $source_bB as loadGsap,
   $source_bs as ShineButton,
-  $source_dG as dG,
-  $source_eY as CourseGrid,
-  $source_f5 as CalendarGrid,
-  $source_g5 as useWeeklyCalendar,
+  $source_dG as spotlightOptions,
   $source_gB as CourseShader,
+  $source_eY as SubjectCarousel,
   $source_hG as ToolsTicker,
-  $source_ic as templateHeadlines,
   $source_jf as LaunchButton,
   $source_mB as preloadHomeEffects,
-  $source_nt as getPricing,
-  $source_oC as OfferCountdown,
-  $source_pg as HeroSocialProof,
   $source_qs as ScrollPhysics,
-  $source_t5 as useCourseCatalog,
-  $source_tS as tS,
-  $source_vg as PricingSection,
-  $source_vs as isSaleActive,
-  $source_wg as ProductPassSection,
   $source_yB as StackShowcase,
-  $source_zB as zB,
 } from "../recovered/site.jsx";
-export default function HomePage({
-  pathname = "/",
-  isLoggedIn = false,
-  userEmail = "",
-  currentUser = null,
-}) {
+
+const pressHeroWords = [
+  "curious minds.",
+  "bold creators.",
+  "AI systems.",
+  "real builders.",
+  "the next era.",
+];
+
+const pressPackageSlides = [
+  "The RedPrint Collection",
+  "Technical Books",
+  "Field Guides",
+  "Editorial Essays",
+  "Artificial Intelligence",
+  "Computer Science",
+  "Robotics & Autonomy",
+];
+
+const pressTickerLines = [
+  {
+    text: "Red Print Press publishes across AI, computing, and robotics.",
+    mark: "AI, computing, and robotics",
+  },
+  {
+    text: "Built for curious readers studying intelligent systems.",
+    mark: "intelligent systems",
+  },
+];
+
+const pressTickerChips = [
+  { label: "AI & Learning", topic: "learning" },
+  { label: "Computer Science", topic: "computer-science" },
+  { label: "Robotics", topic: "robotics" },
+  { label: "Agents", topic: "agents" },
+  { label: "Hardware", topic: "hardware" },
+  { label: "Emerging Tech", topic: "emerging-tech" },
+  { label: "Algorithms", topic: "algorithms" },
+  { label: "Systems", topic: "systems" },
+];
+
+const bookThemes = [
+  { id: "book-hype", label: "Evaluate AI claims", icon: "solar:chat-round-dots-linear", detail: "Separate polished demos from reliable real-world performance by testing edge cases, failure modes, and total workflow time." },
+  { id: "book-costs", label: "Map hidden labor & cost", icon: "solar:scale-linear", detail: "Identify the data labeling, human review, oversight, and infrastructure behind systems marketed as fully automated." },
+  { id: "book-choices", label: "Make sharper tech choices", icon: "solar:compass-linear", detail: "Weigh AI proposals against simpler, safer alternatives and define clear criteria for adopting—or rejecting—a tool." },
+];
+
+const bookTopics = [
+  { label: "Language models", icon: "solar:cpu-linear" },
+  { label: "Data & labor", icon: "solar:layers-minimalistic-linear" },
+  { label: "AI accountability", icon: "solar:checklist-linear" },
+  { label: "Workplace automation", icon: "solar:settings-linear" },
+  { label: "Policy & ethics", icon: "solar:shield-check-linear" },
+  { label: "Public interest", icon: "solar:users-group-rounded-linear" },
+];
+
+const bookReadingNotes = [
+  "Breaks down how modern language models and automated systems actually work—without treating them as thinking machines.",
+  "Uncovers the hidden human labor, training data pipelines, and real operational costs behind products sold as effortless.",
+  "Examines where AI hype distorts workplaces, education, media, and public services—and who absorbs the risk when systems fail.",
+  "Gives readers a practical vocabulary for challenging sweeping claims and steering technology toward work that genuinely helps people.",
+];
+
+function drawCrtCover(canvas, image, columns, accent = false) {
+  const cellWidth = 6;
+  const cellHeight = 9;
+  const rows = Math.round((columns * cellWidth * image.naturalHeight) / (cellHeight * image.naturalWidth));
+  const sample = document.createElement("canvas");
+  sample.width = columns;
+  sample.height = rows;
+  const sampler = sample.getContext("2d", { willReadFrequently: true });
+  const context = canvas?.getContext("2d");
+  if (!sampler || !context) return false;
+  sampler.drawImage(image, 0, 0, columns, rows);
+  const { data } = sampler.getImageData(0, 0, columns, rows);
+  const glyphs = ".:i+*#%@";
+
+  canvas.width = columns * cellWidth;
+  canvas.height = rows * cellHeight;
+  context.font = "bold 9px monospace";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const index = (row * columns + column) * 4;
+      const alpha = data[index + 3] / 255;
+      if (alpha < 0.14) continue;
+      const [red, green, blue] = [data[index], data[index + 1], data[index + 2]];
+      const brightness = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
+      const level = Math.min(glyphs.length - 1, Math.floor(brightness * glyphs.length));
+      const x = column * cellWidth;
+      const y = row * cellHeight;
+      context.globalAlpha = alpha;
+      context.fillStyle = brightness > 0.5 ? "#292929" : "#090909";
+      context.fillRect(x, y, cellWidth, cellHeight);
+      context.fillStyle = accent && red - green > 60 ? "#ff674f" : brightness > 0.5 ? "#f3f2ed" : "#838383";
+      context.fillText(glyphs[level], x + cellWidth / 2, y + cellHeight / 2);
+    }
+  }
+  return true;
+}
+
+function FeaturedBookCover({ eager = false }) {
+  const fineCanvas = React.useRef(null);
+  const coarseCanvas = React.useRef(null);
+  const motion = React.useRef({ x: 0, y: 0, targetX: 0, targetY: 0, velocityX: 0, velocityY: 0, frame: 0, lastTime: 0 });
+  const [pixelated, setPixelated] = React.useState(false);
+  const [pixelReady, setPixelReady] = React.useState(false);
+  React.useEffect(() => {
+    const spot = motion.current;
+    return () => cancelAnimationFrame(spot.frame);
+  }, []);
+  function drawPixelCover(event) {
+    const image = event.currentTarget;
+    const fineReady = drawCrtCover(fineCanvas.current, image, 184);
+    const coarseReady = drawCrtCover(coarseCanvas.current, image, 64, true);
+    setPixelReady(fineReady && coarseReady);
+  }
+  function trackPixelSpot(event) {
+    if (event.pointerType === "touch") return;
+    const cover = event.currentTarget;
+    const bounds = cover.getBoundingClientRect();
+    const spot = motion.current;
+    spot.targetX = event.clientX - bounds.left;
+    spot.targetY = event.clientY - bounds.top;
+    const placeSpot = () => {
+      cover.style.setProperty("--book-spot-stretch-x", `${Math.min(52, Math.abs(spot.velocityX) * 2.1)}px`);
+      cover.style.setProperty("--book-spot-stretch-y", `${Math.min(52, Math.abs(spot.velocityY) * 2.1)}px`);
+      cover.style.setProperty("--book-spot-left", `calc(${spot.x}px - var(--book-spot-width) / 2)`);
+      cover.style.setProperty("--book-spot-top", `calc(${spot.y}px - var(--book-spot-height) / 2)`);
+    };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (event.type === "pointerenter" || reduceMotion) {
+      cancelAnimationFrame(spot.frame);
+      spot.frame = 0;
+      spot.lastTime = 0;
+      spot.x = spot.targetX;
+      spot.y = spot.targetY;
+      spot.velocityX = 0;
+      spot.velocityY = 0;
+      placeSpot();
+      return;
+    }
+    if (spot.frame) return;
+    function followPointer(time) {
+      const step = spot.lastTime ? Math.min((time - spot.lastTime) / (1000 / 60), 2) : 1;
+      spot.lastTime = time;
+      const dx = spot.targetX - spot.x;
+      const dy = spot.targetY - spot.y;
+      const damping = Math.pow(0.81, step);
+      spot.velocityX = (spot.velocityX + dx * 0.058 * step) * damping;
+      spot.velocityY = (spot.velocityY + dy * 0.058 * step) * damping;
+      if (Math.hypot(dx, dy, spot.velocityX, spot.velocityY) < 0.35) {
+        spot.x = spot.targetX;
+        spot.y = spot.targetY;
+        spot.velocityX = 0;
+        spot.velocityY = 0;
+        spot.frame = 0;
+        spot.lastTime = 0;
+      } else {
+        spot.x += spot.velocityX * step;
+        spot.y += spot.velocityY * step;
+        spot.frame = requestAnimationFrame(followPointer);
+      }
+      placeSpot();
+    }
+    spot.frame = requestAnimationFrame(followPointer);
+  }
+  return (
+    <button
+      type="button"
+      className="founder-portrait-frame founder-border-flash press-book-cover"
+      data-reveal
+      data-pixel-ready={pixelReady}
+      aria-label="Toggle CRT spotlight on The AI Con cover"
+      aria-pressed={pixelated}
+      onClick={() => setPixelated((value) => !value)}
+      onPointerEnter={trackPixelSpot}
+      onPointerMove={trackPixelSpot}
+    >
+      <img src="/images/books/the-ai-con.png" alt="The AI Con book cover" width="515" height="705" loading={eager ? "eager" : "lazy"} onLoad={drawPixelCover} />
+      <canvas ref={fineCanvas} className="press-book-crt" aria-hidden="true" />
+      <canvas ref={coarseCanvas} className="press-book-crt-spotlight" aria-hidden="true" />
+      <span className="founder-portrait-grid" aria-hidden="true" />
+      <span className="founder-portrait-scan" aria-hidden="true" />
+    </button>
+  );
+}
+
+const pressStackHeadlines = stackPhases.map((phase) => phase.title);
+
+export default function HomePage({ pathname = "/", isLoggedIn = false, userEmail = "" }) {
   const pageRef = React.useRef(null),
     heroTitleRef = React.useRef(null),
     templatesSectionRef = React.useRef(null),
     hasAnimatedHeroTitle = React.useRef(false),
     [heroWordIndex, setHeroWordIndex] = React.useState(0),
-    [packageSlideIndex, setPackageSlideIndex] = React.useState(VV),
-    [activeTemplateIndex, setActiveTemplateIndex] = React.useState(0),
-    {
-      calendarWindowLabel: calendarWindowLabel,
-      calendarCells: calendarCells,
-      todayDateKey: todayDateKey,
-      calendarEventsByDate: calendarEventsByDate,
-      isViewingCurrentWeek: isViewingCurrentWeek,
-      onWeekChange: onWeekChange,
-      onToday: onToday,
-    } = useWeeklyCalendar(),
-    catalog = useCourseCatalog(),
-    featuredCourses = zB(catalog.courses),
-    authorProfiles = tS(featuredCourses),
-    courseCount =
-      catalog.status === Le.ready && catalog.courses.length > 0
-        ? catalog.courses.length
-        : 0,
-    browseCoursesLabel = courseCount
-      ? `Browse all ${courseCount} ${courseCount === 1 ? "course" : "courses"}`
-      : "Browse all courses";
+    [packageSlideIndex, setPackageSlideIndex] = React.useState(
+      initialHolodexIndex % pressPackageSlides.length,
+    ),
+    [activeTemplateIndex, setActiveTemplateIndex] = React.useState(0);
+
   useSpotlightTargets(
     pageRef,
-    ".spotlight-card:not(.pricing-card), .founder-border-flash, .founder-company-track strong",
-    dG,
+    ".spotlight-card, .founder-border-flash, .founder-company-track strong",
+    spotlightOptions,
   );
+
   React.useEffect(() => {
-    const j = () => {
+    const run = () => {
       preloadHomeEffects().catch(() => {});
     };
-    if (typeof window.requestIdleCallback == "function") {
-      const F = window.requestIdleCallback(j, {
-        timeout: 2600,
-      });
-      return () => window.cancelIdleCallback?.(F);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(run, { timeout: 2600 });
+      return () => window.cancelIdleCallback?.(id);
     }
-    const N = window.setTimeout(j, 1400);
-    return () => window.clearTimeout(N);
+    const id = window.setTimeout(run, 1400);
+    return () => window.clearTimeout(id);
   }, []);
+
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const N = window.setInterval(() => {
-      const F = document.querySelector(".hero-section");
-      (F && F.classList.contains("is-offscreen")) ||
-        setHeroWordIndex((S) => (S + 1) % heroWords.length);
-    }, 2200);
-    return () => window.clearInterval(N);
+    const id = window.setInterval(() => {
+      const hero = document.querySelector(".hero-section");
+      (hero && hero.classList.contains("is-offscreen")) ||
+        setHeroWordIndex((prev) => (prev + 1) % pressHeroWords.length);
+    }, 2400);
+    return () => window.clearInterval(id);
   }, []);
+
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const N = () => {
-      const M = document.querySelector(".hero-section");
-      (M && M.classList.contains("is-offscreen")) ||
-        setPackageSlideIndex((D) => (D + 1) % packageSlides.length);
+    const tick = () => {
+      const hero = document.querySelector(".hero-section");
+      (hero && hero.classList.contains("is-offscreen")) ||
+        setPackageSlideIndex((prev) => (prev + 1) % pressPackageSlides.length);
     };
-    let F = 0;
-    const S = window.setTimeout(() => {
-      N();
-      F = window.setInterval(N, Qw);
-    }, XV);
+    let intervalId = 0;
+    const timerId = window.setTimeout(() => {
+      tick();
+      intervalId = window.setInterval(tick, holodexCycleMs);
+    }, holodexInitialDelayMs);
     return () => {
-      window.clearTimeout(S);
-      F && window.clearInterval(F);
+      window.clearTimeout(timerId);
+      intervalId && window.clearInterval(intervalId);
     };
   }, []);
+
   React.useLayoutEffect(() => {
-    const j = heroTitleRef.current;
-    if (!j || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    const titleEl = heroTitleRef.current;
+    if (
+      !titleEl ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
       return;
-    let F = false,
-      S = () => {};
+    let cancelled = false;
+    let cleanup = () => {};
     loadGsap()
-      .then((M) => {
-        if (F) return;
-        const D = hasAnimatedHeroTitle.current
+      .then((gsap) => {
+        if (cancelled) return;
+        const staticLetters = hasAnimatedHeroTitle.current
           ? []
-          : Array.from(j.querySelectorAll(".hero-static-word .hero-letter"));
-        hasAnimatedHeroTitle.current ||
-          (M.fromTo(
-            D,
+          : Array.from(
+              titleEl.querySelectorAll(".hero-static-word .hero-letter"),
+            );
+        if (!hasAnimatedHeroTitle.current) {
+          gsap.fromTo(
+            staticLetters,
             {
               autoAlpha: 0,
               yPercent: 118,
@@ -159,13 +328,14 @@ export default function HomePage({
               clearProps: "transform,opacity,filter",
               overwrite: "auto",
             },
-          ),
-          (hasAnimatedHeroTitle.current = true));
-        const R = Array.from(
-          j.querySelectorAll(".hero-rotator-word .hero-letter"),
+          );
+          hasAnimatedHeroTitle.current = true;
+        }
+        const rotatingLetters = Array.from(
+          titleEl.querySelectorAll(".hero-rotator-word .hero-letter"),
         );
-        M.fromTo(
-          R,
+        gsap.fromTo(
+          rotatingLetters,
           {
             autoAlpha: 0,
             yPercent: 125,
@@ -183,89 +353,87 @@ export default function HomePage({
             overwrite: "auto",
           },
         );
-        S = () => {
-          M.killTweensOf(D);
-          M.killTweensOf(R);
+        cleanup = () => {
+          gsap.killTweensOf(staticLetters);
+          gsap.killTweensOf(rotatingLetters);
         };
       })
-      .catch((M) => {});
+      .catch(() => {});
     return () => {
-      F = true;
-      S();
+      cancelled = true;
+      cleanup();
     };
   }, [heroWordIndex]);
+
   React.useEffect(() => {
-    const j = Array.from(
+    const sections = Array.from(
       document.querySelectorAll("main > section, main > footer.footer"),
     );
-    if (!j.length) return;
-    const N = new IntersectionObserver(
-      (F) => {
-        F.forEach((S) => {
-          S.target.classList.toggle("is-offscreen", !S.isIntersecting);
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
         });
       },
-      {
-        threshold: 0.08,
-        rootMargin: "0px 0px -2% 0px",
-      },
+      { threshold: 0.08, rootMargin: "0px 0px -2% 0px" },
     );
-    j.forEach((F) => N.observe(F));
-    return () => N.disconnect();
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
+
   React.useEffect(() => {
-    const j = templatesSectionRef.current;
-    if (!j || typeof window > "u") return;
-    const N = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let F = 0;
-    const S = () => {
-        if (((F = 0), N.matches)) {
-          j.style.setProperty("--templates-progress", "0");
-          setActiveTemplateIndex(0);
-          return;
-        }
-        const D = j.getBoundingClientRect(),
-          R = window.innerHeight || document.documentElement.clientHeight || 1,
-          O = Math.max(D.height - R, 1),
-          _ = Math.min(1, Math.max(0, -D.top / O)),
-          L = Math.min(
-            templateHeadlines.length - 1,
-            Math.floor(_ * templateHeadlines.length),
-          );
-        j.style.setProperty("--templates-progress", _.toFixed(4));
-        setActiveTemplateIndex((W) => (W === L ? W : L));
-      },
-      M = () => {
-        F || (F = window.requestAnimationFrame(S));
-      };
-    S();
-    window.addEventListener("scroll", M, {
-      passive: true,
-    });
-    window.addEventListener("resize", M);
-    N.addEventListener?.("change", M);
+    const el = templatesSectionRef.current;
+    if (!el || typeof window > "u") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (reduced.matches) {
+        el.style.setProperty("--templates-progress", "0");
+        setActiveTemplateIndex(0);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 1;
+      const dist = Math.max(rect.height - vh, 1);
+      const progress = Math.min(1, Math.max(0, -rect.top / dist));
+      const idx = Math.min(
+        pressStackHeadlines.length - 1,
+        Math.floor(progress * pressStackHeadlines.length),
+      );
+      el.style.setProperty("--templates-progress", progress.toFixed(4));
+      setActiveTemplateIndex((prev) => (prev === idx ? prev : idx));
+    };
+    const onScroll = () => {
+      raf || (raf = window.requestAnimationFrame(update));
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    reduced.addEventListener?.("change", onScroll);
     return () => {
-      F && window.cancelAnimationFrame(F);
-      window.removeEventListener("scroll", M);
-      window.removeEventListener("resize", M);
-      N.removeEventListener?.("change", M);
+      raf && window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      reduced.removeEventListener?.("change", onScroll);
     };
   }, []);
-  const getPackageSlideOffset = (j) => {
-    const N = packageSlides.length;
-    let F = j - packageSlideIndex;
-    F > N / 2 && (F -= N);
-    F < -N / 2 && (F += N);
-    return F;
+
+  const getPackageSlideOffset = (index) => {
+    const total = pressPackageSlides.length;
+    let offset = index - packageSlideIndex;
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+    return offset;
   };
+
   return (
-    <div ref={pageRef} className="page home-page">
+    <div ref={pageRef} className="page home-page press-home-page">
       <HeroBeam />
       <div className="app-shell">
         <div className="background-grid" />
-        {jsxRuntime.jsx(ScrollPhysics, {
-          enabled: true,
-        })}
+        {jsxRuntime.jsx(ScrollPhysics, { enabled: true })}
         <SiteHeader
           pathname={pathname}
           isLoggedIn={isLoggedIn}
@@ -277,28 +445,24 @@ export default function HomePage({
             <div className="hero-copy">
               <a
                 className="eyebrow eyebrow-link animate-on-scroll"
-                style={{
-                  animationDelay: "0.1s",
-                }}
-                href="/product-pass"
+                style={{ animationDelay: "0.1s" }}
+                href="/books"
               >
                 <span className="dot" />
-                {"New: Product Pass"}
+                {"Independent minds. Extraordinary books."}
               </a>
               <h1
                 className="hero-title animate-on-scroll"
-                style={{
-                  animationDelay: "0.2s",
-                }}
+                style={{ animationDelay: "0.2s" }}
                 ref={heroTitleRef}
-                aria-label={`Prompt better ${heroWords[heroWordIndex]}. Avoid AI slops.`}
+                aria-label={`Ideas for ${pressHeroWords[heroWordIndex]} Knowledge, bound beautifully.`}
               >
                 <span className="title-muted hero-title-line hero-title-line-primary">
-                  <span className="hero-static-word" aria-label="Prompt">
-                    {renderHeroLetters("Prompt", "hero-title-prompt")}
+                  <span className="hero-static-word" aria-label="Ideas">
+                    {renderHeroLetters("Ideas", "hero-title-ideas")}
                   </span>
-                  <span className="hero-static-word" aria-label="better">
-                    {renderHeroLetters("better", "hero-title-better")}
+                  <span className="hero-static-word" aria-label="for">
+                    {renderHeroLetters("for", "hero-title-for")}
                   </span>
                 </span>
                 <span className="title-muted hero-title-line hero-title-line-primary hero-title-line-rotating">
@@ -310,110 +474,63 @@ export default function HomePage({
                     <span
                       key={`hero-word-${heroWordIndex}`}
                       className="hero-rotator-word"
-                      aria-label={heroWords[heroWordIndex]}
+                      aria-label={pressHeroWords[heroWordIndex]}
                     >
                       {renderHeroLetters(
-                        heroWords[heroWordIndex],
+                        pressHeroWords[heroWordIndex],
                         `hero-word-${heroWordIndex}`,
                       )}
                     </span>
                   </span>
                 </span>
                 <span className="title-muted hero-title-line hero-title-line-secondary hero-title-line-claim">
-                  {"Avoid AI slops."}
+                  {"Knowledge, bound beautifully."}
                 </span>
               </h1>
               <p
                 className="hero-subtitle animate-on-scroll"
-                style={{
-                  animationDelay: "0.3s",
-                }}
+                style={{ animationDelay: "0.3s" }}
               >
                 {
-                  "Get 300+ hours of training with templates, prompts, source code, downloadable videos, and AI chat for polished user interfaces and launch-ready apps."
+                  "For the curious, the creators, and the next generation of thinkers. We publish books on AI, computing, and robotics that open minds and move ideas forward."
                 }
               </p>
-              {jsxRuntime.jsx(HeroSocialProof, {
-                animationDelay: "0.4s",
-              })}
+              <SubjectSignal subjects={subjects} animationDelay="0.4s" />
               <div
                 className="hero-actions animate-on-scroll"
-                style={{
-                  animationDelay: "0.46s",
-                }}
+                style={{ animationDelay: "0.46s" }}
               >
                 <div className="hero-primary-offer">
-                  {jsxRuntime.jsxs(LaunchButton, {
-                    href: "/pricing",
-                    children: [
-                      "Enroll for ",
-                      getPricing().lifetime,
-                      " lifetime",
-                    ],
-                  })}
-                  <span className="hero-primary-note">{"or $99/month"}</span>
+                  <LaunchButton href="/#subjects">
+                    Explore the collection
+                  </LaunchButton>
+                  <span className="hero-primary-note">
+                    {"Thoughtfully written. Beautifully published."}
+                  </span>
                 </div>
               </div>
             </div>
             <aside
               className="hero-side animate-on-scroll"
-              style={{
-                animationDelay: "0.5s",
-              }}
+              style={{ animationDelay: "0.5s" }}
             >
-              <div className="stat-block stat-block-offer">
-                <span className="stat-label">
-                  {jsxRuntime.jsx(Icon, {
-                    icon: "mdi:account-plus",
-                    width: 14,
-                    height: 14,
-                    className: "stat-label-icon",
-                    "aria-hidden": "true",
-                  })}
-                  <span>
-                    {isSaleActive() ? "Black Friday" : "Lifetime offer"}
-                  </span>
-                </span>
-                {isSaleActive() && jsxRuntime.jsx(OfferCountdown, {})}
-                <p className="offer-price">
-                  <s>
-                    {getPricing().priorLifetime}
-                    {" regular"}
-                  </s>
-                  <strong>
-                    {getPricing().lifetime}
-                    {" lifetime"}
-                  </strong>
-                </p>
-              </div>
+              <FeaturedBookCover eager />
               <div className="stat-block stat-block-holodex">
-                <span className="stat-label">
-                  {jsxRuntime.jsx(Icon, {
-                    icon: "mdi:view-carousel-outline",
-                    width: 14,
-                    height: 14,
-                    className: "stat-label-icon",
-                    "aria-hidden": "true",
-                  })}
-                  <span>{"Included in package"}</span>
-                </span>
                 <div className="holodex-stage">
                   <span
                     key={packageSlideIndex}
                     className="holodex-rails"
-                    style={{
-                      "--rail-cycle": `${Qw}ms`,
-                    }}
+                    style={{ "--rail-cycle": `${holodexCycleMs}ms` }}
                     aria-hidden="true"
                   >
-                    {QV.map((j) => (
+                    {holodexRails.map((rail) => (
                       <span
-                        key={`holodex-rail-${j.row}`}
-                        className={`holodex-rail${j.row === 0 ? " is-focus" : ""}`}
+                        key={`holodex-rail-${rail.row}`}
+                        className={`holodex-rail${rail.row === 0 ? " is-focus" : ""}`}
                         style={{
-                          "--rail-row": `${j.row}`,
-                          "--rail-scale": `${j.scale}`,
-                          "--rail-step": `${Math.abs(j.row)}`,
+                          "--rail-row": `${rail.row}`,
+                          "--rail-scale": `${rail.scale}`,
+                          "--rail-step": `${Math.abs(rail.row)}`,
                         }}
                       />
                     ))}
@@ -421,46 +538,42 @@ export default function HomePage({
                   <div
                     className="holodex-viewport"
                     role="list"
-                    aria-label="Included in package"
+                    aria-label="Publishing catalog"
                   >
                     <div className="holodex-track">
-                      {packageSlides.map((j, N) => {
-                        const F = getPackageSlideOffset(N),
-                          S = Math.abs(F);
-                        if (S > 3) return null;
-                        const M =
-                            S < 0.5
-                              ? "is-center"
-                              : S < 1.5
-                                ? "is-near"
-                                : S < 2.5
-                                  ? "is-far"
-                                  : "is-edge",
-                          D = M === "is-center",
-                          R = String(j).split(/\s+/).filter(Boolean);
+                      {pressPackageSlides.map((slide, idx) => {
+                        const offset = getPackageSlideOffset(idx);
+                        const abs = Math.abs(offset);
+                        if (abs > 3) return null;
+                        const stateClass =
+                          abs < 0.5
+                            ? "is-center"
+                            : abs < 1.5
+                              ? "is-near"
+                              : abs < 2.5
+                                ? "is-far"
+                                : "is-edge";
+                        const isCenter = stateClass === "is-center";
+                        const words = String(slide).split(/\s+/).filter(Boolean);
                         return (
                           <p
-                            key={`holodex-${N}-${j}`}
-                            className={`holodex-item ${M}`}
-                            style={{
-                              "--holodex-offset": `${F}`,
-                            }}
+                            key={`holodex-${idx}-${slide}`}
+                            className={`holodex-item ${stateClass}`}
+                            style={{ "--holodex-offset": `${offset}` }}
                             role="listitem"
                           >
                             <span
-                              key={D ? "focus" : "idle"}
+                              key={isCenter ? "focus" : "idle"}
                               className="holodex-words"
                             >
-                              {R.map((O, _) => (
-                                <React.Fragment key={`${O}-${_}`}>
-                                  {_ > 0 ? " " : null}
+                              {words.map((word, wIdx) => (
+                                <React.Fragment key={`${word}-${wIdx}`}>
+                                  {wIdx > 0 ? " " : null}
                                   <span
                                     className="holodex-word"
-                                    style={{
-                                      "--holodex-word-index": `${_}`,
-                                    }}
+                                    style={{ "--holodex-word-index": `${wIdx}` }}
                                   >
-                                    {O}
+                                    {word}
                                   </span>
                                 </React.Fragment>
                               ))}
@@ -474,29 +587,28 @@ export default function HomePage({
               </div>
             </aside>
           </section>
-          {jsxRuntime.jsx(ToolsTicker, {})}
-          <TestimonialsSection material={true} flat={true} />
-          <section id="curriculum" className="features-section">
+
+          <ToolsTicker lines={pressTickerLines} chips={pressTickerChips} />
+
+          <section id="subjects" className="features-section">
             <div className="home-courses-shader-layer" aria-hidden="true">
               {jsxRuntime.jsx(CourseShader, {})}
             </div>
             <header
               className="features-intro animate-on-scroll word-stagger-container"
-              style={{
-                animationDelay: "0.12s",
-              }}
+              style={{ animationDelay: "0.12s" }}
             >
               <h2
                 className="features-title"
-                aria-label="Master the right skills to be ahead."
+                aria-label="Latest books exploring intelligent systems."
               >
                 <span
                   className="features-title-line word-stagger"
                   aria-hidden="true"
                 >
                   {renderStaggeredWords(
-                    "Master the right skills",
-                    "home-courses-title-main",
+                    "Latest books exploring",
+                    "press-subjects-title-main",
                   )}
                 </span>
                 <span
@@ -504,41 +616,51 @@ export default function HomePage({
                   aria-hidden="true"
                 >
                   {renderStaggeredWords(
-                    "to be ahead.",
-                    "home-courses-title-tail",
+                    "intelligent systems.",
+                    "press-subjects-title-tail",
                   )}
                 </span>
               </h2>
             </header>
-            {jsxRuntime.jsx(CourseGrid, {
-              courses: featuredCourses,
-              authorProfiles: authorProfiles,
-            })}
+            <SubjectCarousel
+              courses={latestBooks}
+              itemLabel="book"
+              renderCard={(book, index) => <SubjectCard key={book.title} subject={book} index={index} />}
+            />
             <div
               className="features-browse-row animate-on-scroll"
-              style={{
-                animationDelay: "0.62s",
-              }}
+              style={{ animationDelay: "0.62s" }}
             >
-              {jsxRuntime.jsx(ShineButton, {
-                as: "a",
-                href: "/courses",
-                size: "sm",
-                radius: 7,
-                lineColor: "#ffffff",
-                baseColor: "#675353",
-                intensity: 1.15,
-                shineSize: 10,
-                shineFade: 42,
-                thickness: 0.9,
-                speed: 0.3,
-                proximity: 180,
-                autoAnimate: true,
-                className: "nav-cta home-course-browse",
-                children: browseCoursesLabel,
-              })}
+              <ShineButton
+                as="a"
+                href="/books"
+                size="sm"
+                radius={7}
+                lineColor="#ffffff"
+                baseColor="#675353"
+                intensity={1.15}
+                shineSize={10}
+                shineFade={42}
+                thickness={0.9}
+                speed={0.3}
+                proximity={180}
+                autoAnimate={true}
+                className="nav-cta home-course-browse"
+              >
+                Browse all books
+              </ShineButton>
             </div>
           </section>
+
+          <TestimonialsSection
+            material={true}
+            flat={true}
+            title="Reader testimonials for"
+            accent="Red Print Press"
+            highlights={sampleTestimonialHighlights}
+            entries={sampleTestimonials}
+          />
+
           <section
             id="templates"
             ref={templatesSectionRef}
@@ -548,31 +670,27 @@ export default function HomePage({
             <div className="templates-sticky-stage">
               <div
                 className="templates-scroll-copy animate-on-scroll"
-                style={{
-                  animationDelay: "0.2s",
-                }}
+                style={{ animationDelay: "0.2s" }}
               >
                 <h2
                   id="templates-scroll-title"
                   className="templates-scroll-heading"
-                  aria-label={UB}
+                  aria-label="Explore our books, find where to buy, and place your order"
                 >
-                  {templateHeadlines.map((j, N) => (
+                  {pressStackHeadlines.map((sentence, idx) => (
                     <span
-                      key={`templates-scroll-sentence-${N}`}
-                      className={`templates-scroll-sentence ${N === activeTemplateIndex ? "is-active" : ""}`}
+                      key={`templates-scroll-sentence-${idx}`}
+                      className={`templates-scroll-sentence ${idx === activeTemplateIndex ? "is-active" : ""}`}
                       aria-hidden="true"
                     >
-                      {Pk(j).map((F, S) => (
-                        <React.Fragment key={`templates-scroll-word-${N}-${S}`}>
-                          {S > 0 ? " " : null}
+                      {splitWords(sentence).map((word, wIdx) => (
+                        <React.Fragment key={`templates-scroll-word-${idx}-${wIdx}`}>
+                          {wIdx > 0 ? " " : null}
                           <span
                             className="templates-scroll-word"
-                            style={{
-                              "--word-index": S,
-                            }}
+                            style={{ "--word-index": wIdx }}
                           >
-                            {F}
+                            {word}
                           </span>
                         </React.Fragment>
                       ))}
@@ -580,217 +698,98 @@ export default function HomePage({
                   ))}
                 </h2>
               </div>
-              {jsxRuntime.jsx(StackShowcase, {})}
+              <StackShowcase phases={stackPhases} />
             </div>
           </section>
-          <TerminalSection id="terminal" />
-          <section id="calendar" className="calendar-section calendar-surface">
-            <div
-              className="section-title centered animate-on-scroll word-stagger-container"
-              style={{
-                animationDelay: "0.2s",
-              }}
-            >
-              <h2>
-                <span className="word-stagger">
-                  {renderStaggeredWords(
-                    "Weekly live sessions",
-                    "calendar-title-main",
-                  )}
-                </span>{" "}
-                <span className="word-stagger">
-                  {renderStaggeredWords(
-                    "for the cohort.",
-                    "calendar-title-accent",
-                  )}
-                </span>
-              </h2>
-            </div>
-            {jsxRuntime.jsx(CalendarGrid, {
-              windowLabel: calendarWindowLabel,
-              calendarCells: calendarCells,
-              todayDateKey: todayDateKey,
-              calendarEventsByDate: calendarEventsByDate,
-              isViewingCurrentWeek: isViewingCurrentWeek,
-              onWeekChange: onWeekChange,
-              onToday: onToday,
-              animationDelay: "0.26s",
-            })}
-          </section>
-          {jsxRuntime.jsx(ProductPassSection, {
-            id: "product-pass",
-            isLoggedIn: isLoggedIn,
-            onRequestLogin: () => requestLogin(pathname),
-          })}
-          {jsxRuntime.jsx(PricingSection, {
-            pathname: pathname,
-            currentUser: currentUser,
-            variant: "home",
-          })}
+
+          <ReadingCalendar />
+          <EditorialProcess />
+
+          <PressPassSection id="product-pass" />
+          <EditionsSection />
+
           <section id="story" className="founder-section">
             <div
               className="section-title centered founder-intro animate-on-scroll word-stagger-container"
-              style={{
-                animationDelay: "0.12s",
-              }}
+              style={{ animationDelay: "0.12s" }}
             >
               <p className="pricing-pill" data-reveal={true}>
-                {"About the founder"}
+                {"Bestselling release"}
               </p>
               <h2>
                 <span className="word-stagger is-random-reveal">
-                  {renderStaggeredWords("Meng To", "founder-title-name")}
+                  {renderStaggeredWords("Explore our latest book:", "press-story-name")}
                 </span>{" "}
                 <span className="word-stagger is-random-reveal">
-                  {renderStaggeredWords(
-                    "builds and teaches for the AI era",
-                    "founder-title-main",
-                  )}
+                  {renderStaggeredWords("The AI Con", "press-story-main")}
                 </span>
               </h2>
             </div>
-            <div className="founder-layout founder-border-flash">
-              <aside
-                className="founder-portrait-panel founder-border-flash animate-on-scroll"
-                style={{
-                  animationDelay: "0.18s",
-                }}
-              >
-                <p className="founder-portrait-label" data-reveal={true}>
-                  {"Founder"}
-                </p>
-                <div
-                  className="founder-portrait-frame founder-border-flash"
-                  data-reveal={true}
-                >
-                  <HL className="founder-portrait-ascii" />
-                  <div className="founder-portrait-grid" aria-hidden="true" />
-                  <div className="founder-portrait-scan" aria-hidden="true" />
+            <div className="founder-layout founder-border-flash press-book-bento">
+              <aside className="founder-portrait-panel founder-border-flash animate-on-scroll" style={{ animationDelay: "0.18s" }}>
+                <p className="founder-portrait-label" data-reveal>Bestselling book</p>
+                <FeaturedBookCover />
+                <div className="founder-portrait-caption" data-reveal>
+                  <span>AI systems</span>
+                  <span>Automation &amp; labor</span>
+                  <span>Critical thinking</span>
                 </div>
-                <div className="founder-portrait-caption" data-reveal={true}>
-                  <span>{"Designer"}</span>
-                  <span>{"Developer"}</span>
-                  <span>{"AI Workflow Founder"}</span>
-                </div>
-                <div className="founder-products" data-reveal={true}>
-                  <span className="founder-strip-label">{"Vibe coded"}</span>
-                  {RV.map((j) => (
-                    <a
-                      key={j.key}
-                      className="founder-product-link founder-border-flash"
-                      href={j.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${j.name} site`}
-                    >
-                      <LV product={j} />
-                      <span
-                        className={j.name === "DesignCode" ? "brand-case" : ""}
-                      >
-                        {j.name}
-                      </span>
+                <nav className="founder-products" aria-label="Skills learned in The AI Con" data-reveal>
+                  <span className="founder-strip-label">Skills learned inside</span>
+                  {bookThemes.map(({ id, label, icon }) => (
+                    <a key={id} className="founder-product-link founder-border-flash" href={`#${id}`}>
+                      <FounderProductIcon product={{ key: id, icon }} />
+                      <span>{label}</span>
                     </a>
                   ))}
-                </div>
-                <div
-                  className="founder-companies"
-                  data-reveal={true}
-                  aria-label="Companies Meng has worked with"
-                >
-                  <span className="founder-strip-label">{"Worked with"}</span>
-                  <div
-                    className="founder-company-marquee founder-border-flash"
-                    aria-hidden="true"
-                  >
+                </nav>
+                <div className="founder-companies" aria-label="Topics covered in The AI Con" data-reveal>
+                  <span className="founder-strip-label">Topics covered in the book</span>
+                  <div className="founder-company-marquee founder-border-flash" aria-hidden="true">
                     <div className="founder-company-track">
-                      {[...Eh, ...Eh].map((j, N) => (
-                        <strong key={`${j.name}-${N}`}>
-                          {jsxRuntime.jsx(Icon, {
-                            icon: j.icon,
-                            width: 28,
-                            height: 28,
-                          })}
-                          <span>{j.name}</span>
+                      {[...bookTopics, ...bookTopics].map(({ label, icon }, index) => (
+                        <strong key={`${label}-${index}`}>
+                          <Icon icon={icon} width={28} height={28} />
+                          <span>{label}</span>
                         </strong>
                       ))}
                     </div>
                   </div>
-                  <span className="sr-only">
-                    {Eh.map((j) => j.name).join(", ")}
-                  </span>
+                  <span className="sr-only">{bookTopics.map(({ label }) => label).join(", ")}</span>
                 </div>
               </aside>
               <div className="founder-copy">
-                <article
-                  className="spotlight-card founder-manifest animate-on-scroll"
-                  style={{
-                    animationDelay: "0.28s",
-                  }}
-                >
-                  <p className="founder-manifest-kicker" data-reveal={true}>
-                    {"Manifest"}
-                  </p>
-                  <p className="founder-lead">
-                    <span className="word-stagger is-random-reveal">
-                      {renderStaggeredWords(Xw.intro, "founder-lead")}
-                    </span>
-                  </p>
+                <article className="spotlight-card founder-manifest animate-on-scroll" style={{ animationDelay: "0.28s" }}>
+                  <p className="founder-manifest-kicker" data-reveal>Synopsis · By Emily M. Bender and Alex Hanna</p>
+                  <h3 className="founder-lead">
+                    <span className="word-stagger is-random-reveal">{renderStaggeredWords("The AI Con", "featured-book-title")}</span>
+                  </h3>
                   <p className="founder-belief">
                     <span className="word-stagger is-random-reveal">
-                      {renderStaggeredWords(Xw.manifesto, "founder-belief")}
+                      {renderStaggeredWords("A clear-eyed guide to cutting through AI hype—separating real technical capability from the promises sold around it.", "featured-book-subtitle")}
                     </span>
                   </p>
-                  <div className="founder-manifest-lines" data-reveal={true}>
-                    {NV.map((j, N) => (
-                      <p key={j}>
-                        <span>{String(N + 1).padStart(2, "0")}</span>
-                        {j}
-                      </p>
+                  <div className="founder-manifest-lines" data-reveal>
+                    {bookReadingNotes.map((note, index) => (
+                      <p key={note}><span>{String(index + 1).padStart(2, "0")}</span>{note}</p>
                     ))}
                   </div>
-                  <div
-                    className="founder-signature"
-                    data-reveal={true}
-                    aria-label="Signed by Meng To"
-                  >
-                    <span className="founder-signature-script">
-                      {"Meng To"}
-                    </span>
-                    <span
-                      className="founder-signature-stroke"
-                      aria-hidden="true"
-                    />
-                    <small className="brand-case">
-                      {"Founder, DesignCode"}
-                    </small>
+                  <div className="founder-signature" data-reveal>
+                    <span className="founder-signature-script">{pressName}</span>
+                    <span className="founder-signature-stroke" aria-hidden="true" />
+                    <small className="brand-case">Featured Release · RedPrintPress.com</small>
                   </div>
                 </article>
-                <section
-                  className="founder-stats-block"
-                  aria-labelledby="founder-signals-title"
-                >
-                  <div
-                    className="founder-stats-head founder-border-flash animate-on-scroll"
-                    style={{
-                      animationDelay: "0.32s",
-                    }}
-                  >
-                    <h3 id="founder-signals-title" data-reveal={true}>
-                      {"Signals"}
-                    </h3>
+                <section className="founder-stats-block" aria-labelledby="featured-book-themes">
+                  <div className="founder-stats-head founder-border-flash animate-on-scroll" style={{ animationDelay: "0.32s" }}>
+                    <h3 id="featured-book-themes" data-reveal>Skills learned in the book</h3>
                   </div>
                   <div className="founder-stats-grid">
-                    {FV.map((j, N) => (
-                      <article
-                        key={j.label}
-                        className="spotlight-card founder-stat-card animate-on-scroll"
-                        style={{
-                          animationDelay: `${0.38 + N * 0.06}s`,
-                        }}
-                      >
-                        <DV value={j.value} />
-                        <h3 data-reveal={true}>{j.label}</h3>
-                        <p data-reveal={true}>{j.detail}</p>
+                    {bookThemes.map(({ id, label, detail }, index) => (
+                      <article id={id} key={id} className="spotlight-card founder-stat-card animate-on-scroll" style={{ animationDelay: `${0.38 + index * 0.06}s` }}>
+                        <AnimatedMetric value={String(index + 1).padStart(2, "0")} />
+                        <h3 data-reveal>{label}</h3>
+                        <p data-reveal>{detail}</p>
                       </article>
                     ))}
                   </div>
@@ -798,7 +797,8 @@ export default function HomePage({
               </div>
             </div>
           </section>
-          <SiteFooter />
+
+          <PressFooter />
         </main>
       </div>
     </div>

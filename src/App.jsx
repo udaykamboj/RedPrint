@@ -1,3 +1,4 @@
+import { getPressMetadata } from "./press/content.js";
 import { appPath, assignSiteLocation, pushSiteState, replaceSiteState } from "@site/paths";
 import "./styles/footer-terrain.css";
 import "./styles/site.css";
@@ -9,6 +10,7 @@ import HomePage from "./pages/HomePage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import PricingPage from "./pages/PricingPage.jsx";
+import { BooksPage, SubmissionsPage } from "./press/PressPages.jsx";
 import React from "react";
 import SiteHeader from "./components/SiteHeader.jsx";
 import { s as WC } from "./recovered/runtime.js";
@@ -232,7 +234,13 @@ export default function App() {
     E.current !== T && (Uy(), (E.current = T));
   }, [T]),
     React.useEffect(() => {
-      C || yg(w);
+      const metadata = getPressMetadata(w);
+      if (metadata) {
+        document.title = metadata.title;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
+      } else if (!C) {
+        yg(w);
+      }
     }, [w, C]),
     React.useEffect(() => {
       WC(w, ui(w));
@@ -525,6 +533,10 @@ export default function App() {
         </J5.Provider>
       </Z5.Provider>
     );
+  if (w === "/books" || w === "/books/")
+    return H(<BooksPage pathname={w} isLoggedIn={n} userEmail={s} />);
+  if (w === "/submissions" || w === "/submissions/")
+    return H(<SubmissionsPage pathname={w} isLoggedIn={n} userEmail={s} />);
   if (x[0] === "account")
     return H(
       <HomePage pathname={"/"} isLoggedIn={n} userEmail={s} currentUser={r} />,

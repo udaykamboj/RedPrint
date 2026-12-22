@@ -39,7 +39,12 @@ const v = [
       kind: "symbol",
     },
   ],
-  h = (r, a, n) => `/press/designcode-${r}-${a}.${n}`,
+  h = (r, a) =>
+    r === "symbol"
+      ? "/redprint-icon.svg"
+      : r === "symbol-outline"
+        ? `/press/redprint-icon-outline-${a}.svg`
+        : `/press/redprint-icon-mono-${a}.svg`,
   g =
     "DesignCode teaches designers and developers to build websites, interfaces, and apps with design, code, and AI. Through practical courses, tutorials, templates, and live sessions, we help people turn ideas into polished products.";
 function m({ href: r, children: a, label: n, className: i = "" }) {
@@ -107,7 +112,7 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
             <div className="press-hero-art" aria-hidden="true">
               <span className="press-art-label">{"DESIGN MEETS CODE"}</span>
               <div className="press-art-cross press-art-cross-top" />
-              <img src="/designcode-logo.svg" alt="" width="128" height="128" />
+              <img src="/redprint-icon.svg" alt="" width="114" height="143" />
               <div className="press-art-cross press-art-cross-bottom" />
               <span className="press-art-caption">{"THE DESIGNCODE MARK"}</span>
             </div>
@@ -160,15 +165,27 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                     className={`press-asset-preview press-preview-${i} press-preview-${e.kind}`}
                   >
                     <span className="press-preview-index" aria-hidden="true">
-                      {"DC—0"}
+                      {"RP—0"}
                       {j + 1}
                     </span>
-                    <img
-                      src={h(e.id, l, "svg")}
-                      alt={`${e.name}, ${l} version`}
-                      width={e.kind === "lockup" ? 512 : 128}
-                      height="128"
-                    />
+                    {e.kind === "lockup" ? (
+                      <span
+                        className={`rp-logo${e.id === "logo-mono" ? (l === "white" ? " rp-logo-mono-white" : " rp-logo-mono-black") : ""}`}
+                        style={{
+                          "--rp-size": e.featured ? "clamp(32px, 4.2vw, 54px)" : "clamp(26px, 3vw, 38px)",
+                          color: l === "white" ? "#ffffff" : "#050608",
+                        }}
+                      >
+                        {"redprint"}
+                      </span>
+                    ) : (
+                      <img
+                        src={h(e.id, l)}
+                        alt={`${e.name}, ${l} version`}
+                        width="102"
+                        height="128"
+                      />
+                    )}
                     <span className="press-preview-caption">
                       {l === "white" ? "White" : "Black"}
                       {" / Transparent"}
@@ -183,11 +200,11 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                       className="press-formats"
                       aria-label={`${e.name} downloads`}
                     >
-                      {["svg", "png"].map((o) =>
+                      {["svg"].map((o) =>
                         jsxRuntime.jsx(
                           m,
                           {
-                            href: h(e.id, l, o),
+                            href: h(e.id, l),
                             label: `Download ${l} ${e.name.toLowerCase()} as ${o.toUpperCase()}`,
                             children: o.toUpperCase(),
                           },
@@ -242,9 +259,9 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                 >
                   <div>
                     <img
-                      src="/press/designcode-symbol-mono-white.svg"
+                      src="/press/redprint-icon-mono-white.svg"
                       alt=""
-                      width="128"
+                      width="102"
                       height="128"
                     />
                   </div>
@@ -266,19 +283,14 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                   aria-hidden="true"
                 >
                   <div>
-                    <img
-                      src="/press/designcode-logo-mono-white.svg"
-                      alt=""
-                      width="128"
-                      height="32"
-                    />
+                    <span className="rp-logo rp-logo-mono-white" style={{ "--rp-size": "22px", color: "#fff" }}>{"redprint"}</span>
                     <span>{"128 px wide"}</span>
                   </div>
                   <div>
                     <img
-                      src="/press/designcode-symbol-mono-white.svg"
+                      src="/press/redprint-icon-mono-white.svg"
                       alt=""
-                      width="32"
+                      width="26"
                       height="32"
                     />
                     <span>{"32 px wide"}</span>
@@ -301,17 +313,17 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                 >
                   <div>
                     <img
-                      src="/press/designcode-symbol-mono-white.svg"
+                      src="/press/redprint-icon-mono-white.svg"
                       alt=""
-                      width="72"
+                      width="57"
                       height="72"
                     />
                   </div>
                   <div>
                     <img
-                      src="/press/designcode-symbol-mono-black.svg"
+                      src="/press/redprint-icon-mono-black.svg"
                       alt=""
-                      width="72"
+                      width="57"
                       height="72"
                     />
                   </div>
@@ -332,9 +344,9 @@ function f({ pathname: r = "/press", isLoggedIn: a = !1, userEmail: n = "" }) {
                   aria-hidden="true"
                 >
                   <img
-                    src="/press/designcode-symbol-mono-white.svg"
+                    src="/press/redprint-icon-mono-white.svg"
                     alt=""
-                    width="84"
+                    width="67"
                     height="84"
                   />
                   {jsxRuntime.jsx(d, {

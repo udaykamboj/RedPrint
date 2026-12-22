@@ -184,12 +184,12 @@ function z({ isLoggedIn: s = !1 }) {
         className={`site-header slack-site-header${a ? " is-mobile-nav-open" : ""}`}
       >
         <nav className="top-nav" aria-label="Main navigation">
-          <a href="/" className="brand" aria-label="DesignCode home">
+          <a href="/" className="brand rp-brand" aria-label="Red Print Press home">
             <span className="brand-mark" aria-hidden="true">
-              <img src="/designcode-logo.svg" alt="" />
+              <img src="/redprint-icon.svg" alt="" />
             </span>
             <span className="brand-text">
-              <span className="brand-text-label">{"DesignCode"}</span>
+              <span className="brand-text-label rp-wordmark">{"redprint"}</span>
             </span>
           </a>
           <div className="nav-links">
@@ -280,9 +280,9 @@ function K() {
       >
         <div className="footer-engraved-content">
           <div className="footer-engraved-col footer-engraved-brand">
-            <a className="footer-engraved-mark brand-case" href="/">
-              <img src="/designcode-logo.svg" alt="" aria-hidden="true" />
-              {"DesignCode"}
+            <a className="footer-engraved-mark brand-case rp-brand-footer" href="/">
+              <img src="/redprint-icon.svg" alt="" aria-hidden="true" />
+              <span className="rp-wordmark">{"redprint"}</span>
             </a>
             <p className="footer-engraved-tagline">
               {

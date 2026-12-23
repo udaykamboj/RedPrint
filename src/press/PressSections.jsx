@@ -10,6 +10,7 @@ import {
   SubjectCoverCard,
   $source_Qe as renderStaggeredWords,
 } from "../recovered/site.jsx";
+import { assignSiteLocation } from "@site/paths";
 import { lazy, Suspense, useId, useState } from "react";
 import { editionCards, formats, pressPassPerks, readingResources, stages } from "./content.js";
 
@@ -23,7 +24,7 @@ export function SubjectCard({ subject, index = 0 }) {
       course={{ title: subject.title, description: subject.description, authorName: "Red Print Press" }}
       editorial={subject}
       index={index}
-      href={`/books#${subject.slug}`}
+      href={`/courses`}
       animationDelay={`${0.2 + index * 0.07}s`}
       coverLoading={index < 2 ? "eager" : "lazy"}
     />
@@ -70,7 +71,7 @@ export function ReadingCalendar() {
     return [calendar.calendarCells[day].dateKey, [{
       id: note.slug,
       title: note.title,
-      href: `/articles/${note.slug}`,
+      href: `/courses`,
       type: "weeklyLive",
       displayTime: "Essay",
       cardNote: "Suggested reading",
@@ -119,7 +120,7 @@ export function PublicationFormats({ subjectHref = "/#subjects" }) {
             <p className="pricing-note" data-reveal>{format.description}</p>
             <ShineButton
               as="a"
-              href={forAuthors ? "/submissions" : index === 2 ? "/articles" : subjectHref}
+              href={forAuthors ? "/#process" : index === 2 ? "/courses" : subjectHref}
               size="sm"
               radius={10}
               lineColor={index === 1 ? "#f87171" : "#ffffff"}
@@ -145,7 +146,7 @@ export function PublicationFormats({ subjectHref = "/#subjects" }) {
 
 export function PressPassSection({ id = "product-pass" }) {
   const handleExplore = () => {
-    window.location.href = "/books";
+    assignSiteLocation("/courses");
   };
   return (
     <BadgePassSection

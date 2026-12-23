@@ -120,7 +120,7 @@ export const editionCards = [
     name: "Editorial Essays",
     description: "Read short technical essays, reading notes, and sample excerpts openly on the site.",
     cta: "Read the journal",
-    href: "/articles",
+    href: "/courses",
     points: [
       "Open journal essays",
       "Sample book excerpts",
@@ -133,7 +133,7 @@ export const editionCards = [
     name: "Technical Books",
     description: "Sustained, full-length volumes connecting foundational principles to real working systems.",
     cta: "Browse books",
-    href: "/books",
+    href: "/courses",
     featured: true,
     points: [
       "Explicit prerequisites",
@@ -149,7 +149,7 @@ export const editionCards = [
     name: "Field Guides",
     description: "Focused references organized around concrete engineering decisions and trade-offs.",
     cta: "Proposal guide",
-    href: "/submissions",
+    href: "/#process",
     points: [
       "Single-problem scope",
       "Practical trade-offs",
@@ -200,9 +200,9 @@ export const stackPhases = [
     description: "Check the Books page for editions, availability, and retailer links as titles are released.",
     navigationLabel: "Book and retailer information",
     items: [
-      { id: "technical-books", title: "Technical books", image: subjects[3].image, href: "/books#formats" },
-      { id: "field-guides", title: "Field guides", image: subjects[4].image, href: "/books#formats" },
-      { id: "retailers", title: "Retailer links", image: subjects[5].image, href: "/books#ordering" },
+      { id: "technical-books", title: "Technical books", image: subjects[3].image, href: "/courses" },
+      { id: "field-guides", title: "Field guides", image: subjects[4].image, href: "/courses" },
+      { id: "retailers", title: "Retailer links", image: subjects[5].image, href: "/#pricing" },
     ].map((card) => ({ ...card, eyebrow: "Books", alt: "" })),
   },
   {
@@ -215,7 +215,7 @@ export const stackPhases = [
       { id: "availability", title: "Check availability", image: subjects[0].image },
       { id: "delivery", title: "Review delivery options", image: subjects[1].image },
       { id: "ordering", title: "Order from the retailer", image: subjects[2].image },
-    ].map((card) => ({ ...card, eyebrow: "Ordering", kind: "template", alt: "", href: "/books#ordering" })),
+    ].map((card) => ({ ...card, eyebrow: "Ordering", kind: "template", alt: "", href: "/courses" })),
   },
 ];
 

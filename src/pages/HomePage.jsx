@@ -446,7 +446,7 @@ export default function HomePage({ pathname = "/", isLoggedIn = false, userEmail
               <a
                 className="eyebrow eyebrow-link animate-on-scroll"
                 style={{ animationDelay: "0.1s" }}
-                href="/books"
+                href="/courses"
               >
                 <span className="dot" />
                 {"Independent minds. Extraordinary books."}
@@ -633,7 +633,7 @@ export default function HomePage({ pathname = "/", isLoggedIn = false, userEmail
             >
               <ShineButton
                 as="a"
-                href="/books"
+                href="/courses"
                 size="sm"
                 radius={7}
                 lineColor="#ffffff"

@@ -23829,7 +23829,7 @@ void main() {
   fragColor = vec4(mix(bg.rgb, glyph + bg.rgb, uGlyphAmount), color.a);
 }
 `,
-  IN = "/images/blue-noise-128.png",
+  IN = siteUrl("/images/blue-noise-128.png"),
   EN = 0.25 * 60,
   NN = 0.56 * 60,
   Oy = 1e3,
@@ -67480,126 +67480,82 @@ const fH = s5,
   UV = P5,
   WV = [
     {
-      title: "DesignCode",
+      title: "Red Print Press",
       links: [
         {
           label: "Home",
           href: "/",
         },
         {
-          label: "Articles",
-          href: "/articles",
-        },
-        {
-          label: "Events",
-          href: "/calendar",
-        },
-        {
-          label: "Newsletter",
-          href: "#newsletter",
-        },
-        {
-          label: "FAQ",
-          href: "/faq",
-        },
-        {
-          label: "DesignCode MCP",
-          href: "/mcp",
-        },
-        {
-          label: "Product Pass",
-          href: "/product-pass",
-        },
-        {
-          label: "Pricing",
-          href: "/pricing",
-        },
-        {
-          label: "Affiliates",
-          href: "/affiliates",
-        },
-        {
-          label: "Press",
-          href: "/press",
-        },
-        {
-          label: "Start Pro",
-          href: "/pricing",
-        },
-      ],
-    },
-    {
-      title: "Vault",
-      links: [
-        {
-          label: "Tutorials",
-          href: "/tutorials",
-        },
-        {
           label: "Courses",
           href: "/courses",
         },
         {
-          label: "Livestreams",
-          href: "/livestreams",
+          label: "Latest books",
+          href: "/#subjects",
         },
         {
-          label: "Landing Pages",
-          href: "/templates/collection/html-landing-pages",
-        },
-        {
-          label: "Figma Files",
-          href: "/templates/collection/figma-files",
-        },
-        {
-          label: "Agent Skills",
-          href: "/templates/collection/agent-skills",
+          label: "Featured release",
+          href: "/#story",
         },
       ],
     },
     {
-      title: "Tools",
+      title: "Explore",
       links: [
         {
-          label: "ThreeUI",
-          href: "https://threeui.com",
+          label: "Reading calendar",
+          href: "/#calendar",
         },
         {
-          label: "Aura",
-          href: "https://aura.build",
+          label: "Editorial standards",
+          href: "/#process",
         },
         {
-          label: "Neuform",
-          href: "https://neuform.ai",
+          label: "Book companions",
+          href: "/#product-pass",
         },
         {
-          label: "DreamCut",
-          href: "https://dreamcut.ai",
-        },
-        {
-          label: "Mobbin",
-          href: "https://mobbin.com/designcode",
+          label: "How to read",
+          href: "/#pricing",
         },
       ],
     },
     {
-      title: "Legal",
+      title: "Catalog",
       links: [
         {
-          label: "Terms",
-          href: "/terms",
+          label: "All courses",
+          href: "/courses",
         },
         {
-          label: "Privacy",
-          href: "/privacy",
+          label: "AI & machine learning",
+          href: "/#subjects",
         },
         {
-          label: "Cookies",
-          href: "/cookies",
+          label: "Computer science",
+          href: "/#subjects",
         },
         {
-          label: "Support",
-          href: "/faq#sessions-support",
+          label: "Robotics & autonomy",
+          href: "/#subjects",
+        },
+      ],
+    },
+    {
+      title: "Connect",
+      links: [
+        {
+          label: "Newsletter",
+          href: "/#newsletter",
+        },
+        {
+          label: "The AI Con",
+          href: "/#story",
+        },
+        {
+          label: "Browse courses",
+          href: "/courses",
         },
       ],
     },
@@ -67952,53 +67908,27 @@ const fH = s5,
       href: "/courses",
       tier: "primary",
     },
-    {
-      label: "Tutorials",
-      href: "/tutorials",
-      tier: "primary",
-    },
-    {
-      label: "Vault",
-      href: "/templates",
-      tier: "primary",
-    },
-    {
-      label: "Customers",
-      href: "/customers",
-      tier: "secondary",
-    },
-    {
-      label: "Events",
-      href: "/calendar",
-      tier: "secondary",
-    },
-    {
-      label: "Pricing",
-      href: "/pricing",
-      tier: "primary",
-    },
-    {
-      label: "Affiliates",
-      href: "/affiliates",
-      tier: "secondary",
-    },
   ],
   or = {
     home: [
       {
-        label: "Skills",
-        href: "/#templates",
+        label: "Books",
+        href: "/#subjects",
       },
       {
         label: "Live Sessions",
         href: "/#calendar",
       },
       {
-        label: "Product Pass",
-        href: "/product-pass",
+        label: "Companion",
+        href: "/#product-pass",
       },
       {
-        label: "Story",
+        label: "Editions",
+        href: "/#pricing",
+      },
+      {
+        label: "Featured",
         href: "/#story",
       },
     ],

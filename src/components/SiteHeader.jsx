@@ -212,8 +212,8 @@ export default function SiteHeader({
               {"Checking"}
             </span>
           ) : (
-            <a href="/pricing" className="nav-cta">
-              {"Upgrade"}
+            <a href="/courses" className="nav-cta">
+              {"Courses"}
             </a>
           )}
         </div>

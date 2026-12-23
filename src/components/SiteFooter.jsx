@@ -679,13 +679,13 @@ export default function SiteFooter({ press = false }) {
             </div>
           </div>
         </div>
-        <a href={press ? "/submissions" : "/pricing"} className={"footer-nova-link"}>
+        <a href={press ? "/courses" : "/#pricing"} className={"footer-nova-link"}>
           {!press && vs() &&
             jsxRuntime.jsx(oC, {
               className: "is-footer-nova",
             })}
           <span className={"footer-nova-link-copy"}>
-            {press ? "Proposal guide" : <>{vs() ? "Black Friday · " : ""}{nt().lifetime}{" Lifetime or "}{nt().yearly}{"/year"}</>}
+            {press ? "Browse courses" : <>{vs() ? "Black Friday · " : ""}{nt().lifetime}{" Lifetime or "}{nt().yearly}{"/year"}</>}
           </span>
           {jsxRuntime.jsx(ee, {
             icon: "solar:arrow-right-up-linear",
